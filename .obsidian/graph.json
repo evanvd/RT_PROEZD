@@ -8,24 +8,10 @@
   "collapse-color-groups": false,
   "colorGroups": [
     {
-      "query": "path:Общесос  ",
-      "color": {
-        "a": 1,
-        "rgb": 5431401
-      }
-    },
-    {
       "query": "path:Матан  ",
       "color": {
         "a": 1,
         "rgb": 34047
-      }
-    },
-    {
-      "query": "path:Линал  ",
-      "color": {
-        "a": 1,
-        "rgb": 16762880
       }
     }
   ],
