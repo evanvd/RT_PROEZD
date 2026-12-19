@@ -30,6 +30,7 @@
     "Ознакомился": "checkbox",
     "Формулировка": "checkbox",
     "Формулировки": "checkbox",
-    "TQ_show_toolbar": "checkbox"
+    "TQ_show_toolbar": "checkbox",
+    "based on": "multitext"
   }
 }
