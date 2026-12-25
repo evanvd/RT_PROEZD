@@ -1,0 +1,1428 @@
+\documentclass[11pt,a4paper]{report}
+
+% --- Кодировка и язык ---
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+
+% --- Поля и верстка ---
+\usepackage[margin=2.0cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% --- Математика ---
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+
+% --- Цвета и ссылки ---
+\usepackage[dvipsnames]{xcolor}
+\definecolor{accent}{RGB}{24,74,132}
+\definecolor{accent2}{RGB}{176,52,42}
+\definecolor{accent3}{RGB}{28,122,74}
+\definecolor{softbg}{RGB}{244,247,251}
+
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+
+% --- Графика: TikZ, PGFPlots, Circuitikz ---
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,positioning,calc,patterns,decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[european,cuteinductors,straightvoltages]{circuitikz}
+
+% --- Стили для блоков ---
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\newtcolorbox{keybox}[1][]{
+  colback=softbg, colframe=accent, fonttitle=\bfseries,
+  title=#1, boxrule=0.7pt, arc=2pt, breakable
+}
+\newtcolorbox{notebox}[1][Примечание]{
+  colback=yellow!6!white, colframe=accent2!80!black, fonttitle=\bfseries,
+  title=#1, boxrule=0.6pt, arc=2pt, breakable
+}
+
+% --- Удобные макросы ---
+\newcommand{\jj}{\mathrm{j}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\XX}{\text{хх}}
+\newcommand{\KZ}{\text{кз}}
+\newcommand{\inIdx}{\text{вх}}
+\newcommand{\outIdx}{\text{вых}}
+\newcommand{\loadIdx}{\text{н}}
+\newcommand{\eqIdx}{\text{э}}
+\newcommand{\intIdx}{\text{вн}}
+\newcommand{\dB}{\text{дБ}}
+\newcommand{\SNR}{\mathrm{SNR}}
+
+\captionsetup{font=small,labelfont=bf}
+
+% --- Заголовок ---
+\title{\textbf{Радиотехнические цепи и сигналы}\\[0.4em]
+\Large Подробный конспект курса (лекции 1--13)\\[0.3em]
+\normalsize Лекторий ФРКТ МФТИ, осень 2026}
+\author{Конспект со схемами (\texttt{circuitikz}) и графиками (\texttt{pgfplots})}
+\date{Осень 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\clearpage
+
+% ============================================================================
+% ЛЕКЦИЯ 1
+% ============================================================================
+\chapter{Безынерционные цепи, законы Кирхгофа и теоремы об эквивалентном генераторе}
+\noindent\textit{Лекция 1 (Максим Сажнев, 04.09.2026). Темы: безынерционные цепи, топология цепей, законы Кирхгофа, метод контурных токов, линейные и аффинные двухполюсники, реальные источники, теоремы Тевенена и Нортона, их применимость, делитель напряжения.}
+
+\section{Безынерционные цепи и топология}
+\textbf{Безынерционной} (резистивной) называют электрическую цепь, в которой мгновенные значения токов и напряжений связаны алгебраическими соотношениями, без производных и интегралов по времени (нет накопления энергии).
+
+Для формализации расчёта цепи строят её \textbf{ориентированный граф}:
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Узел} --- точка соединения трёх и более (иногда двух) элементов; число узлов обозначим $N$.
+  \item \textbf{Ветвь} --- участок цепи между двумя узлами, по которому течёт один и тот же ток; число ветвей --- $B$.
+  \item \textbf{Контур} --- замкнутый путь по ветвям, проходящий через каждый узел не более одного раза.
+\end{itemize}
+Для связного графа число независимых контуров (цикломатическое число) равно
+\begin{equation}
+  L = B - N + 1.
+\end{equation}
+
+\section{Законы Кирхгофа и метод контурных токов}
+\begin{keybox}[Законы Кирхгофа в матричной форме]
+Пусть $\mathbf{i} \in \mathbb{R}^B$ --- вектор токов ветвей, $\mathbf{u} \in \mathbb{R}^B$ --- вектор падений напряжений на ветвях.
+\begin{enumerate}[itemsep=2pt]
+  \item \textbf{Первый закон Кирхгофа (КЗТ):} алгебраическая сумма токов в каждом узле равна нулю:
+  \[
+    \sum_{k \in \text{узел}} i_k = 0 \quad \Longleftrightarrow \quad \mathbf{A}\mathbf{i} = \mathbf{0},
+  \]
+  где $\mathbf{A}$ --- матрица инцидентности размера $(N-1) \times B$ (одна строка линейно зависима и отбрасывается).
+  \item \textbf{Второй закон Кирхгофа (КЗН):} алгебраическая сумма напряжений вдоль любого контура равна нулю:
+  \[
+    \sum_{k \in \text{контур}} u_k = 0 \quad \Longleftrightarrow \quad \mathbf{B}\mathbf{u} = \mathbf{0},
+  \]
+  где $\mathbf{B}$ --- матрица независимых контуров размера $L \times B$.
+\end{enumerate}
+\end{keybox}
+
+В \textbf{методе контурных токов (МКТ)} вводят $L$ фиктивных контурных токов $\mathbf{i}_{\text{к}} \in \mathbb{R}^L$ так, что $\mathbf{i} = \mathbf{B}^{\mathsf{T}} \mathbf{i}_{\text{к}}$. Тогда первый закон $\mathbf{A}\mathbf{i} = \mathbf{A}\mathbf{B}^{\mathsf{T}}\mathbf{i}_{\text{к}} = \mathbf{0}$ выполняется автоматически (свойство ортогональности $\mathbf{A}\mathbf{B}^{\mathsf{T}} = \mathbf{0}$). Подстановка закона Ома для ветвей $\mathbf{u} = \mathbf{R}\mathbf{i} - \mathbf{e}$ во второй закон даёт:
+\begin{equation}
+  \mathbf{B}\mathbf{R}\mathbf{B}^{\mathsf{T}}\,\mathbf{i}_{\text{к}} = \mathbf{B}\mathbf{e}
+  \quad \Longleftrightarrow \quad
+  \mathbf{Z}_{\text{к}}\,\mathbf{i}_{\text{к}} = \mathbf{e}_{\text{к}}.
+\end{equation}
+Здесь диагональный элемент $(\mathbf{Z}_{\text{к}})_{mm}$ равен сумме сопротивлений всех ветвей $m$-го контура, а недиагональный $(\mathbf{Z}_{\text{к}})_{mn}$ --- взятому с соответствующим знаком (плюс при сонаправленности, минус при противоположном направлении контурных токов) сопротивлению общей ветви. Матрица $\mathbf{Z}_{\text{к}}$ симметрична и положительно определена при положительных $R_k$.
+
+\section{Линейные и аффинные двухполюсники. Реальные источники}
+\textbf{Двухполюсник} --- подсхема с двумя выделенными внешними выводами, характеризуемая вольт-амперной характеристикой (ВАХ) $f(u, i) = 0$.
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Линейный пассивный двухполюсник:} содержит только линейные резисторы (и, возможно, линейные управляемые источники). Его ВАХ проходит через начало координат: $u = R_{\eqIdx} i$ (либо $i = G_{\eqIdx} u$).
+  \item \textbf{Аффинный двухполюсник:} содержит также независимые источники ЭДС и тока. Его ВАХ --- прямая, сдвинутая относительно нуля:
+  \begin{equation}
+    u = U_{\XX} - R_{\intIdx}\, i \qquad \Longleftrightarrow \qquad i = I_{\KZ} - G_{\intIdx}\, u,
+  \end{equation}
+  где $U_{\XX}$ --- напряжение холостого хода ($i = 0$), $I_{\KZ} = U_{\XX} / R_{\intIdx}$ --- ток короткого замыкания ($u = 0$), $R_{\intIdx} = 1/G_{\intIdx}$ --- внутреннее сопротивление.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[c]{0.47\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=4.9cm,
+  axis lines=middle,
+  xlabel={$i$}, ylabel={$u$},
+  xmin=-0.3, xmax=1.35, ymin=-0.3, ymax=1.35,
+  xtick={0,1}, xticklabels={$0$,$I_{\KZ}$},
+  ytick={0,1}, yticklabels={$0$,$U_{\XX}$},
+  grid=major, grid style={dashed,gray!30},
+  samples=2
+]
+  \addplot[very thick, accent, domain=0:1.15] {1 - x};
+  \addplot[thick, accent2, dashed, domain=0:1.2] {1};
+  \addplot[thick, accent3, dashed] coordinates {(1,0) (1,1.2)};
+  \fill[accent] (axis cs:0,1) circle (2.2pt);
+  \fill[accent] (axis cs:1,0) circle (2.2pt);
+  \node[font=\footnotesize, anchor=south west, accent2] at (axis cs:0.15,1.02) {идеальный ИН};
+  \node[font=\footnotesize, rotate=90, anchor=south, accent3] at (axis cs:1.0,0.45) {идеальный ИТ};
+  \node[font=\footnotesize, anchor=south west, accent] at (axis cs:0.35,0.52) {$u=U_{\XX}-R_{\intIdx}i$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.50\textwidth}
+\centering
+\begin{circuitikz}[scale=0.82, transform shape]
+  % Тевенен
+  \draw (0,0) to[V, l_=$E_{\eqIdx}$] (0,2.2)
+              to[R, l=$R_{\eqIdx}$] (2.2,2.2)
+              to[short, -o, i=$i$] (3.0,2.2) node[right]{$A$};
+  \draw (0,0) to[short, -o] (3.0,0) node[right]{$B$};
+  \draw[->] (3.0,1.9) -- (3.0,0.3) node[midway,right]{$u$};
+  \node[font=\small] at (1.3,-0.55) {Схема Тевенена};
+
+  % Нортон
+  \begin{scope}[xshift=4.8cm]
+    \draw (0,0) to[I, l=$I_{\eqIdx}$] (0,2.2)
+                to[short, -*] (1.5,2.2)
+                to[short, -o, i=$i$] (3.0,2.2) node[right]{$A$};
+    \draw (1.5,2.2) to[R, l=$R_{\eqIdx}$] (1.5,0);
+    \draw (0,0) to[short, -*] (1.5,0) to[short, -o] (3.0,0) node[right]{$B$};
+    \draw[->] (3.0,1.9) -- (3.0,0.3) node[midway,right]{$u$};
+    \node[font=\small] at (1.3,-0.55) {Схема Нортона};
+  \end{scope}
+\end{circuitikz}
+\end{minipage}
+\caption{ВАХ реального (аффинного) источника и эквивалентные представления по Тевенену и Нортону.}
+\end{figure}
+
+\section{Теоремы Тевенена и Нортона и границы их применимости}
+\begin{keybox}[Теоремы об эквивалентном генераторе]
+Любой линейный (аффинный) двухполюсник относительно выводов $A$--$B$ может быть заменён:
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{по Тевенену} --- последовательным соединением идеального источника ЭДС $E_{\eqIdx} = U_{\XX}$ и сопротивления $R_{\eqIdx}$;
+  \item \textbf{по Нортону} --- параллельным соединением идеального источника тока $I_{\eqIdx} = I_{\KZ} = E_{\eqIdx}/R_{\eqIdx}$ и того же сопротивления $R_{\eqIdx}$ (проводимости $G_{\eqIdx} = 1/R_{\eqIdx}$).
+\end{itemize}
+Сопротивление $R_{\eqIdx}$ находится либо как $R_{\eqIdx} = U_{\XX}/I_{\KZ}$, либо как входное сопротивление «обесточенного» двухполюсника (все независимые ИН заменяются КЗ, все независимые ИТ --- ХХ).
+\end{keybox}
+
+\textbf{Ограничения применимости:}
+\begin{enumerate}[itemsep=2pt]
+  \item Заменяемая часть цепи должна быть \textbf{линейной} (аффинной). Внешняя нагрузка может быть и нелинейной!
+  \item Не должно быть \textbf{перекрёстной связи} (магнитной связи или управляемых источников), при которой элемент внутри двухполюсника зависит от тока/напряжения внешней цепи, или наоборот.
+  \item В вырожденных случаях идеального ИН ($R_{\eqIdx}=0$, нет схемы Нортона) или идеального ИТ ($R_{\eqIdx}=\infty$, нет схемы Тевенена) существует лишь одно из двух представлений.
+\end{enumerate}
+
+\section{Делитель напряжения}
+Для ненагруженного делителя (рис.~\ref{fig:divider}):
+\begin{equation}
+  U_{\outIdx} = U_{\inIdx} \frac{R_2}{R_1 + R_2}, \qquad
+  R_{\outIdx} = R_1 \parallel R_2 = \frac{R_1 R_2}{R_1 + R_2}.
+\end{equation}
+При подключении нагрузки $R_{\loadIdx}$ резистор $R_2$ шунтируется сопротивлением $R_{\loadIdx}$, поэтому $R_2' = R_2 \parallel R_{\loadIdx}$. По теореме Тевенена делитель с нагрузкой удобно представлять как источник $E_{\eqIdx} = U_{\inIdx}\frac{R_2}{R_1+R_2}$ с сопротивлением $R_{\eqIdx} = R_1 \parallel R_2$, откуда сразу следует:
+\begin{equation}
+  U_{\loadIdx} = E_{\eqIdx}\,\frac{R_{\loadIdx}}{R_{\eqIdx} + R_{\loadIdx}}.
+\end{equation}
+Условие малости влияния нагрузки: $R_{\loadIdx} \gg R_{\eqIdx}$.
+
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[scale=0.88, transform shape]
+  \draw (0,0) to[V, l=$U_{\inIdx}$] (0,2.6)
+              to[R, l=$R_1$] (2.6,2.6)
+              to[short, *-o] (4.2,2.6) node[right]{$U_{\outIdx}$};
+  \draw (2.6,2.6) to[R, l=$R_2$] (2.6,0);
+  \draw (0,0) to[short, -*] (2.6,0) to[short, -o] (4.2,0);
+  \draw[dashed] (4.2,2.6) -- (5.5,2.6) to[R, l=$R_{\loadIdx}$] (5.5,0) -- (4.2,0);
+\end{circuitikz}
+\caption{Резистивный делитель напряжения с опциональной нагрузкой $R_{\loadIdx}$.}
+\label{fig:divider}
+\end{figure}
+
+
+% ============================================================================
+% ЛЕКЦИЯ 2
+% ============================================================================
+\chapter{Сумматоры, линейные трёхполюсники и $h$-параметры}
+\noindent\textit{Лекция 2 (Максим Сажнев, 11.09.2026). Темы: повторение делителя напряжения, параллельный сумматор, линейные трёхполюсники, множество состояний как пересечение гиперплоскостей, $h$-параметры.}
+
+\section{Пассивный параллельный сумматор}
+Параллельный сумматор формирует выходное напряжение как взвешенную сумму нескольких входных напряжений $U_1, U_2, \dots, U_n$ (рис.~\ref{fig:adder}). Применяя первый закон Кирхгофа к общему узлу (метод узловых потенциалов / формула Миллмана), при проводимостях $G_k = 1/R_k$ и нагрузке $G_{\loadIdx} = 1/R_{\loadIdx}$ получаем:
+\begin{equation}
+  \sum_{k=1}^{n} G_k (U_{\outIdx} - U_k) + G_{\loadIdx} U_{\outIdx} = 0
+  \quad \Longrightarrow \quad
+  U_{\outIdx} = \frac{\sum_{k=1}^{n} G_k U_k}{G_{\loadIdx} + \sum_{k=1}^{n} G_k}.
+\end{equation}
+Выходное сопротивление сумматора равно параллельному соединению всех ветвей: $G_{\outIdx} = G_{\loadIdx} + \sum_{k=1}^{n} G_k$. При равных резисторах $R_1 = \dots = R_n = R$ и холостом ходе ($G_{\loadIdx}=0$) схема реализует среднее арифметическое: $U_{\outIdx} = \frac{1}{n}\sum_{k=1}^n U_k$.
+
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[scale=0.85, transform shape]
+  \draw (0,2.8) node[left]{$U_1$} to[R, l=$R_1$, o-] (2.5,2.8) -- (2.5,1.4);
+  \draw (0,1.4) node[left]{$U_2$} to[R, l=$R_2$, o-] (2.5,1.4);
+  \draw (0,0.0) node[left]{$U_n$} to[R, l=$R_n$, o-] (2.5,0.0) -- (2.5,1.4);
+  \node at (0.8,0.75) {$\vdots$};
+  \draw (2.5,1.4) to[short, *-o] (4.3,1.4) node[right]{$U_{\outIdx}$};
+  \draw (3.4,1.4) to[R, l=$R_{\loadIdx}$, *-] (3.4,-0.8) node[ground]{};
+\end{circuitikz}
+\caption{Параллельный резистивный сумматор на $n$ входов.}
+\label{fig:adder}
+\end{figure}
+
+\section{Линейные трёхполюсники и геометрия множества состояний}
+\textbf{Трёхполюсник} --- цепь с тремя внешними выводами (1, 2, 3). Выбирая вывод 3 общим (опорным), сводим его к двухпортовой модели с четырьмя внешними переменными:
+\[
+  \mathbf{x} = (u_1,\, i_1,\, u_2,\, i_2)^{\mathsf{T}} \in \mathbb{R}^4.
+\]
+При этом токи $i_1$ и $i_2$ принято направлять \emph{внутрь} трёхполюсника, а напряжения $u_1, u_2$ измерять относительно вывода 3. Ток третьего вывода однозначно задаётся КЗТ: $i_3 = -(i_1 + i_2)$.
+
+Внутренняя структура линейного трёхполюсника (без независимых источников) накладывает ровно \textbf{два линейных однородных ограничения} (два уравнения, связывающих четыре переменные):
+\begin{equation}
+  \mathbf{M}\mathbf{x} = \mathbf{0}, \qquad \mathbf{M} \in \mathbb{R}^{2 \times 4}, \quad \operatorname{rank}(\mathbf{M}) = 2.
+\end{equation}
+Каждое скалярное уравнение $\mathbf{m}_r^{\mathsf{T}}\mathbf{x} = 0$ задаёт в $\mathbb{R}^4$ \textbf{гиперплоскость} (размерности 3). Множество всех допустимых состояний трёхполюсника есть \textbf{пересечение двух гиперплоскостей} --- двумерное линейное подпространство в $\mathbb{R}^4$ (а при наличии независимых источников внутри --- двумерное \emph{аффинное} подпространство). Поэтому, выбирая любые две переменные в качестве независимых (входных координат базиса этого подпространства), оставшиеся две можно линейно выразить через них.
+
+\section{$h$-параметры (гибридная форма)}
+Если выбрать в качестве независимых переменных входной ток $i_1$ и выходное напряжение $u_2$, то получаем описание в \textbf{$h$-параметрах}:
+\begin{equation}
+  \begin{cases}
+    u_1 = h_{11} i_1 + h_{12} u_2, \\
+    i_2 = h_{21} i_1 + h_{22} u_2,
+  \end{cases}
+  \qquad \Longleftrightarrow \qquad
+  \begin{pmatrix} u_1 \\ i_2 \end{pmatrix}
+  =
+  \begin{pmatrix} h_{11} & h_{12} \\ h_{21} & h_{22} \end{pmatrix}
+  \begin{pmatrix} i_1 \\ u_2 \end{pmatrix}.
+\end{equation}
+Эта форма особенно удобна для биполярных транзисторов в схеме с общим эмиттером.
+
+\begin{table}[H]
+\centering
+\caption{Физический смысл и размерность $h$-параметров.}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Параметр & Определение & Режим измерения & Физический смысл (размерность) \\
+\midrule
+$h_{11}$ & $\left.\dfrac{u_1}{i_1}\right|_{u_2=0}$ & КЗ на выходе & Входное сопротивление (Ом) \\[0.5em]
+$h_{12}$ & $\left.\dfrac{u_1}{u_2}\right|_{i_1=0}$ & ХХ на входе & Коэффициент обратной связи по напряжению (б/р) \\[0.5em]
+$h_{21}$ & $\left.\dfrac{i_2}{i_1}\right|_{u_2=0}$ & КЗ на выходе & Коэффициент передачи тока (б/р) \\[0.5em]
+$h_{22}$ & $\left.\dfrac{i_2}{u_2}\right|_{i_1=0}$ & ХХ на входе & Выходная проводимость (См) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[scale=0.88, transform shape]
+  % Входной порт
+  \draw (0,2.2) node[left]{$1$} to[short, o-, i=$i_1$] (1.2,2.2)
+              to[R, l=$h_{11}$] (3.0,2.2)
+              to[cV, l=$h_{12}u_2$] (3.0,0)
+              to[short, -o] (0,0) node[left]{$3$};
+  \draw[->] (0.2,1.9) -- (0.2,0.3) node[midway,right]{$u_1$};
+  % Выходной порт
+  \draw (4.8,0) to[cI, l=$h_{21}i_1$] (4.8,2.2)
+                to[short, -*] (6.2,2.2)
+                to[short, -o, i<=$i_2$] (7.8,2.2) node[right]{$2$};
+  \draw (6.2,2.2) to[R, l=$1/h_{22}$] (6.2,0);
+  \draw (4.8,0) to[short, -*] (6.2,0) to[short, -o] (7.8,0) node[right]{$3$};
+  \draw[->] (7.5,1.9) -- (7.5,0.3) node[midway,left]{$u_2$};
+\end{circuitikz}
+\caption{Эквивалентная схема трёхполюсника в $h$-параметрах.}
+\end{figure}
+
+
+% ============================================================================
+% ЛЕКЦИЯ 3
+% ============================================================================
+\chapter{$T$- и $\Pi$-схемы, $Z$/$Y$-параметры, преобразование звезда--треугольник и теорема взаимности}
+\noindent\textit{Лекция 3 (Максим Сажнев, 18.09.2026). Темы: напоминание об $h$-параметрах, $T$-образная схема, $Z$ ($X$)- и $Y$-параметры, переход звезда--треугольник, доказательство через теорему взаимности.}
+
+\section{$Z$- и $Y$-параметры (параметры сопротивлений и проводимостей)}
+В зависимости от выбора пары независимых переменных наряду с $h$-матрицей используют:
+\begin{itemize}[itemsep=3pt]
+  \item \textbf{Матрица сопротивлений $\mathbf{Z}$} (иногда в лекции обозначаемая при общем подходе как $X$-параметризация):
+  \[
+    \begin{pmatrix} u_1 \\ u_2 \end{pmatrix} = \begin{pmatrix} Z_{11} & Z_{12} \\ Z_{21} & Z_{22} \end{pmatrix} \begin{pmatrix} i_1 \\ i_2 \end{pmatrix},
+    \qquad Z_{11} = \left.\frac{u_1}{i_1}\right|_{i_2=0}, \quad Z_{12} = \left.\frac{u_1}{i_2}\right|_{i_1=0}.
+  \]
+  Удобна для анализа \emph{последовательного} соединения: матрицы $\mathbf{Z}$ складываются.
+  \item \textbf{Матрица проводимостей $\mathbf{Y}$}:
+  \[
+    \begin{pmatrix} i_1 \\ i_2 \end{pmatrix} = \begin{pmatrix} Y_{11} & Y_{12} \\ Y_{21} & Y_{22} \end{pmatrix} \begin{pmatrix} u_1 \\ u_2 \end{pmatrix},
+    \qquad Y_{11} = \left.\frac{i_1}{u_1}\right|_{u_2=0}, \quad Y_{12} = \left.\frac{i_1}{u_2}\right|_{u_1=0}.
+  \]
+  Удобна для анализа \emph{параллельного} соединения: матрицы $\mathbf{Y}$ складываются. Если матрица $\mathbf{Z}$ невырождена, то $\mathbf{Y} = \mathbf{Z}^{-1}$.
+\end{itemize}
+
+\section{$T$-образная и $\Pi$-образная схемы замещения}
+Для \textbf{взаимного} трёхполюсника выполняется условие симметрии:
+\begin{equation}
+  Z_{12} = Z_{21}, \qquad Y_{12} = Y_{21}, \qquad h_{12} = -h_{21}.
+\end{equation}
+Любой взаимный трёхполюсник можно заменить эквивалентной схемой из трёх резисторов (рис.~\ref{fig:star_delta}):
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{$T$-образная схема (звезда, $\mathrm{Y}$):} из уравнений КЗН $u_1 = (R_1 + R_3)i_1 + R_3 i_2$ и $u_2 = R_3 i_1 + (R_2 + R_3)i_2$ следует:
+  \begin{equation}
+    R_1 = Z_{11} - Z_{12}, \qquad R_2 = Z_{22} - Z_{12}, \qquad R_3 = Z_{12}.
+  \end{equation}
+  \item \textbf{$\Pi$-образная схема (треугольник, $\Delta$):} из уравнений КЗТ $i_1 = (G_{13} + G_{12})u_1 - G_{12}u_2$ и $i_2 = -G_{12}u_1 + (G_{23} + G_{12})u_2$ следует:
+  \begin{equation}
+    G_{13} = Y_{11} + Y_{12}, \qquad G_{23} = Y_{22} + Y_{12}, \qquad G_{12} = -Y_{12}.
+  \end{equation}
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[scale=0.85, transform shape]
+  % Звезда / T-схема
+  \draw (0,2.2) node[left]{$1$} to[R, l=$R_1$, o-*] (2.0,2.2)
+              to[R, l=$R_2$, -o] (4.0,2.2) node[right]{$2$};
+  \draw (2.0,2.2) to[R, l=$R_3$, -*] (2.0,0);
+  \draw (0,0) node[left]{$3$} to[short, o-o] (4.0,0) node[right]{$3$};
+  \node[font=\small] at (2.0,-0.6) {$T$-схема (звезда $\mathrm{Y}$)};
+
+  % Треугольник / П-схема
+  \begin{scope}[xshift=6.5cm]
+    \draw (0,2.2) node[left]{$1$} to[short, o-*] (0.9,2.2)
+                  to[R, l=$R_{12}$] (3.1,2.2)
+                  to[short, *-o] (4.0,2.2) node[right]{$2$};
+    \draw (0.9,2.2) to[R, l_=$R_{13}$, -*] (0.9,0);
+    \draw (3.1,2.2) to[R, l=$R_{23}$, -*] (3.1,0);
+    \draw (0,0) node[left]{$3$} to[short, o-o] (4.0,0) node[right]{$3$};
+    \node[font=\small] at (2.0,-0.6) {$\Pi$-схема (треугольник $\Delta$)};
+  \end{scope}
+\end{circuitikz}
+\caption{Эквивалентные схемы взаимного трёхполюсника: звезда ($T$-схема) и треугольник ($\Pi$-схема).}
+\label{fig:star_delta}
+\end{figure}
+
+\section{Преобразование звезда--треугольник ($\mathrm{Y} \leftrightarrow \Delta$)}
+Приравнивая $\mathbf{Z}$-матрицу звезды и $\mathbf{Y}^{-1}$-матрицу треугольника, получаем классические формулы эквивалентного перехода:
+\begin{keybox}[Формулы преобразования $\mathrm{Y} \leftrightarrow \Delta$]
+\textbf{Треугольник $\to$ звезда} (через сопротивления):
+\[
+  R_1 = \frac{R_{12} R_{13}}{R_{12} + R_{23} + R_{13}}, \qquad
+  R_2 = \frac{R_{12} R_{23}}{R_{12} + R_{23} + R_{13}}, \qquad
+  R_3 = \frac{R_{13} R_{23}}{R_{12} + R_{23} + R_{13}}.
+\]
+\textbf{Звезда $\to$ треугольник} (через сопротивления, либо дуально через проводимости $G = 1/R$):
+\[
+  R_{12} = R_1 + R_2 + \frac{R_1 R_2}{R_3}, \quad
+  R_{23} = R_2 + R_3 + \frac{R_2 R_3}{R_1}, \quad
+  R_{13} = R_1 + R_3 + \frac{R_1 R_3}{R_2}.
+\]
+Для симметричной схемы ($R_1=R_2=R_3=R_{\mathrm{Y}}$, $R_{12}=R_{23}=R_{13}=R_{\Delta}$): $R_{\Delta} = 3 R_{\mathrm{Y}}$.
+\end{keybox}
+
+\section{Теорема взаимности}
+\textbf{Теорема взаимности:} в любой линейной пассивной резистивной цепи (без независимых и управляемых источников) матрица контурных сопротивлений $\mathbf{Z}_{\text{к}} = \mathbf{B}\mathbf{R}\mathbf{B}^{\mathsf{T}}$ \emph{симметрична} ($\mathbf{Z}_{\text{к}}^{\mathsf{T}} = \mathbf{Z}_{\text{к}}$), поскольку $\mathbf{R}$ --- диагональная матрица. Из симметрии обратной матрицы $\mathbf{Z}_{\text{к}}^{-1}$ следует, что если источник ЭДС $E$, включённый в ветвь $a$, вызывает ток $I_b$ в ветви $b$, то тот же источник $E$, перенесённый в ветвь $b$, вызовет в ветви $a$ точно такой же ток $I_a = I_b$.
+
+Отсюда мгновенно выводится равенство $Z_{12} = Z_{21}$ (и, как следствие, возможность представления любого взаимного трёхполюсника пассивной $T$- или $\Pi$-схемой без управляемых источников).
+
+
+% ============================================================================
+% ЛЕКЦИЯ 4 (РЕКОНСТРУКЦИЯ ПО СОСЕДНИМ ЛЕКЦИЯМ)
+% ============================================================================
+\chapter{Динамические (инерционные) цепи: $RC$, $RL$ и $RLC$-контуры}
+\begin{notebox}[О восстановлении темы лекции 4]
+Метаданные и таймкоды видео лекции 4 (Николай Харанжевский, 25.09.2026) не были получены со страницы YouTube. Раздел восстановлен как логический мост между безынерционными цепями (лекции 1--3) и операторной теорией $RLC$-цепей (лекция 5).
+\end{notebox}
+
+\section{Идеальные реактивные элементы}
+В отличие от резистора, конденсатор и катушка индуктивности накапливают энергию и задают дифференциальную связь между током и напряжением:
+\begin{equation}
+  i_C(t) = C \frac{\dd u_C}{\dd t}, \quad W_C = \frac{C u_C^2}{2}; \qquad
+  u_L(t) = L \frac{\dd i_L}{\dd t}, \quad W_L = \frac{L i_L^2}{2}.
+\end{equation}
+Поскольку накопленная энергия конечна, при скачкообразных воздействиях (коммутации) выполняются \textbf{законы коммутации}: напряжение на конденсаторе $u_C(t)$ и ток через катушку $i_L(t)$ не могут изменяться скачком ($u_C(0^+) = u_C(0^-)$, $i_L(0^+) = i_L(0^-)$).
+
+\section{Цепь первого порядка ($RC$-цепь)}
+Для последовательной $RC$-цепи, на вход которой подано напряжение $u_{\inIdx}(t)$, закон Кирхгофа даёт линейное дифференциальное уравнение первого порядка:
+\begin{equation}
+  \tau \frac{\dd u_C}{\dd t} + u_C = u_{\inIdx}(t), \qquad \tau = RC.
+\end{equation}
+При подаче единичной ступеньки $u_{\inIdx}(t) = U_0 \theta(t)$ и нулевых начальных условиях $u_C(0)=0$ решение (переходная характеристика) имеет вид:
+\begin{equation}
+  u_C(t) = U_0 \left(1 - \ee^{-t/\tau}\right)\theta(t).
+\end{equation}
+
+\section{Последовательный $RLC$-контур}
+Уравнение баланса напряжений (рис.~\ref{fig:rlc_series}) через напряжение на конденсаторе $u_C(t)$ имеет вид:
+\begin{equation}
+  L C \frac{\dd^2 u_C}{\dd t^2} + R C \frac{\dd u_C}{\dd t} + u_C = u_{\inIdx}(t)
+  \quad \Longleftrightarrow \quad
+  \ddot{u}_C + 2\delta \dot{u}_C + \omega_0^2 u_C = \omega_0^2 u_{\inIdx}(t),
+\end{equation}
+где введены фундаментальные параметры колебательного контура:
+\begin{equation}
+  \omega_0 = \frac{1}{\sqrt{LC}}, \qquad
+  \delta = \frac{R}{2L}, \qquad
+  \rho = \sqrt{\frac{L}{C}}, \qquad
+  Q = \frac{\omega_0 L}{R} = \frac{\rho}{R} = \frac{\omega_0}{2\delta}.
+\end{equation}
+Здесь $\omega_0$ --- собственная резонансная частота, $\delta$ --- коэффициент затухания, $\rho$ --- характеристическое (волновое) сопротивление, $Q$ --- добротность контура. Корни характеристического уравнения $\lambda^2 + 2\delta \lambda + \omega_0^2 = 0$ равны $\lambda_{1,2} = -\delta \pm \sqrt{\delta^2 - \omega_0^2}$. Они определяют три режима свободных колебаний:
+\begin{itemize}[itemsep=1pt]
+  \item $\delta > \omega_0$ ($Q < 1/2$) --- апериодический режим (действительные корни);
+  \item $\delta = \omega_0$ ($Q = 1/2$) --- критический режим (кратный корень $\lambda = -\omega_0$);
+  \item $\delta < \omega_0$ ($Q > 1/2$) --- колебательный режим с частотой $\omega_1 = \sqrt{\omega_0^2 - \delta^2}$.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[c]{0.42\textwidth}
+\centering
+\begin{circuitikz}[scale=0.84, transform shape]
+  \draw (0,0) to[V, l=$u_{\inIdx}(t)$] (0,2.5)
+              to[R, l=$R$] (1.8,2.5)
+              to[L, l=$L$] (3.6,2.5)
+              to[short, -o] (4.4,2.5) node[right]{$u_C$};
+  \draw (3.6,2.5) to[C, l=$C$, *-*] (3.6,0);
+  \draw (0,0) to[short, -o] (4.4,0);
+\end{circuitikz}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.55\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=4.8cm,
+  xlabel={$\omega_0 t$}, ylabel={$u_C(t)/U_0$},
+  xmin=0, xmax=14, ymin=0, ymax=1.75,
+  grid=major, grid style={dashed,gray!30},
+  legend style={font=\scriptsize, at={(0.98,0.12)}, anchor=south east},
+  samples=140, domain=0:14
+]
+  % Q = 3 -> delta/w0 = 1/6, w1/w0 = sqrt(35)/6
+  \addplot[very thick, accent] {1 - exp(-x/6)*(cos(deg(0.986*x)) + (0.1667/0.986)*sin(deg(0.986*x)))};
+  \addlegendentry{Колебательный ($Q=3$)}
+  % Critical Q = 0.5 -> delta/w0 = 1
+  \addplot[very thick, accent3, dashed] {1 - exp(-x)*(1 + x)};
+  \addlegendentry{Критический ($Q=0.5$)}
+  % Overdamped delta/w0 = 2 -> roots -2 +/- sqrt(3) = -0.268, -3.732
+  \addplot[very thick, accent2, dotted] {1 - (3.732*exp(-0.268*x) - 0.268*exp(-3.732*x))/3.464};
+  \addlegendentry{Апериодический ($Q=0.25$)}
+  \addplot[thin, gray, dashed] {1};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Последовательный $RLC$-контур и его переходная характеристика при разных добротностях $Q$.}
+\label{fig:rlc_series}
+\end{figure}
+
+
+% ============================================================================
+% ЛЕКЦИЯ 5
+% ============================================================================
+\chapter{Пространство сигналов, линейные операторы и дельта-функция Дирака}
+\noindent\textit{Лекция 5 (Николай Харанжевский, 02.10.2026). Темы: топологии, нормы и скалярное произведение, сигнал как вектор, пространство сигналов с конечной энергией, $RLC$-цепь как линейный оператор, стационарность, стандартный базис, функционалы и обобщённые функции, $\delta$-функция как предел последовательности гауссианов.}
+
+\section{Сигнал как вектор и гильбертово пространство $L_2(\mathbb{R})$}
+Удобно трактовать сигналы $x(t)$ как векторы в бесконечномерном функциональном пространстве. Чтобы измерять близость сигналов, энергию и проекции, вводят \textbf{скалярное произведение} и порождённую им \textbf{норму}:
+\begin{equation}
+  \langle x, y \rangle = \int_{-\infty}^{+\infty} x(t)\, y^*(t) \dd t,
+  \qquad
+  \|x\|_2 = \sqrt{\langle x, x \rangle} = \sqrt{\int_{-\infty}^{+\infty} |x(t)|^2 \dd t} = \sqrt{E_x}.
+\end{equation}
+Множество (классов эквивалентности) измеримых функций с конечной энергией $E_x < \infty$ образует полное гильбертово пространство $L_2(\mathbb{R})$. В нём справедливы:
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Неравенство Коши--Буняковского:} $|\langle x, y \rangle| \le \|x\|_2 \|y\|_2$.
+  \item \textbf{Ортогональность:} сигналы ортогональны ($x \perp y$), если $\langle x, y \rangle = 0$; тогда $E_{x+y} = E_x + E_y$.
+\end{itemize}
+
+\section{$RLC$-цепь как линейный стационарный оператор}
+Линейную цепь (например, $RLC$-контур с нулевыми начальными условиями) можно рассматривать как оператор $\hat{H}: x(t) \mapsto y(t)$, действующий в пространстве сигналов.
+\begin{keybox}[Свойства LTI-системы (Linear Time-Invariant)]
+\begin{enumerate}[itemsep=2pt]
+  \item \textbf{Линейность:} для любых сигналов $x_1, x_2$ и скаляров $\alpha, \beta \in \mathbb{C}$
+  \[
+    \hat{H}[\alpha x_1 + \beta x_2] = \alpha \hat{H}[x_1] + \beta \hat{H}[x_2].
+  \]
+  \item \textbf{Стационарность (инвариантность к сдвигу):} введём оператор задержки $(\hat{T}_{\tau} x)(t) = x(t - \tau)$. Система стационарна (параметры $R, L, C$ не зависят от времени), если $\hat{H}$ коммутирует с $\hat{T}_{\tau}$:
+  \[
+    \hat{H}\,\hat{T}_{\tau} = \hat{T}_{\tau}\,\hat{H} \qquad \forall\,\tau \in \mathbb{R}.
+  \]
+\end{enumerate}
+\end{keybox}
+
+\section{Функционалы, обобщённые функции и $\delta$-функция Дирака}
+Попытка ввести «стандартный точечный базис» (аналог столбцов единичной матрицы $\mathbf{e}_k$ в $\mathbb{R}^n$) для непрерывного времени наталкивается на трудность: функция, сосредоточенная в одной точке с единичным интегралом, не принадлежит $L_2(\mathbb{R})$ (и даже не является обычной функцией).
+
+Выход даёт теория \textbf{обобщённых функций} (распределений): обобщённая функция определяется не значениями в точках, а своим действием как непрерывный линейный функционал на пространстве «хороших» (гладких, быстро убывающих) пробных функций $\varphi(t) \in \mathcal{S}(\mathbb{R})$. \textbf{Дельта-функция Дирака} $\delta(t)$ задаётся функционалом:
+\begin{equation}
+  \langle \delta, \varphi \rangle = \int_{-\infty}^{+\infty} \delta(t)\,\varphi(t)\dd t \coloneqq \varphi(0).
+\end{equation}
+Её можно строить как слабый предел последовательности гладких регулярных функций --- например, \textbf{гауссианов}:
+\begin{equation}
+  g_{\sigma}(t) = \frac{1}{\sigma\sqrt{2\pi}} \exp\!\left(-\frac{t^2}{2\sigma^2}\right),
+  \qquad
+  \lim_{\sigma \to 0^+} \int_{-\infty}^{+\infty} g_{\sigma}(t)\,\varphi(t)\dd t = \varphi(0).
+\end{equation}
+Площадь под каждым гауссианом строго равна $1$, а при $\sigma \to 0^+$ пик сужается и устремляется к бесконечности.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.72\textwidth, height=4.8cm,
+  xlabel={$t$}, ylabel={$g_{\sigma}(t)$},
+  xmin=-2.5, xmax=2.5, ymin=0, ymax=2.2,
+  grid=major, grid style={dashed,gray!30},
+  legend style={font=\small},
+  samples=150, domain=-2.5:2.5
+]
+  \addplot[thick, accent3] {exp(-x^2/(2*0.8^2))/(0.8*sqrt(2*pi))};
+  \addlegendentry{$\sigma = 0.8$}
+  \addplot[thick, accent] {exp(-x^2/(2*0.4^2))/(0.4*sqrt(2*pi))};
+  \addlegendentry{$\sigma = 0.4$}
+  \addplot[very thick, accent2] {exp(-x^2/(2*0.2^2))/(0.2*sqrt(2*pi))};
+  \addlegendentry{$\sigma = 0.2$}
+  \draw[very thick, -Latex] (axis cs:0,0) -- (axis cs:0,2.15) node[above left, font=\small]{$\delta(t)$};
+\end{axis}
+\end{tikzpicture}
+\caption{Аппроксимация дельта-функции Дирака последовательностью гауссианов $g_\sigma(t)$ при $\sigma \to 0^+$ (интеграл под каждой кривой равен $1$).}
+\end{figure}
+
+
+% ============================================================================
+% ЛЕКЦИЯ 6
+% ============================================================================
+\chapter{Свёртка, импульсная характеристика и собственные функции LTI-цепи}
+\noindent\textit{Лекция 6 (Николай Харанжевский, 09.10.2026). Темы: свойства $\delta$-функции, описание во временной области (свёртка, импульсная характеристика), циркулянтная матрица как конечномерный аналог стационарности, свойства импульсной характеристики, собственные функции $RLC$-цепи.}
+
+\section{Свойства дельта-функции Дирака}
+Все равенства понимаются в смысле действия на пробную функцию $\varphi(t)$:
+\begin{enumerate}[itemsep=2pt]
+  \item \textbf{Фильтрующее свойство:} $\displaystyle \int_{-\infty}^{+\infty} f(t)\,\delta(t - t_0)\dd t = f(t_0)$.
+  \item \textbf{Чётность и масштабирование:} $\delta(-t) = \delta(t)$, $\quad \delta(at) = \dfrac{1}{|a|}\,\delta(t)$ ($a \ne 0$).
+  \item \textbf{Производная функции Хевисайда:} $\theta'(t) = \delta(t)$.
+  \item \textbf{Производная $\delta$-функции:} $\displaystyle \int_{-\infty}^{+\infty} f(t)\,\delta'(t - t_0)\dd t = -f'(t_0)$.
+\end{enumerate}
+
+\section{Импульсная характеристика и интеграл свёртки}
+Используя фильтрующее свойство, представим произвольный входной сигнал как непрерывную суперпозицию сдвинутых дельта-функций:
+\[
+  x(t) = \int_{-\infty}^{+\infty} x(\tau)\,\delta(t - \tau)\dd \tau = \int_{-\infty}^{+\infty} x(\tau)\,(\hat{T}_{\tau}\delta)(t)\dd \tau.
+\]
+Определим \textbf{импульсную характеристику} (ИХ) как отклик системы на $\delta$-импульс: $h(t) \coloneqq \hat{H}[\delta(t)]$. В силу линейности и стационарности ($\hat{H}\hat{T}_\tau = \hat{T}_\tau \hat{H}$) получаем описание LTI-системы во временной области через \textbf{свёртку}:
+\begin{equation}
+  y(t) = \hat{H}[x](t) = \int_{-\infty}^{+\infty} x(\tau)\, h(t - \tau)\dd \tau = \int_{-\infty}^{+\infty} x(t - \tau)\, h(\tau)\dd \tau = (x * h)(t).
+\end{equation}
+
+\textbf{Конечномерный аналог (циркулянтная матрица):} в дискретном периодическом пространстве $\mathbb{C}^N$ стационарный линейный оператор задаётся \emph{циркулянтной матрицей}, каждая следующая строка которой получается циклическим сдвигом предыдущей:
+\begin{equation}
+  \begin{pmatrix} y_0 \\ y_1 \\ \vdots \\ y_{N-1} \end{pmatrix}
+  =
+  \begin{pmatrix}
+    h_0 & h_{N-1} & \cdots & h_1 \\
+    h_1 & h_0 & \cdots & h_2 \\
+    \vdots & \vdots & \ddots & \vdots \\
+    h_{N-1} & h_{N-2} & \cdots & h_0
+  \end{pmatrix}
+  \begin{pmatrix} x_0 \\ x_1 \\ \vdots \\ x_{N-1} \end{pmatrix},
+  \qquad
+  y_n = \sum_{k=0}^{N-1} h_{(n-k)\bmod N}\, x_k.
+\end{equation}
+Собственными векторами любой циркулянтной матрицы являются векторы дискретного преобразования Фурье (ДПФ)!
+
+\section{Свойства импульсной характеристики}
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Причинность (физическая реализуемость):} отклик не может опережать воздействие, т.\,е.
+  \[
+    h(t) = 0 \quad \text{при } t < 0.
+  \]
+  Тогда пределы свёртки сужаются до $\int_{0}^{t} x(t-\tau)h(\tau)\dd\tau$ (для $x(t)=0$ при $t<0$).
+  \item \textbf{Устойчивость (BIBO --- Bounded Input, Bounded Output):} ограниченному входному сигналу соответствует ограниченный выходной тогда и только тогда, когда ИХ абсолютно интегрируема:
+  \[
+    \int_{-\infty}^{+\infty} |h(t)|\dd t < \infty.
+  \]
+  \item \textbf{Связь с переходной характеристикой} $g(t) = \hat{H}[\theta(t)]$: поскольку $\delta(t) = \theta'(t)$, то $h(t) = g'(t)$ и $g(t) = \int_{-\infty}^{t} h(\tau)\dd\tau$.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.72\textwidth, height=4.4cm,
+  xlabel={$t/\tau$}, ylabel={$h(t)\cdot\tau$},
+  xmin=-1.2, xmax=5, ymin=-0.05, ymax=1.15,
+  grid=major, grid style={dashed,gray!30},
+  samples=120
+]
+  \addplot[very thick, accent, domain=-1.2:0] {0};
+  \addplot[very thick, accent, domain=0:5] {exp(-x)};
+  \draw[very thick, accent, dashed] (axis cs:0,0) -- (axis cs:0,1);
+  \fill[accent] (axis cs:0,1) circle (2pt);
+  \node[font=\small, anchor=south west, accent] at (axis cs:0.4,0.68) {$h(t) = \frac{1}{\tau}\ee^{-t/\tau}\theta(t)$};
+  \node[font=\footnotesize, anchor=south, gray!70!black] at (axis cs:-0.6,0.08) {причинность: $h=0$};
+\end{axis}
+\end{tikzpicture}
+\caption{Импульсная характеристика $RC$-ФНЧ первого порядка (причинная и устойчивая система).}
+\end{figure}
+
+\section{Собственные функции стационарного оператора}
+Поскольку системный оператор $\hat{H}$ коммутирует с оператором задержки $\hat{T}_{\tau}$, они имеют общий набор собственных функций. Для оператора задержки $(\hat{T}_{\tau} \psi)(t) = \psi(t - \tau) = \mu(\tau)\psi(t)$ решениями являются \textbf{комплексные экспоненты}:
+\begin{equation}
+  \psi_{\omega}(t) = \ee^{\jj\omega t}
+  \quad \Longrightarrow \quad
+  \hat{T}_{\tau}\ee^{\jj\omega t} = \ee^{-\jj\omega\tau}\,\ee^{\jj\omega t}.
+\end{equation}
+Действуя на $\ee^{\jj\omega t}$ оператором свёртки, убеждаемся, что это собственная функция $\hat{H}$:
+\begin{equation}
+  \hat{H}\!\left[\ee^{\jj\omega t}\right]
+  = \int_{-\infty}^{+\infty} h(\tau)\,\ee^{\jj\omega(t-\tau)}\dd\tau
+  = \underbrace{\left(\int_{-\infty}^{+\infty} h(\tau)\,\ee^{-\jj\omega\tau}\dd\tau\right)}_{H(\jj\omega)}\ee^{\jj\omega t}.
+\end{equation}
+Собственное значение $H(\jj\omega)$ называется \textbf{комплексным коэффициентом передачи} (частотной характеристикой) цепи и представляет собой преобразование Фурье от импульсной характеристики $h(t)$.
+
+
+% ============================================================================
+% ЛЕКЦИЯ 7
+% ============================================================================
+\chapter{Преобразование Фурье, частотные характеристики и импедансы}
+\noindent\textit{Лекция 7 (Николай Харанжевский, 16.10.2026). Темы: преобразование Фурье и его свойства, комплексный коэффициент передачи, АЧХ и ФЧХ, фазовая и групповая задержки, импедансы пассивных элементов, смысл отрицательных частот, симметрия спектра действительного сигнала.}
+
+\section{Преобразование Фурье и его основные свойства}
+Разложение сигнала по собственным функциям $\ee^{\jj\omega t}$ LTI-систем задаёт пару \textbf{преобразований Фурье}:
+\begin{equation}
+  X(\omega) = \mathcal{F}\{x\}(\omega) = \int_{-\infty}^{+\infty} x(t)\,\ee^{-\jj\omega t}\dd t,
+  \qquad
+  x(t) = \mathcal{F}^{-1}\{X\}(t) = \frac{1}{2\pi}\int_{-\infty}^{+\infty} X(\omega)\,\ee^{\jj\omega t}\dd\omega.
+\end{equation}
+(В циклической частоте $f = \omega/(2\pi)$ множитель $1/(2\pi)$ исчезает: $X(f) = \int x(t)\ee^{-\jj 2\pi ft}\dd t$.)
+
+\begin{table}[H]
+\centering
+\caption{Основные свойства преобразования Фурье.}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Свойство & Временная область & Частотная область \\
+\midrule
+Линейность & $\alpha x(t) + \beta y(t)$ & $\alpha X(\omega) + \beta Y(\omega)$ \\
+Сдвиг по времени & $x(t - t_0)$ & $X(\omega)\,\ee^{-\jj\omega t_0}$ \\
+Сдвиг по частоте (модуляция) & $x(t)\,\ee^{\jj\omega_0 t}$ & $X(\omega - \omega_0)$ \\
+Масштабирование & $x(at)$ & $\frac{1}{|a|} X(\omega / a)$ \\
+Дифференцирование & $x'(t)$ & $\jj\omega\, X(\omega)$ \\
+Свёртка & $(x * h)(t)$ & $X(\omega)\, H(\jj\omega)$ \\
+Равенство Парсеваля & $\int |x(t)|^2 \dd t$ & $\frac{1}{2\pi}\int |X(\omega)|^2 \dd\omega$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{АЧХ, ФЧХ, фазовая и групповая задержки}
+Комплексный коэффициент передачи записывают в показательной форме:
+\begin{equation}
+  H(\jj\omega) = \frac{Y(\omega)}{X(\omega)} = |H(\jj\omega)|\,\ee^{\jj\varphi(\omega)},
+\end{equation}
+где $|H(\jj\omega)|$ --- \textbf{амплитудно-частотная характеристика (АЧХ)}, а $\varphi(\omega) = \arg H(\jj\omega)$ --- \textbf{фазо-частотная характеристика (ФЧХ)}.
+
+При прохождении узкополосного радиосигнала с несущей $\omega_0$ и медленной огибающей $A(t)$ через систему (при гладкой ФЧХ $\varphi(\omega) \approx \varphi(\omega_0) + \varphi'(\omega_0)(\omega-\omega_0)$) огибающая и фаза несущей испытывают разные задержки:
+\begin{equation}
+  \tau_{\text{ф}}(\omega) = -\frac{\varphi(\omega)}{\omega} \quad \text{(фазовая задержка)},
+  \qquad
+  \tau_{\text{г}}(\omega) = -\frac{\dd\varphi(\omega)}{\dd\omega} \quad \text{(групповая задержка)}.
+\end{equation}
+Условие \textbf{неискажающей передачи} сигнала в рабочей полосе: $|H(\jj\omega)| = \const$ и линейная ФЧХ $\varphi(\omega) = -\omega t_0$ (тогда $\tau_{\text{ф}} = \tau_{\text{г}} = t_0 = \const$).
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[c]{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=4.4cm,
+  xlabel={$\omega / \omega_c$}, ylabel={$|H(\jj\omega)|$},
+  xmin=0, xmax=5, ymin=0, ymax=1.1,
+  grid=major, grid style={dashed,gray!30},
+  samples=120, domain=0:5
+]
+  \addplot[very thick, accent] {1/sqrt(1 + x^2)};
+  \draw[dashed, accent2] (axis cs:1,0) -- (axis cs:1,0.7071) -- (axis cs:0,0.7071);
+  \node[font=\footnotesize, anchor=east, accent2] at (axis cs:0.98,0.68) {$\frac{1}{\sqrt{2}}$};
+  \node[font=\footnotesize, anchor=north, accent2] at (axis cs:1.05,0.08) {$\omega_c$};
+  \node[font=\footnotesize, accent] at (axis cs:2.9,0.55) {$\frac{1}{\sqrt{1+(\omega/\omega_c)^2}}$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=4.4cm,
+  xlabel={$\omega / \omega_c$}, ylabel={$\varphi(\omega)$, рад / $\omega_c \tau_{\text{г}}$},
+  xmin=0, xmax=5, ymin=-1.65, ymax=1.15,
+  grid=major, grid style={dashed,gray!30},
+  legend style={font=\scriptsize, at={(0.98,0.5)}, anchor=east},
+  samples=120, domain=0:5
+]
+  \addplot[very thick, accent] {-rad(atan(x))};
+  \addlegendentry{ФЧХ $\varphi(\omega)$}
+  \addplot[very thick, accent3, dashed] {1/(1 + x^2)};
+  \addlegendentry{$\omega_c \tau_{\text{г}}(\omega)$}
+  \draw[dotted, gray] (axis cs:0,-1.5708) -- (axis cs:5,-1.5708);
+  \node[font=\scriptsize, anchor=south west] at (axis cs:3.6,-1.57) {$-\pi/2$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{АЧХ, ФЧХ и нормированная групповая задержка $RC$-фильтра нижних частот ($\omega_c = 1/(RC)$).}
+\end{figure}
+
+\section{Импедансы пассивных элементов}
+Поскольку в частотной области операция дифференцирования заменяется умножением на $\jj\omega$, а интегрирования --- делением на $\jj\omega$, компонентные уравнения становятся алгебраическими (обобщённый закон Ома $U(\omega) = Z(\jj\omega) I(\omega)$):
+\begin{equation}
+  Z_R(\jj\omega) = R, \qquad
+  Z_L(\jj\omega) = \jj\omega L, \qquad
+  Z_C(\jj\omega) = \frac{1}{\jj\omega C}.
+\end{equation}
+Для анализа стационарных линейных цепей в частотной области применимы все методы из лекций 1--3 (МКТ, Тевенен, Нортон, делители, $\mathrm{Y}\leftrightarrow\Delta$) с заменой сопротивлений $R$ на комплексные импедансы $Z(\jj\omega)$.
+
+\section{Отрицательные частоты и симметрия спектра действительного сигнала}
+Действительное гармоническое колебание по формуле Эйлера раскладывается на два комплексно-сопряжённых вращающихся вектора (фазора), один с частотой $+\omega_0$, другой с $-\omega_0$:
+\begin{equation}
+  \cos(\omega_0 t) = \frac{\ee^{\jj\omega_0 t} + \ee^{-\jj\omega_0 t}}{2}.
+\end{equation}
+Таким образом, отрицательная частота математически соответствует противоположному направлению вращения фазора на комплексной плоскости; сумма двух сопряжённых векторов всегда остаётся на действительной оси. Для любого вещественного сигнала $x(t) \in \mathbb{R}$ выполняется \textbf{эрмитова симметрия спектра}:
+\begin{equation}
+  X(-\omega) = X^*(\omega)
+  \quad \Longrightarrow \quad
+  |X(-\omega)| = |X(\omega)| \text{ (чётна)}, \quad
+  \arg X(-\omega) = -\arg X(\omega) \text{ (нечётна)}.
+\end{equation}
+
+
+% ============================================================================
+% ЛЕКЦИЯ 8
+% ============================================================================
+\chapter{Преобразование Лапласа, карта нулей и полюсов}
+\noindent\textit{Лекция 8 (Николай Харанжевский, 23.10.2026). Темы: мотивация перехода к Лапласу, преобразование Лапласа и интеграл Бромвича, свойства, примеры вычисления, дробно-рациональные $H(p)$, симметрия карты нулей и полюсов, смысл полюсов.}
+
+\section{Мотивация и определение преобразования Лапласа}
+Преобразование Фурье не сходится для нарастающих сигналов (например, $\ee^{\alpha t}\theta(t)$ при $\alpha > 0$) и неудобно для учёта ненулевых начальных условий в момент включения $t=0$. Домножая причинный сигнал на затухающий множитель $\ee^{-\sigma t}$ и вводя комплексную частоту $p = \sigma + \jj\omega$, получаем \textbf{одностороннее преобразование Лапласа}:
+\begin{equation}
+  X(p) = \mathcal{L}\{x\}(p) = \int_{0^-}^{+\infty} x(t)\,\ee^{-pt}\dd t, \qquad \RePart(p) > \sigma_0.
+\end{equation}
+Параметр $\sigma_0$ --- абсцисса сходимости; полуплоскость $\RePart(p) > \sigma_0$ называется \textbf{областью сходимости} (ROC).
+
+Обратное преобразование задаётся \textbf{интегралом Бромвича} вдоль вертикальной прямой в области сходимости ($c > \sigma_0$):
+\begin{equation}
+  x(t) = \mathcal{L}^{-1}\{X\}(t) = \frac{1}{2\pi\jj}\int_{c - \jj\infty}^{c + \jj\infty} X(p)\,\ee^{pt}\dd p
+  = \sum_{k} \operatorname{Res}_{p = p_k}\!\left[X(p)\,\ee^{pt}\right] \qquad (t > 0),
+\end{equation}
+где при замыкании контура влево используется теорема Коши о вычетах.
+
+\section{Свойства и базовые примеры}
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Дифференцирование:} $\mathcal{L}\{x'(t)\} = p X(p) - x(0^-)$ (автоматический учёт начальных условий!).
+  \item \textbf{Интегрирование:} $\mathcal{L}\!\left\{\int_0^t x(\tau)\dd\tau\right\} = \frac{X(p)}{p}$.
+  \item \textbf{Сдвиг по времени:} $\mathcal{L}\{x(t - t_0)\theta(t - t_0)\} = \ee^{-p t_0} X(p)$ ($t_0 > 0$).
+  \item \textbf{Сдвиг в $p$-плоскости:} $\mathcal{L}\{\ee^{p_0 t} x(t)\} = X(p - p_0)$.
+  \item \textbf{Свёртка:} $\mathcal{L}\{x * h\} = X(p)\, H(p)$.
+  \item \textbf{Примеры изображений:} $\delta(t) \leftrightarrow 1$, $\;\theta(t) \leftrightarrow \frac{1}{p}$, $\;\ee^{-\alpha t}\theta(t) \leftrightarrow \frac{1}{p + \alpha}$, $\;\sin(\omega_0 t)\theta(t) \leftrightarrow \frac{\omega_0}{p^2 + \omega_0^2}$, $\;\cos(\omega_0 t)\theta(t) \leftrightarrow \frac{p}{p^2 + \omega_0^2}$.
+\end{itemize}
+Импедансы в операторной форме ($p = \sigma + \jj\omega$): $Z_R(p) = R$, $Z_L(p) = pL$, $Z_C(p) = \frac{1}{pC}$.
+
+\section{Дробно-рациональные передаточные функции и смысл полюсов}
+Для любой линейной цепи из сосредоточенных элементов $R, L, C$ передаточная функция $H(p)$ является \textbf{дробно-рациональной}:
+\begin{equation}
+  H(p) = K\,\frac{B(p)}{A(p)} = K\,\frac{\prod_{m=1}^{M} (p - z_m)}{\prod_{n=1}^{N} (p - p_n)}.
+\end{equation}
+Корни числителя $z_m$ называются \textbf{нулями}, а корни знаменателя $p_n$ --- \textbf{полюсами} системы. Поскольку коэффициенты полиномов $A(p)$ и $B(p)$ действительны (следствие вещественности $h(t)$), карта нулей и полюсов \textbf{симметрична относительно действительной оси}: комплексные корни всегда встречаются сопряжёнными парами $p_n, p_n^*$.
+
+\begin{keybox}[Физический смысл расположения полюсов]
+Простой полюс $p_n = \sigma_n + \jj\omega_n$ порождает в импульсной характеристике слагаемое вида $c_n \ee^{\sigma_n t}\ee^{\jj\omega_n t}\theta(t)$:
+\begin{itemize}[itemsep=1pt]
+  \item $\RePart(p_n) = \sigma_n < 0$ (левая полуплоскость) --- \textbf{затухающий} процесс (система \textbf{устойчива}).
+  \item $\RePart(p_n) = 0$ (мнимая ось) --- \textbf{незатухающие} гармонические колебания (граница устойчивости).
+  \item $\RePart(p_n) > 0$ (правая полуплоскость) --- \textbf{экспоненциальный рост} (система \textbf{неустойчива}).
+\end{itemize}
+Комплексно-сопряжённая пара полюсов $p_{1,2} = -\delta \pm \jj\omega_1$ отвечает затухающим колебаниям $\ee^{-\delta t}\cos(\omega_1 t + \psi)$; расстояние от начала координат равно собственной частоте $\omega_0 = \sqrt{\delta^2 + \omega_1^2}$.
+\end{keybox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.92]
+  % Область устойчивости
+  \fill[accent3!10] (-4.2,-2.2) rectangle (0,2.2);
+  \fill[accent2!10] (0,-2.2) rectangle (2.6,2.2);
+  % Оси
+  \draw[-Latex, thick] (-4.4,0) -- (2.9,0) node[right]{$\sigma = \RePart(p)$};
+  \draw[-Latex, thick] (0,-2.4) -- (0,2.5) node[above]{$\omega = \ImPart(p)$};
+  % Полюсы RLC
+  \draw[dashed, gray] (0,0) circle (2.0);
+  \node[accent, very thick, font=\Large] at (-0.8,1.83) {$\times$};
+  \node[accent, very thick, font=\Large] at (-0.8,-1.83) {$\times$};
+  \draw[dotted, accent] (0,0) -- (-0.8,1.83) node[midway, right, font=\scriptsize]{$\omega_0$};
+  \draw[dotted, accent] (-0.8,1.83) -- (-0.8,0) node[below, font=\scriptsize]{$-\delta$};
+  \draw[dotted, accent] (-0.8,1.83) -- (0,1.83) node[right, font=\scriptsize]{$\jj\omega_1$};
+  % Действительный полюс
+  \node[accent, font=\Large] at (-2.9,0) {$\times$};
+  % Нуль
+  \draw[thick, accent2, fill=white] (0,0) circle (3pt);
+  % Неустойчивый полюс
+  \node[accent2, font=\Large] at (1.3,0.9) {$\times$};
+  \node[accent2, font=\Large] at (1.3,-0.9) {$\times$};
+  % Подписи областей
+  \node[font=\footnotesize, accent3!80!black, align=center] at (-2.6,1.75) {Устойчивость\\$\RePart(p) < 0$};
+  \node[font=\footnotesize, accent2!80!black, align=center] at (1.45,1.75) {Неустойчивость\\$\RePart(p) > 0$};
+\end{tikzpicture}
+\caption{Комплексная плоскость $p$: симметрия полюсов ($\times$) и нулей ($\circ$) относительно действительной оси.}
+\end{figure}
+
+
+% ============================================================================
+% ЛЕКЦИЯ 9
+% ============================================================================
+\chapter{Длинные линии передачи: телеграфные уравнения и режимы нагрузки}
+\noindent\textit{Лекция 9 (Руслан Зарипов, 30.10.2026). Темы: физическая модель длинной линии, решение и условие Хевисайда, переход $U/I \leftrightarrow A/B$, входное сопротивление при разных нагрузках, четвертьволновая линия.}
+
+\section{Телеграфные уравнения}
+Когда длина линии передачи $\ell$ сопоставима с длиной волны $\lambda$ в ней, нельзя считать ток и напряжение одинаковыми вдоль проводника (квазистационарное приближение нарушается). Линию разбивают на бесконечно малые участки $\dd x$ с погонными параметрами: $R_1$ [Ом/м], $L_1$ [Гн/м], $G_1$ [См/м], $C_1$ [Ф/м] (рис.~\ref{fig:tline_cell}).
+
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[scale=0.86, transform shape]
+  \draw (0,2.2) node[left]{$u(x,t)$} to[R, l=$R_1\dd x$, o-, i={$i(x,t)$}] (2.4,2.2)
+              to[L, l=$L_1\dd x$] (4.6,2.2)
+              to[short, -*] (5.6,2.2)
+              to[short, -o, i={$i(x+\dd x,t)$}] (7.2,2.2) node[right]{$u(x+\dd x,t)$};
+  \draw (5.0,2.2) to[R, l_=$G_1\dd x$, *-*] (5.0,0);
+  \draw (6.1,2.2) to[C, l=$C_1\dd x$, *-*] (6.1,0);
+  \draw (0,0) to[short, o-o] (7.2,0);
+\end{circuitikz}
+\caption{Элементарная ячейка длиной $\dd x$ длинной линии передачи.}
+\label{fig:tline_cell}
+\end{figure}
+
+Применяя законы Кирхгофа к ячейке, получаем \textbf{телеграфные уравнения}:
+\begin{equation}
+  -\frac{\partial u}{\partial x} = R_1 i + L_1 \frac{\partial i}{\partial t},
+  \qquad
+  -\frac{\partial i}{\partial x} = G_1 u + C_1 \frac{\partial u}{\partial t}.
+\end{equation}
+В гармоническом режиме ($u(x,t) = \RePart[U(x)\ee^{\jj\omega t}]$) получаем уравнения Гельмгольца:
+\begin{equation}
+  \frac{\dd^2 U}{\dd x^2} = \gamma^2 U,
+  \qquad
+  \gamma = \alpha + \jj\beta = \sqrt{(R_1 + \jj\omega L_1)(G_1 + \jj\omega C_1)},
+  \qquad
+  Z_0 = \sqrt{\frac{R_1 + \jj\omega L_1}{G_1 + \jj\omega C_1}}.
+\end{equation}
+Здесь $\gamma$ --- постоянная распространения ($\alpha$ --- затухание, $\beta$ --- фазовая постоянная), $Z_0$ --- волновое сопротивление линии.
+
+\section{Условие Хевисайда (линия без искажений)}
+В общем случае $\alpha(\omega)$ и фазовая скорость $v_{\text{ф}}(\omega) = \omega / \beta(\omega)$ зависят от частоты (дисперсия). \textbf{Условие Хевисайда}:
+\begin{equation}
+  \frac{R_1}{L_1} = \frac{G_1}{C_1}
+  \quad \Longrightarrow \quad
+  \alpha = \sqrt{R_1 G_1} = \const, \quad
+  \beta = \omega\sqrt{L_1 C_1}, \quad
+  Z_0 = \sqrt{\frac{L_1}{C_1}} = \const.
+\end{equation}
+При выполнении этого условия сигналы любой формы распространяются по линии с одинаковой скоростью $v = 1/\sqrt{L_1 C_1}$ и одинаковым ослаблением, без дисперсионных искажений.
+
+\section{Переход $U/I \leftrightarrow A/B$ (прямая и обратная волны)}
+Общее решение системы представляется в виде суперпозиции \textbf{падающей} ($A$, бежит в сторону $+x$) и \textbf{отражённой} ($B$, бежит в сторону $-x$) волн:
+\begin{equation}
+  \begin{pmatrix} U(x) \\ I(x) \end{pmatrix}
+  =
+  \begin{pmatrix} 1 & 1 \\ 1/Z_0 & -1/Z_0 \end{pmatrix}
+  \begin{pmatrix} A(x) \\ B(x) \end{pmatrix},
+  \qquad
+  A(x) = A_0 \ee^{-\gamma x}, \quad B(x) = B_0 \ee^{+\gamma x}.
+\end{equation}
+Обратное преобразование:
+\begin{equation}
+  A(x) = \frac{U(x) + Z_0 I(x)}{2}, \qquad B(x) = \frac{U(x) - Z_0 I(x)}{2}.
+\end{equation}
+
+\section{Входное сопротивление линии без потерь и четвертьволновый трансформатор}
+Для линии без потерь ($R_1 = G_1 = 0$, $\gamma = \jj\beta$, $\beta = 2\pi/\lambda$) длиной $\ell$, нагруженной на импеданс $Z_{\loadIdx}$, входное сопротивление равно:
+\begin{equation}
+  Z_{\inIdx} = Z_0\,\frac{Z_{\loadIdx} + \jj Z_0 \tan(\beta\ell)}{Z_0 + \jj Z_{\loadIdx} \tan(\beta\ell)}.
+\end{equation}
+Важнейшие частные случаи:
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Согласованная нагрузка} ($Z_{\loadIdx} = Z_0$): $Z_{\inIdx} = Z_0$ при любой длине $\ell$, отражения нет ($B = 0$).
+  \item \textbf{Короткозамкнутая линия} ($Z_{\loadIdx} = 0$): $Z_{\inIdx} = \jj Z_0 \tan(\beta\ell)$. При $\ell < \lambda/4$ --- \emph{катушка индуктивности}; при $\lambda/4 < \ell < \lambda/2$ --- \emph{конденсатор}; при $\ell = \lambda/4$ --- параллельный колебательный контур ($Z_{\inIdx} = \infty$).
+  \item \textbf{Разомкнутая линия (ХХ)} ($Z_{\loadIdx} = \infty$): $Z_{\inIdx} = -\jj Z_0 \cot(\beta\ell)$. При $\ell < \lambda/4$ --- \emph{конденсатор}; при $\ell = \lambda/4$ --- последовательный резонанс ($Z_{\inIdx} = 0$).
+  \item \textbf{Четвертьволновая линия} ($\ell = \lambda/4$, $\beta\ell = \pi/2$):
+  \begin{equation}
+    Z_{\inIdx} = \frac{Z_0^2}{Z_{\loadIdx}} \quad \text{(инвертор / трансформатор сопротивлений)}.
+  \end{equation}
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.72\textwidth, height=4.6cm,
+  xlabel={Электрическая длина $\ell/\lambda$}, ylabel={$\ImPart(Z_{\inIdx})/Z_0$},
+  xmin=0, xmax=1.0, ymin=-4, ymax=4,
+  xtick={0,0.25,0.5,0.75,1.0},
+  xticklabels={$0$,$\lambda/4$,$\lambda/2$,$3\lambda/4$,$\lambda$},
+  grid=major, grid style={dashed,gray!30},
+  legend style={font=\small, at={(0.98,0.97)}, anchor=north east},
+  restrict y to domain=-5:5, samples=120
+]
+  \addplot[very thick, accent, domain=0:0.23] {tan(deg(2*pi*x))};
+  \addlegendentry{КЗ: $\tan(\beta\ell)$}
+  \addplot[very thick, accent, domain=0.27:0.73, forget plot] {tan(deg(2*pi*x))};
+  \addplot[very thick, accent, domain=0.77:1.0, forget plot] {tan(deg(2*pi*x))};
+
+  \addplot[very thick, accent2, dashed, domain=0.02:0.48] {-1/tan(deg(2*pi*x))};
+  \addlegendentry{ХХ: $-\cot(\beta\ell)$}
+  \addplot[very thick, accent2, dashed, domain=0.52:0.98, forget plot] {-1/tan(deg(2*pi*x))};
+\end{axis}
+\end{tikzpicture}
+\caption{Зависимость реактивного входного сопротивления короткозамкнутого и разомкнутого отрезков линии без потерь от длины $\ell/\lambda$.}
+\end{figure}
+
+
+% ============================================================================
+% ЛЕКЦИЯ 10 (РЕКОНСТРУКЦИЯ ПО СОСЕДНИМ ЛЕКЦИЯМ)
+% ============================================================================
+\chapter{Коэффициент отражения, КСВ, диаграмма Смита и согласование линий}
+\begin{notebox}[О восстановлении темы лекции 10]
+Метаданные и таймкоды видео лекции 10 (Руслан Зарипов, 06.11.2026) не были получены со страницы YouTube. Поскольку в описании лекции 9 явно указано «в первой части рассматривается...», этот раздел посвящён стандартному продолжению темы длинных линий (коэффициент отражения, стоячие волны, КСВ, диаграмма Смита, согласование).
+\end{notebox}
+
+\section{Коэффициент отражения и стоячие волны (КСВ)}
+Отношение амплитуды отражённой волны к падающей на нагрузке $Z_{\loadIdx}$ задаёт \textbf{комплексный коэффициент отражения}:
+\begin{equation}
+  \Gamma_{\loadIdx} = \frac{B}{A}\bigg|_{x=\ell} = \frac{Z_{\loadIdx} - Z_0}{Z_{\loadIdx} + Z_0},
+  \qquad
+  |\Gamma_{\loadIdx}| \le 1 \quad (\text{для пассивной нагрузки}).
+\end{equation}
+При смещении от нагрузки к генератору на расстояние $d = \ell - x$ в линии без потерь коэффициент отражения вращается по окружности постоянного радиуса:
+\[
+  \Gamma(d) = \Gamma_{\loadIdx}\,\ee^{-\jj 2\beta d}.
+\]
+Интерференция падающей и отражённой волн образует вдоль линии стоячую волну напряжения с чередующимися максимумами $U_{\max} = |A|(1 + |\Gamma_{\loadIdx}|)$ и минимумами $U_{\min} = |A|(1 - |\Gamma_{\loadIdx}|)$ (период равен $\lambda/2$). Мера качества согласования --- \textbf{коэффициент стоячей волны (КСВ / SWR)}:
+\begin{equation}
+  \mathrm{SWR} = \frac{U_{\max}}{U_{\min}} = \frac{1 + |\Gamma_{\loadIdx}|}{1 - |\Gamma_{\loadIdx}|} \in [1, \infty).
+\end{equation}
+При идеальном согласовании $\Gamma_{\loadIdx} = 0$, $\mathrm{SWR} = 1$, отражённая волна отсутствует (режим бегущей волны).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.75\textwidth, height=4.4cm,
+  xlabel={Расстояние от нагрузки $d/\lambda$}, ylabel={$|U(d)| / |A|$},
+  xmin=0, xmax=1.0, ymin=0, ymax=1.75,
+  xtick={0,0.25,0.5,0.75,1.0},
+  xticklabels={$0$,$\lambda/4$,$\lambda/2$,$3\lambda/4$,$\lambda$},
+  grid=major, grid style={dashed,gray!30},
+  legend style={font=\small, at={(0.98,0.97)}, anchor=north east},
+  samples=140, domain=0:1.0
+]
+  \addplot[very thick, accent] {sqrt(1 + 0.5^2 + 2*0.5*cos(deg(4*pi*x)))};
+  \addlegendentry{$|\Gamma_{\loadIdx}| = 0.5$ ($\mathrm{SWR}=3$)}
+  \addplot[thick, accent3, dashed] {1};
+  \addlegendentry{$|\Gamma_{\loadIdx}| = 0$ (согласовано)}
+  \draw[dotted, accent2] (axis cs:0,1.5) -- (axis cs:1,1.5) node[pos=0.14, above, font=\scriptsize]{$U_{\max}$};
+  \draw[dotted, accent2] (axis cs:0,0.5) -- (axis cs:1,0.5) node[pos=0.39, below, font=\scriptsize]{$U_{\min}$};
+\end{axis}
+\end{tikzpicture}
+\caption{Распределение амплитуды напряжения стоячей волны вдоль линии без потерь при действительном $\Gamma_{\loadIdx} = 0.5$.}
+\end{figure}
+
+\section{Диаграмма Вольперта--Смита и согласование импедансов}
+\textbf{Диаграмма Смита} --- конформное отображение правой полуплоскости нормированных импедансов $z = Z/Z_0 = r + \jj x$ ($r \ge 0$) в единичный круг $|\Gamma| \le 1$:
+\begin{equation}
+  \Gamma = \frac{z - 1}{z + 1} \qquad \Longleftrightarrow \qquad z = \frac{1 + \Gamma}{1 - \Gamma}.
+\end{equation}
+Линии постоянного активного сопротивления $r = \const$ переходят в окружности с центрами $\left(\frac{r}{r+1},\, 0\right)$ и радиусами $\frac{1}{r+1}$; линии постоянного реактивного сопротивления $x = \const$ --- в дуги окружностей с центрами $\left(1,\, \frac{1}{x}\right)$ и радиусами $\frac{1}{|x|}$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=2.2]
+  % Единичный круг (r = 0)
+  \draw[very thick, accent] (0,0) circle (1);
+  \draw[thick, gray!70] (-1,0) -- (1,0);
+  % Окружности r = const: r=0.5 (c=1/3, rad=2/3), r=1 (c=0.5, rad=0.5), r=2 (c=2/3, rad=1/3)
+  \draw[thin, accent!70] (0.333,0) circle (0.667);
+  \draw[thin, accent!70] (0.5,0) circle (0.5);
+  \draw[thin, accent!70] (0.667,0) circle (0.333);
+  % Отрезки дуг x = +/- 1 (clipping inside unit circle)
+  \begin{scope}
+    \clip (0,0) circle (1);
+    \draw[thin, accent2!75] (1,1) circle (1);
+    \draw[thin, accent2!75] (1,-1) circle (1);
+    \draw[thin, accent2!55, dashed] (1,2) circle (2);
+    \draw[thin, accent2!55, dashed] (1,-2) circle (2);
+  \end{scope}
+  % Окружность постоянного |Gamma| = 0.5
+  \draw[thick, accent3, dashed, -Latex] (0,0) circle (0.5);
+  \fill[accent3] (0.5,0) circle (0.03);
+  \fill[black] (0,0) circle (0.025);
+  % Подписи
+  \node[font=\scriptsize, left] at (-1,0) {КЗ ($z=0$)};
+  \node[font=\scriptsize, right] at (1,0) {ХХ ($z=\infty$)};
+  \node[font=\scriptsize, below right] at (0,0) {$z=1$};
+  \node[font=\scriptsize, accent!90!black] at (0.05,0.12) {$r=1$};
+  \node[font=\scriptsize, accent2] at (0.28,0.82) {$x=+1$};
+  \node[font=\scriptsize, accent2] at (0.28,-0.82) {$x=-1$};
+  \node[font=\scriptsize, accent3, above] at (-0.18,0.5) {$|\Gamma|=\const$};
+\end{tikzpicture}
+\caption{Упрощённая диаграмма Вольперта--Смита: окружности $r = \const$, дуги $x = \const$ и траектория смещения по линии без потерь ($|\Gamma|=\const$).}
+\end{figure}
+
+Основные методы узкополосного согласования:
+\begin{enumerate}[itemsep=2pt]
+  \item \textbf{Четвертьволновый трансформатор} (для действительных $Z_{\text{ист}}$ и $Z_{\loadIdx}$): отрезок $\lambda/4$ с волновым сопротивлением $Z_T = \sqrt{Z_{\text{ист}} Z_{\loadIdx}}$.
+  \item \textbf{Шлейфовое согласование:} перемещение по линии до точки, где $\RePart(Y/Y_0) = 1$, и параллельное подключение КЗ- или ХХ-шлейфа, компенсирующего мнимую часть проводимости.
+\end{enumerate}
+
+
+% ============================================================================
+% ЛЕКЦИЯ 11
+% ============================================================================
+\chapter{Шумы, слабые сигналы, децибелы и цветные шумы}
+\noindent\textit{Лекция 11 (Максим Сажнев, 13.11.2026). Темы: шумы и слабые сигналы, мощность и уровень шума, децибелы, спектральная плотность, белый, розовый и коричневый шумы, шумовое напряжение.}
+
+\section{Мощность шума и децибелы}
+Шум --- случайный флуктуационный процесс с нулевым средним (в типичной модели), ограничивающий снизу минимально обнаружимый уровень полезного сигнала. Для количественного сравнения в огромном динамическом диапазоне используют логарифмические единицы --- \textbf{децибелы (дБ)}:
+\begin{equation}
+  G_{\dB} = 10 \log_{10}\!\left(\frac{P_2}{P_1}\right)
+  = 20 \log_{10}\!\left(\frac{U_2}{U_1}\right)
+  \quad (\text{при равных сопротивлениях}).
+\end{equation}
+Абсолютные логарифмические уровни задаются относительно фиксированного эталона:
+\begin{itemize}[itemsep=1pt]
+  \item $\text{дБм}$ ($\mathrm{dBm}$): $P_0 = 1\text{ мВт}$ (например, $0\text{ дБм} = 1\text{ мВт}$, $-30\text{ дБм} = 1\text{ мкВт}$);
+  \item $\text{дБВт}$ ($\mathrm{dBW}$): $P_0 = 1\text{ Вт}$ ($P_{\text{дБм}} = P_{\text{дБВт}} + 30$);
+  \item $\text{дБВ}$ ($\mathrm{dBV}$): $U_0 = 1\text{ В}_{\text{скз}}$.
+\end{itemize}
+\textbf{Отношение сигнал/шум (SNR):} $\SNR = P_{\text{с}} / P_{\text{ш}}$, в децибелах $\SNR_{\dB} = 10\log_{10}(P_{\text{с}} / P_{\text{ш}})$.
+
+\section{Спектральная плотность мощности и шумовое напряжение}
+Для стационарного случайного процесса вводят \textbf{спектральную плотность мощности (СПМ)} $S(f)$: по мощности (в Вт/Гц) либо по квадрату напряжения (в $\text{В}^2/\text{Гц}$). Среднеквадратичное (действующее) шумовое напряжение в полосе частот $[f_1, f_2]$ равно:
+\begin{equation}
+  u_{\text{ш}} = \sqrt{\overline{u^2}} = \sqrt{\int_{f_1}^{f_2} S_u(f)\dd f}.
+\end{equation}
+Плотность шумового напряжения $\sqrt{S_u(f)}$ измеряется в $\text{В}/\sqrt{\text{Гц}}$ (часто в нВ$/\sqrt{\text{Гц}}$). Для белого шума в полосе шириной $\Delta f$ имеем $u_{\text{ш}} = \sqrt{S_u\,\Delta f}$ (растёт как $\sqrt{\Delta f}$).
+
+\section{Белый, розовый и коричневый шумы}
+Цветные шумы классифицируются по степенному закону спада СПМ $S(f) \propto f^{-\alpha}$:
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Белый шум ($\alpha = 0$):} $S(f) = \const$ (равная мощность на единицу частоты Гц). Пример: тепловой и дробовый шум.
+  \item \textbf{Розовый шум / фликкер-шум ($1/f$, $\alpha = 1$):} $S(f) \propto 1/f$ (спад $-3\text{ дБ/октава}$ или $-10\text{ дБ/декада}$). Обладает \emph{равной мощностью в каждой октаве или декаде}: $\int_{f_1}^{2f_1} \frac{c}{f}\dd f = c\ln 2 = \const$.
+  \item \textbf{Коричневый (броуновский / красный) шум ($\alpha = 2$):} $S(f) \propto 1/f^2$ (спад $-6\text{ дБ/октава}$ или $-20\text{ дБ/декада}$). Получается интегрированием белого шума.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.72\textwidth, height=4.6cm,
+  xmode=log, ymode=log,
+  xlabel={Частота $f$ (отн. ед.)}, ylabel={СПМ $S(f)$ (отн. ед.)},
+  xmin=0.1, xmax=100, ymin=1e-4, ymax=1e2,
+  grid=major, grid style={dashed,gray!30},
+  legend style={font=\small, at={(0.03,0.05)}, anchor=south west},
+  samples=40, domain=0.1:100
+]
+  \addplot[very thick, gray!70!black] {1};
+  \addlegendentry{Белый ($S \propto f^0$, $0$ дБ/дек)}
+  \addplot[very thick, accent2] {1/x};
+  \addlegendentry{Розовый ($S \propto f^{-1}$, $-10$ дБ/дек)}
+  \addplot[very thick, Brown] {1/(x^2)};
+  \addlegendentry{Коричневый ($S \propto f^{-2}$, $-20$ дБ/дек)}
+\end{axis}
+\end{tikzpicture}
+\caption{Спектральные плотности мощности белого, розового ($1/f$) и коричневого ($1/f^2$) шумов в двойном логарифмическом масштабе.}
+\end{figure}
+
+
+% ============================================================================
+% ЛЕКЦИЯ 12
+% ============================================================================
+\chapter{Корреляция, теорема Винера--Хинчина, тепловой шум и коэффициент шума}
+\noindent\textit{Лекция 12 (Максим Сажнев, 20.11.2026). Темы: АКФ и время корреляции, теорема Винера--Хинчина, прохождение шума через фильтр, $RC$-фильтр и эквивалентная шумовая полоса, тепловой шум и $kT/C$, колебательный контур, модели шумящего резистора, суммирование шумов, шум делителя, \texttt{onoise}/\texttt{inoise}, коэффициент шума и шумовая температура.}
+
+\section{Автокорреляционная функция и теорема Винера--Хинчина}
+Для стационарного в широком смысле случайного процесса $x(t)$ вводят \textbf{автокорреляционную функцию (АКФ)}:
+\begin{equation}
+  R_x(\tau) = \mathbb{E}[x(t)\, x(t + \tau)].
+\end{equation}
+Величина $R_x(0) = \overline{x^2}$ равна полной средней мощности (дисперсии) процесса. \textbf{Время корреляции} $\tau_{\text{к}}$ характеризует масштаб времени, на котором отсчёты процесса статистически зависимы (для белого шума $R_x(\tau) \propto \delta(\tau)$ и $\tau_{\text{к}} \to 0$).
+
+\begin{keybox}[Теорема Винера--Хинчина]
+АКФ и двусторонняя спектральная плотность мощности $S_{\text{дв}}(\omega)$ связаны парой преобразований Фурье:
+\[
+  S_{\text{дв}}(\omega) = \int_{-\infty}^{+\infty} R_x(\tau)\,\ee^{-\jj\omega\tau}\dd\tau,
+  \qquad
+  R_x(\tau) = \frac{1}{2\pi}\int_{-\infty}^{+\infty} S_{\text{дв}}(\omega)\,\ee^{\jj\omega\tau}\dd\omega.
+\]
+Для вещественного шума $S_{\text{дв}}(f)$ чётна. В инженерной практике часто используют \textbf{одностороннюю} СПМ ($f \ge 0$), складывающую вклады $+f$ и $-f$:
+\[
+  S_{\text{одн}}(f) = 2\,S_{\text{дв}}(f) \quad (f > 0).
+\]
+\end{keybox}
+
+\section{Прохождение шума через фильтр и эквивалентная шумовая полоса}
+При прохождении стационарного шума через LTI-систему с передаточной функцией $H(\jj\omega)$ СПМ на выходе преобразуется по закону:
+\begin{equation}
+  S_y(f) = |H(\jj 2\pi f)|^2\, S_x(f).
+\end{equation}
+Для белого входного шума ($S_x(f) = S_0$) полная выходная мощность равна $S_0 \int_0^{\infty} |H(\jj 2\pi f)|^2\dd f$. Это мотивирует определение \textbf{эквивалентной шумовой полосы (ЭШП)} $\Delta f_{\text{ш}}$ --- ширины идеального прямоугольного фильтра с тем же максимумом усиления $|H_{\max}|$, пропускающего ту же мощность белого шума:
+\begin{equation}
+  \Delta f_{\text{ш}} = \frac{1}{|H_{\max}|^2}\int_{0}^{\infty} |H(\jj 2\pi f)|^2 \dd f.
+\end{equation}
+Для \textbf{$RC$-ФНЧ первого порядка} с частотой среза $f_c = \frac{1}{2\pi RC}$ и $|H(\jj 2\pi f)|^2 = \frac{1}{1 + (f/f_c)^2}$:
+\begin{equation}
+  \Delta f_{\text{ш}} = \int_{0}^{\infty} \frac{\dd f}{1 + (f/f_c)^2}
+  = f_c \left.\arctan\!\left(\frac{f}{f_c}\right)\right|_0^{\infty}
+  = \frac{\pi}{2}\, f_c \approx 1{,}57\, f_c = \frac{1}{4RC}.
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.72\textwidth, height=4.4cm,
+  xlabel={Частота $f / f_c$}, ylabel={$|H(\jj 2\pi f)|^2$},
+  xmin=0, xmax=5.5, ymin=0, ymax=1.12,
+  grid=major, grid style={dashed,gray!30},
+  legend style={font=\small, at={(0.98,0.96)}, anchor=north east},
+  samples=120, domain=0:5.5
+]
+  \addplot[very thick, accent, fill=accent!15, domain=0:5.5] {1/(1 + x^2)} \closedcycle;
+  \addlegendentry{Спектр $RC$-фильтра $\frac{1}{1+(f/f_c)^2}$}
+  \addplot[very thick, accent2, dashed] coordinates {(0,1) (1.5708,1) (1.5708,0)};
+  \addlegendentry{Прямоугольник ЭШП ($\Delta f_{\text{ш}} = \frac{\pi}{2}f_c$)}
+  \node[font=\footnotesize, anchor=north, accent2] at (axis cs:1.57,0.97) {};
+  \draw[dotted, gray!80!black] (axis cs:1,0) -- (axis cs:1,0.5);
+  \node[font=\scriptsize, anchor=south west] at (axis cs:1.0,0.03) {$f_c$};
+  \node[font=\scriptsize, anchor=south west, accent2] at (axis cs:1.6,0.03) {$\frac{\pi}{2}f_c$};
+\end{axis}
+\end{tikzpicture}
+\caption{Эквивалентная шумовая полоса $RC$-фильтра: площади под кривой и под прямоугольником шириной $\frac{\pi}{2}f_c$ равны.}
+\end{figure}
+
+\section{Тепловой шум Найквиста--Джонсона и шум $k_B T / C$}
+Всякий резистор сопротивлением $R$ при абсолютной температуре $T$ генерирует белый (вплоть до инфракрасных частот, где $hf \ll k_B T$) \textbf{тепловой шум}. Его можно моделировать двумя эквивалентными способами (рис.~\ref{fig:noisy_res}, односторонние СПМ):
+\begin{equation}
+  S_u(f) = 4 k_B T R \;\;[\text{В}^2/\text{Гц}]
+  \qquad \Longleftrightarrow \qquad
+  S_i(f) = \frac{4 k_B T}{R} \;\;[\text{А}^2/\text{Гц}],
+\end{equation}
+где $k_B \approx 1{,}38 \times 10^{-23}\text{ Дж/К}$ --- постоянная Больцмана.
+
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[scale=0.84, transform shape]
+  % Последовательная модель (ИН)
+  \draw (0,0) to[V, l=$u_{\text{ш}}$] (0,2.2)
+              to[R, l=$R$] (2.6,2.2)
+              to[short, -o] (3.3,2.2);
+  \draw (0,0) to[short, -o] (3.3,0);
+  \node[font=\footnotesize, align=center] at (1.5,-0.75) {Модель ИН:\\$S_u = 4 k_B T R$};
+
+  % Параллельная модель (ИТ)
+  \begin{scope}[xshift=5.2cm]
+    \draw (0,0) to[I, l=$i_{\text{ш}}$] (0,2.2)
+                to[short, -*] (1.8,2.2)
+                to[short, -o] (3.1,2.2);
+    \draw (1.8,2.2) to[R, l=$R$] (1.8,0);
+    \draw (0,0) to[short, -*] (1.8,0) to[short, -o] (3.1,0);
+    \node[font=\footnotesize, align=center] at (1.5,-0.75) {Модель ИТ:\\$S_i = 4 k_B T / R$};
+  \end{scope}
+\end{circuitikz}
+\caption{Две эквивалентные модели шумящего резистора (Тевенена и Нортона).}
+\label{fig:noisy_res}
+\end{figure}
+
+Для $RC$-фильтра с шумящим резистором $R$ полная дисперсия напряжения на конденсаторе $C$:
+\begin{equation}
+  \overline{u_C^2} = S_u \cdot \Delta f_{\text{ш}} = (4 k_B T R)\left(\frac{1}{4RC}\right) = \frac{k_B T}{C}.
+\end{equation}
+\textbf{Шум $k_B T/C$ не зависит от $R$!} Увеличение $R$ поднимает СПМ шума, но пропорционально сужает шумовую полосу. То же фундаментальное значение $\overline{u_C^2} = k_B T / C$ сохраняется и в параллельном $RLC$-контуре (следствие теоремы о равнораспределении энергии: $\frac{1}{2}C\overline{u_C^2} = \frac{1}{2}k_B T$).
+
+\section{Суммирование шумов, \texttt{onoise}/\texttt{inoise} и коэффициент шума}
+Для \textbf{некоррелированных} источников шума складываются мощности (СПМ / дисперсии): $\overline{(u_1 + u_2)^2} = \overline{u_1^2} + \overline{u_2^2}$.
+
+Для резистивного делителя ($R_1, R_2$) выходной тепловой шум совпадает с тепловым шумом эквивалентного выходного сопротивления $R_{\eqIdx} = R_1 \parallel R_2$:
+\begin{equation}
+  S_{u,\outIdx} = 4 k_B T (R_1 \parallel R_2).
+\end{equation}
+Для характеристики четырёхполюсника с коэффициентом передачи $K$ используют:
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Выходной шум (\texttt{onoise}):} $S_{\outIdx}(f)$ --- полная СПМ шума на выходе.
+  \item \textbf{Шум, приведённый ко входу (\texttt{inoise}):} $S_{\inIdx,\text{прив}}(f) = \dfrac{S_{\outIdx}(f)}{|K(\jj 2\pi f)|^2}$.
+  \item \textbf{Коэффициент шума (Noise Factor $F$ / Noise Figure $\mathrm{NF}$):} мера ухудшения отношения сигнал/шум при прохождении через каскад при стандартной температуре источника $T_0 = 290\text{ К}$:
+  \begin{equation}
+    F = \frac{\SNR_{\inIdx}}{\SNR_{\outIdx}}
+      = \frac{S_{\text{ш,вых}}}{|K|^2\, S_{\text{ш,ист}}}
+      = 1 + \frac{S_{\text{ш,доб}}}{|K|^2\, S_{\text{ш,ист}}}
+      = 1 + \frac{T_{\text{ш}}}{T_0},
+    \qquad
+    \mathrm{NF} = 10\log_{10} F \;\;[\dB].
+  \end{equation}
+  Здесь $T_{\text{ш}} = (F - 1)T_0$ --- \textbf{эквивалентная шумовая температура}. Для согласованного пассивного делителя (аттенюатора) с потерями мощности $L = 1/|K|^2 > 1$ при температуре $T_0$ выполняется $F = L$ ($\mathrm{NF} = L_{\dB}$).
+\end{itemize}
+
+
+% ============================================================================
+% ЛЕКЦИЯ 13
+% ============================================================================
+\chapter{Связанные колебательные контуры и полосовые фильтры}
+\noindent\textit{Лекция 13 (Николай Харанжевский, 27.11.2026). Темы: параллельный резонанс (противоречие затухания и полосы), механическая аналогия, полюсы $RLC$-цепи, индуктивная связь катушек и эквивалентная схема, фактор связи $F=kQ$, вносимые проводимости, критическая связь, расщепление полюсов, переходные характеристики (биения), ёмкостная связь, низкочастотный прототип.}
+
+\section{Проблема одиночного контура и идея связанных контуров}
+Для одиночного параллельного $RLC$-контура с добротностью $Q = \omega_0 C / G$ и полосой пропускания $\Delta\omega_{\text{п}} = \omega_0 / Q = G / C$ полная проводимость вблизи резонанса равна:
+\begin{equation}
+  Y(\jj\omega) = G + \jj\omega C + \frac{1}{\jj\omega L} \approx G(1 + \jj\xi),
+  \qquad
+  \xi = Q\left(\frac{\omega}{\omega_0} - \frac{\omega_0}{\omega}\right) \approx \frac{2(\omega - \omega_0)}{\Delta\omega_{\text{п}}},
+\end{equation}
+где $\xi$ --- \textbf{обобщённая расстройка}. Одиночный контур имеет острую вершину (искажает края полосы широкополосного сигнала) и относительно пологие скаты: чтобы расширить полосу, нужно уменьшать $Q$, что неизбежно ухудшает избирательность.
+
+\textbf{Механическая аналогия:} два связанных маятника обладают двумя нормальными модами с расщеплёнными частотами $\omega_+$ и $\omega_-$. Аналогично, связь двух колебательных контуров «раздвигает» полюсы системы на комплексной плоскости и позволяет получить плоскую вершину и крутые скаты АЧХ (приближение к идеальному полосовому фильтру).
+
+\section{Индуктивная связь двух катушек}
+Для двух магнитно-связанных катушек с индуктивностями $L_1, L_2$ и взаимной индуктивностью $M$ уравнения имеют вид:
+\begin{equation}
+  u_1 = L_1 \frac{\dd i_1}{\dd t} + M \frac{\dd i_2}{\dd t},
+  \qquad
+  u_2 = M \frac{\dd i_1}{\dd t} + L_2 \frac{\dd i_2}{\dd t},
+  \qquad
+  k = \frac{M}{\sqrt{L_1 L_2}} \in [0, 1],
+\end{equation}
+где $k$ --- коэффициент магнитной связи. В частотной области систему удобно представлять эквивалентной схемой с управляемым источником напряжения/тока (вносимым сопротивлением $Z_{\text{вн}} = \frac{(\omega M)^2}{Z_2}$ или вносимой проводимостью $Y_{\text{вн}}$) либо $T$-образной схемой из индуктивностей $L_1 - M$, $L_2 - M$ и $M$.
+
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[scale=0.84, transform shape]
+  % Первый контур
+  \draw (0,0) to[I, l=$I_1$] (0,2.5)
+              to[short, -*] (1.3,2.5)
+              to[short, -*] (2.6,2.5);
+  \draw (1.3,2.5) to[R, l=$G$] (1.3,0);
+  \draw (2.6,2.5) to[C, l=$C$] (2.6,0);
+  \draw (2.6,2.5) to[short] (3.8,2.5) to[L, l=$L$] (3.8,0) -- (0,0);
+
+  % Индуктивная связь M
+  \draw[<->, thick, accent2] (4.05,1.8) to[bend left=25] node[above, font=\small]{$M$} (5.15,1.8);
+
+  % Второй контур
+  \draw (5.4,0) to[L, l_=$L$] (5.4,2.5)
+                to[short, -*] (6.6,2.5)
+                to[short, -*] (7.9,2.5)
+                to[short, -o] (8.7,2.5) node[right]{$U_2$};
+  \draw (6.6,2.5) to[C, l=$C$] (6.6,0);
+  \draw (7.9,2.5) to[R, l=$G$] (7.9,0);
+  \draw (5.4,0) to[short, -o] (8.7,0);
+\end{circuitikz}
+\caption{Два идентичных параллельных колебательных контура с индуктивной связью $M$.}
+\end{figure}
+
+\section{Фактор связи $F = kQ$, АЧХ и критическая связь}
+В узкополосном приближении для двух идентичных параллельных контуров (при слабой связи $k \ll 1$ и высокой добротности $Q \gg 1$) вводят \textbf{фактор (параметр) связи} $F = k Q$. Нормированная передаточная функция по напряжению второго контура имеет вид:
+\begin{equation}
+  K(\xi, F) = \frac{U_2(\xi)}{U_{2,\max}^{\text{крит}}}
+  = \frac{2 F}{(1 + \jj\xi)^2 + F^2},
+  \qquad
+  |K(\xi, F)| = \frac{2 F}{\sqrt{\xi^4 + 2(1 - F^2)\xi^2 + (1 + F^2)^2}}.
+\end{equation}
+Режимы определяются величиной $F = kQ$ (рис.~\ref{fig:coupled_freq}):
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Слабая связь ($F < 1$):} один максимум в центре ($\xi = 0$) с высотой $\frac{2F}{1 + F^2} < 1$.
+  \item \textbf{Критическая связь ($F = 1$, т.\,е. $k = 1/Q$):} максимально плоская АЧХ (фильтр Баттерворта 2-го порядка) $|K| = \frac{2}{\sqrt{\xi^4 + 4}}$ с единичным максимумом при $\xi = 0$ (максимальная передача мощности!).
+  \item \textbf{Сильная связь ($F > 1$):} двугорбая АЧХ с двумя максимумами, равными $1$, при расстройках $\xi_{\max} = \pm\sqrt{F^2 - 1}$, и провалом в центре $\frac{2F}{1 + F^2}$.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[c]{0.55\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=4.8cm,
+  xlabel={Обобщённая расстройка $\xi$}, ylabel={$|K(\xi, F)|$},
+  xmin=-4.5, xmax=4.5, ymin=0, ymax=1.15,
+  grid=major, grid style={dashed,gray!30},
+  legend style={font=\scriptsize, at={(0.98,0.97)}, anchor=north east},
+  samples=140, domain=-4.5:4.5
+]
+  \addplot[thick, accent3, dashed] {2*0.5/sqrt(x^4 + 2*(1-0.25)*x^2 + (1+0.25)^2)};
+  \addlegendentry{Слабая ($F = 0.5$)}
+  \addplot[very thick, accent] {2*1/sqrt(x^4 + 4)};
+  \addlegendentry{Критическая ($F = 1$)}
+  \addplot[very thick, accent2] {2*2/sqrt(x^4 + 2*(1-4)*x^2 + (1+4)^2)};
+  \addlegendentry{Сильная ($F = 2$)}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.42\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \draw[-Latex, thick] (-2.6,0) -- (0.8,0) node[right, font=\footnotesize]{$\sigma$};
+  \draw[-Latex, thick] (0,-2.0) -- (0,2.2) node[above, font=\footnotesize]{$\omega - \omega_0$};
+  % Одиночный полюс (F=0)
+  \node[gray!70!black, font=\large] at (-1.0,0) {$\times$};
+  \node[gray!70!black, font=\scriptsize, below] at (-1.0,-0.08) {$F=0$};
+  % Расщепление (F=1 и F=1.8)
+  \node[accent, font=\large] at (-1.0,0.9) {$\times$};
+  \node[accent, font=\large] at (-1.0,-0.9) {$\times$};
+  \node[accent2, font=\large] at (-1.0,1.65) {$\times$};
+  \node[accent2, font=\large] at (-1.0,-1.65) {$\times$};
+  \draw[-Latex, thick, dashed, accent] (-1.0,0.12) -- (-1.0,0.78);
+  \draw[-Latex, thick, dashed, accent2] (-1.0,1.02) -- (-1.0,1.53);
+  \draw[-Latex, thick, dashed, accent] (-1.0,-0.12) -- (-1.0,-0.78);
+  \draw[-Latex, thick, dashed, accent2] (-1.0,-1.02) -- (-1.0,-1.53);
+  \node[font=\scriptsize, right, accent] at (-0.9,0.9) {$F=1$ ($45^\circ$)};
+  \node[font=\scriptsize, right, accent2] at (-0.9,1.65) {$F>1$};
+  \node[font=\scriptsize, left] at (-1.0,0.0) {$-\delta$};
+\end{tikzpicture}
+\end{minipage}
+\caption{АЧХ связанных контуров при разных факторах связи $F = kQ$ (слева) и расщепление полюсов на комплексной плоскости в окрестности $\omega_0$ (справа).}
+\label{fig:coupled_freq}
+\end{figure}
+
+\section{Расщепление полюсов, биения и ёмкостная связь}
+Знаменатель $(1 + \jj\xi)^2 + F^2 = 0$ даёт корни $\jj\xi = -1 \pm \jj F$, т.\,е. пара совпадающих полюсов при $F=0$ \textbf{расщепляется} по вертикали:
+\begin{equation}
+  p_{\pm} \approx -\delta + \jj\omega_0\left(1 \pm \frac{k}{2}\right), \qquad \delta = \frac{\omega_0}{2Q}.
+\end{equation}
+Точные собственные частоты без потерь равны $\omega_{\pm} = \frac{\omega_0}{\sqrt{1 \mp k}}$.
+
+\textbf{Переходные процессы (биения):} при импульсном возбуждении первого контура (в высокодобротном приближении со слабой связью) суперпозиция двух близких частот $\omega_+$ и $\omega_-$ вызывает периодическую перекачку энергии между контурами (\textbf{биения}):
+\begin{equation}
+  u_1(t) \propto \ee^{-\delta t}\cos\!\left(\frac{k\omega_0}{2}t\right)\cos(\omega_0 t),
+  \qquad
+  u_2(t) \propto \ee^{-\delta t}\sin\!\left(\frac{k\omega_0}{2}t\right)\sin(\omega_0 t).
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.76\textwidth, height=4.4cm,
+  xlabel={Нормированное время $\delta t$}, ylabel={Огибающая / сигнал $u_2(t)$},
+  xmin=0, xmax=5.0, ymin=-1.0, ymax=1.0,
+  grid=major, grid style={dashed,gray!30},
+  legend style={font=\scriptsize, at={(0.98,0.96)}, anchor=north east},
+  samples=220, domain=0:5.0
+]
+  \addplot[thin, accent] {exp(-0.4*x)*sin(deg(1.2*x))*sin(deg(18*x))};
+  \addlegendentry{Колебания $u_2(t)$ во 2-м контуре}
+  \addplot[very thick, accent2, dashed] {exp(-0.4*x)*abs(sin(deg(1.2*x)))};
+  \addlegendentry{Огибающая биений $\ee^{-\delta t}|\sin(\frac{k\omega_0}{2}t)|$}
+  \addplot[very thick, accent2, dashed, forget plot] {-exp(-0.4*x)*abs(sin(deg(1.2*x)))};
+\end{axis}
+\end{tikzpicture}
+\caption{Затухающие биения во втором контуре при импульсном возбуждении первого контура.}
+\end{figure}
+
+\textbf{Ёмкостная связь:} если вместо взаимоиндукции верхние узлы двух параллельных $RLC$-контуров соединить конденсатором связи $C_{\text{св}}$, получается эквивалентный коэффициент связи:
+\begin{equation}
+  k_C = \frac{C_{\text{св}}}{C + C_{\text{св}}} \approx \frac{C_{\text{св}}}{C} \quad (C_{\text{св}} \ll C).
+\end{equation}
+
+\section{Низкочастотный прототип (НЧ-прототип)}
+Для синтеза полосовых фильтров высокого порядка используют унифицированное частотное преобразование, переводящее \textbf{фильтр нижних частот (НЧ-прототип)} с нормированной частотой $p'$ (единичная полоса $\Delta\omega' = 1$) в полосовой фильтр (ПФ) с центральной частотой $\omega_0$ и полосой $\Delta\omega$:
+\begin{equation}
+  p' = \frac{\omega_0}{\Delta\omega}\left(\frac{p}{\omega_0} + \frac{\omega_0}{p}\right)
+  \quad \xrightarrow{p = \jj\omega} \quad
+  \omega' = \frac{\omega_0}{\Delta\omega}\left(\frac{\omega}{\omega_0} - \frac{\omega_0}{\omega}\right).
+\end{equation}
+Так, из НЧ-прототипа Баттерворта 2-го порядка $H_{\text{НЧ}}(p') = \frac{1}{p'^2 + \sqrt{2}p' + 1}$ непосредственно получается полосовой фильтр с максимально плоской АЧХ (эквивалентный двум связанным контурам при критической связи $F = 1$).
+
+\end{document}
