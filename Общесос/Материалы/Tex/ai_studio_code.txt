@@ -1,0 +1,501 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage[a4paper,left=1.8cm,right=1.8cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist{nosep,topsep=3pt,leftmargin=1.6em}
+
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{booktabs,array}
+
+\usepackage{xcolor}
+\definecolor{Eblue}{HTML}{1D4ED8}
+\definecolor{Bred}{HTML}{DC2626}
+\definecolor{Ggreen}{HTML}{15803D}
+\definecolor{Oorange}{HTML}{C2410C}
+\definecolor{Slate}{HTML}{334155}
+\definecolor{SoftBlue}{HTML}{EFF6FF}
+\definecolor{SoftGreen}{HTML}{F0FDF4}
+\definecolor{SoftAmber}{HTML}{FFFBEB}
+\definecolor{SoftGray}{HTML}{F1F5F9}
+
+\usepackage[most]{tcolorbox}
+\newtcolorbox{essence}{
+  colback=SoftBlue, colframe=Eblue, boxrule=0.8pt, arc=3pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  title={\textbf{Физическая суть}}, fonttitle=\small\bfseries,
+  coltitle=white, colbacktitle=Eblue, breakable
+}
+\newtcolorbox{cheatsheet}{
+  colback=SoftAmber, colframe=Oorange, boxrule=0.8pt, arc=3pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  title={\textbf{Шпаргалка-резюме и «коварные вопросы» экзаменатора}},
+  fonttitle=\small\bfseries, coltitle=white, colbacktitle=Oorange, breakable
+}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,calc}
+\tikzset{
+  >=Stealth,
+  Evec/.style={->,thick,Eblue},
+  Bvec/.style={->,thick,Bred},
+  Gline/.style={Ggreen,thick},
+  axis/.style={->,Slate,thin},
+  note/.style={font=\small}
+}
+
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\rot}{\operatorname{rot}}
+\newcommand{\grad}{\operatorname{grad}}
+\newcommand{\extra}{\textbf{\footnotesize\color{Slate}[Дополнено вне лекции]}}
+\newcommand{\ts}[1]{{\footnotesize\color{Slate}(#1)}}
+\newcommand{\src}[1]{\noindent{\small\color{Slate}\textit{Видео:} #1}\par\vspace{4pt}}
+
+\title{\textbf{Экзаменационные билеты по курсу\\«Электричество и магнетизм» (2025/26 уч.\,г.)}\\[4pt]
+\large Часть 1: Билеты №1--4 (по реальным видеозаписям и слайдам МФТИ)}
+\author{Лектор: к.\,ф.-м.\,н.\ А.\,В.\,Гавриков (кафедра общей физики МФТИ)}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\clearpage
+
+% ============================================================================
+% БИЛЕТ 1
+% ============================================================================
+\section{Билет №1. Электрические заряды и электрическое поле. Закон сохранения заряда, элементарный заряд. Напряжённость электрического поля. Закон Кулона. Гауссова система единиц (СГС) и система СИ. Принцип суперпозиции. Электрическое поле диполя.}
+\src{\texttt{video\_1.mp4} (00:13--07:20); закон сохранения заряда и полный вывод на оси/перпендикуляре — частично \extra.}
+
+\begin{essence}
+Неподвижные точечные заряды двух знаков («$+$» и «$-$») взаимодействуют по экспериментальному закону Кулона с константой $C$, зависящей от договорённости о системе единиц ($C=1$ в СГС, $C=9\cdot 10^9$ в СИ). Поле системы зарядов складывается векторно (принцип суперпозиции). Для точечного диполя лектор использует изящный геометрический приём: находит поле на оси ($2\vec{p}_1/r^3$) и на перпендикуляре ($-\vec{p}_2/r^3$), а затем раскладывает произвольный диполь на $\vec{p}_1+\vec{p}_2$ при помощи вспомогательной пары $\pm q$ в точке $C_1$.
+\end{essence}
+
+\subsection*{1.1. Элементарный заряд и закон сохранения заряда}
+\begin{itemize}
+  \item В природе существуют заряды двух знаков («$+$» и «$-$») \ts{\texttt{video\_1.mp4}, 00:30}. Элементарный заряд (заряд электрона по модулю), указанный на слайде лектора \ts{01:27--01:40}:
+  \[
+    e = 1{,}6\cdot 10^{-19}\text{ Кл} = 4{,}8\cdot 10^{-10}\text{ ед.\,заряда СГС}.
+  \]
+  \item \extra\ Заряд любого свободного тела кратен $e$: $q = Ne$ ($N\in\mathbb{Z}$), и он релятивистски инвариантен (не зависит от выбора ИСО). \textbf{Закон сохранения заряда:} в электрически изолированной системе алгебраическая сумма зарядов постоянна ($\sum_i q_i = \mathrm{const}$); локальная форма — уравнение непрерывности $\frac{\partial\rho}{\partial t} + \diver\vec{j} = 0$.
+\end{itemize}
+
+\subsection*{1.2. Закон Кулона и системы единиц СИ / СГС}
+В электростатике (заряды неподвижны; вопрос о скорости передачи взаимодействия при смещении заряда не рассматривается \ts{00:40--00:55}) сила взаимодействия между двумя точечными зарядами $q_1, q_2$ записывается с константой $C$, задающей систему единиц \ts{00:35--01:30}:
+\[
+  \vec{F} = C\cdot\frac{q_1 q_2}{r_{12}^2}\cdot\frac{\vec{r}_{12}}{r_{12}},
+\]
+где $\vec{r}_{12}$ направлен от первого заряда ко второму \ts{01:55}. Соглашения для $C$ на слайде \ts{01:15--01:40}:
+\begin{itemize}
+  \item \textbf{СИ:} $C = \dfrac{1}{4\pi\varepsilon_0} = 9\cdot 10^9\;\left[\dfrac{\text{кг}\cdot\text{м}^3}{\text{с}^2\cdot\text{Кл}^2}\right]$ ($\varepsilon_0 \approx 8{,}854\cdot 10^{-12}\text{ Ф/м}$);
+  \item \textbf{СГС (СГСЭ):} $C = 1$, безразмерная величина.
+  \item Перевод единиц со слайда \ts{01:27}: $1\text{ Кл} = 3\cdot 10^9\text{ СГС}$ \extra: $1\text{ ед.\,СГСЭ }E = 3\cdot 10^4\text{ В/м}$, $1\text{ статВ} = 300\text{ В}$.
+\end{itemize}
+*(Далее в билете и курсе используется система СГС с $C=1$; для перевода в СИ достаточно умножать поля/потенциалы на $(4\pi\varepsilon_0)^{-1}$ при заряде $q$.)*
+
+\subsection*{1.3. Напряжённость поля и принцип суперпозиции}
+Электрическое поле точечного заряда $q$ \ts{02:05--02:15}: $\vec{E} = \frac{q}{r^3}\vec{r}$ (СГС). \extra\ В общем случае $\vec{E}(\vec{r}) = \lim_{q_0\to 0}\frac{\vec{F}}{q_0}$ (малый пробный заряд не возмущает систему источников).
+
+\textbf{Принцип суперпозиции} \ts{02:15--02:40}: поле $\vec{E}_A$ в точке $A$ от системы зарядов $\{q_i\}$ равно векторной сумме полей от каждого заряда в отдельности:
+\[
+  \vec{E}_A = \sum_i \vec{E}_i = \sum_i \frac{q_i}{r_i^3}\vec{r}_i \quad (\text{СГС}),
+  \qquad \extra\quad \vec{E}(\vec{r}) = \iiint_V \frac{\rho(\vec{r}')(\vec{r}-\vec{r}')}{|\vec{r}-\vec{r}'|^3}\,dV'.
+\]
+
+\subsection*{1.4. Электрическое поле точечного диполя (вывод лектора)}
+\textbf{Определение} \ts{02:43--03:15}: диполь — два заряда $-q$ и $+q$ на расстоянии $l$; \textbf{дипольный момент} $\vec{p} = q\vec{l}$, причём вектор $\vec{l}$ направлен \emph{от минуса к плюсу} (обратно направлению поля между зарядами!). Диполь называется \textbf{точечным}, когда $r \gg l$ \ts{03:41--03:55}.
+
+\begin{enumerate}
+  \item \textbf{На оси диполя (точка $A$)} \ts{03:20--04:05}: по закону Кулона и суперпозиции (пусть $+q$ ближе к $A$, расстояние от середины $r$, от зарядов $r_1 = r - l/2$ и $r_2 = r + l/2$ \extra\ детали алгебры):
+  \[
+    E_A = q\left(\frac{1}{(r-l/2)^2} - \frac{1}{(r+l/2)^2}\right)
+    = q\frac{2rl}{(r^2 - l^2/4)^2} \xrightarrow{r\gg l} \frac{2ql}{r^3} = \frac{2p}{r^3},
+    \qquad \vec{E}_A = \frac{2\vec{p}}{r^3}.
+  \]
+  Обращается внимание: поле диполя убывает как $1/r^3$, а не $1/r^2$ \ts{04:00}.
+
+  \item \textbf{На перпендикуляре к оси (точка $B$)} \ts{04:10--05:25}: расстояния от $-q$ и $+q$ до $B$ одинаковы ($r_1 = r_2 = \sqrt{r^2+(l/2)^2}$), поэтому $|E_+| = |E_-| = q/r_1^2$. Из подобия треугольника векторов полей и геометрического треугольника диполя ($\sin\alpha = \frac{l/2}{r_1}$):
+  \[
+    E_B = 2E_+\sin\alpha = 2\frac{q}{r_1^2}\cdot\frac{l/2}{r_1} = \frac{ql}{r_1^3} \xrightarrow{r\gg l} \frac{p}{r^3},
+    \qquad \vec{E}_B = -\frac{\vec{p}}{r^3}
+  \]
+  (знак «$-$»: вектор $\vec{E}_B$ антипараллелен $\vec{p}$ \ts{05:10--05:20}).
+
+  \item \textbf{В произвольной точке $C$ (приём с точкой $C_1$)} \ts{05:30--07:20}: проведём радиус-вектор $\vec{r}$ из $-q$ в $C$ и выберем вспомогательную точку $C_1$ на прямой, соединяющей $-q$ и $C$ (угол между $\vec{p}$ и $\vec{r}$ обозначен $\alpha$). Поместим в $C_1$ одновременно два заряда $-q$ и $+q$ (их суммарный заряд равен нулю, поэтому поле не изменится!) \ts{05:45--06:00}. Исходный диполь распадается на два: $\vec{p}_1$ (вдоль $\vec{r}$, от $-q$ к $+q$ в $C_1$) и $\vec{p}_2$ (от $-q$ в $C_1$ к исходному $+q$, перпендикулярно $\vec{r}$), причём $\vec{p}_1 + \vec{p}_2 = \vec{p}$ \ts{06:00--06:25}.
+
+  Тогда точка $C$ лежит на оси диполя $\vec{p}_1$ и на перпендикуляре к диполю $\vec{p}_2$. Пользуясь результатами (1) и (2) \ts{06:13--07:13}:
+  \[
+    \vec{E}_C = \frac{1}{r^3}(2\vec{p}_1 - \vec{p}_2) = \frac{1}{r^3}(3\vec{p}_1 - \vec{p}).
+  \]
+  Записываем $\vec{p}_1$ через единичный вектор $\vec{r}/r$ и скалярное произведение $\vec{p}\cdot\vec{r} = pr\cos\alpha$ \ts{06:31--07:06}:
+  \[
+    \vec{p}_1 = p_1\frac{\vec{r}}{r} = p\cos(\alpha)\frac{\vec{r}}{r} = \frac{(\vec{p}\cdot\vec{r})}{r}\cdot\frac{\vec{r}}{r}.
+  \]
+  Подставляя в $\vec{E}_C$, получаем итоговую формулу \ts{07:13}:
+  \[
+    \vec{E}_C = \frac{3(\vec{p}\cdot\vec{r})\vec{r}}{r^5} - \frac{\vec{p}}{r^3}\;\;(\text{СГС}),
+    \qquad \vec{E}_C = \frac{1}{4\pi\varepsilon_0}\left(\frac{3(\vec{p}\cdot\vec{r})\vec{r}}{r^5} - \frac{\vec{p}}{r^3}\right)\;\;(\text{СИ}).
+  \]
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  % Exact reproduction of lecturer's slide from video_1.mp4 (05:46 - 07:13)
+  \coordinate (M) at (0,0);
+  \coordinate (P) at (2.8,0);
+  \coordinate (C1) at (1.35,-1.38); % projection of P onto direction of C (alpha ~ 45 deg)
+  \coordinate (C) at (3.2,-3.25);
+
+  \draw[->,Bred,very thick] (M) -- (P) node[midway,above=2pt,note] {$\vec{p}$};
+  \draw[->,Bred,very thick] (M) -- (C1) node[midway,below left,note] {$\vec{p}_1$};
+  \draw[->,Bred,very thick] (C1) -- (P) node[midway,below right,note] {$\vec{p}_2$};
+  \draw[Slate,dashed,thick] (C1) -- (C) node[midway,below left,note] {$\vec{r}$};
+  % Right angle at C1
+  \draw[Slate] ($(C1)+(-0.18,0.18)$) -- ($(C1)+(0,0.36)$) -- ($(C1)+(0.18,0.18)$);
+  % Angle alpha
+  \draw[Slate] (0.68,0) arc (0:-45.6:0.68);
+  \node[note] at (0.85,-0.32) {$\alpha$};
+  % Charges
+  \fill[Bred] (M) circle (2.8pt) node[left=4pt,Bred,note] {$-q$};
+  \fill[Bred] (P) circle (2.8pt) node[right=4pt,Bred,note] {$+q$};
+  \node[above left=2pt,Bred,font=\footnotesize] at (C1) {$-q$};
+  \node[below right=1pt,Bred,font=\footnotesize] at (C1) {$+q$};
+  \node[left=4pt,Slate,font=\footnotesize] at ($(C1)+(-0.25,-0.2)$) {$C_1$};
+  \fill[Slate] (C) circle (2.2pt) node[right=4pt,note] {$C$};
+  % Resultant E_C vector schematically
+  \draw[Evec,very thick] (C) -- ($(C)+(0.95,-0.15)$) node[right,note] {$\vec{E}_C$};
+  \node[note,Slate] at (1.8,-3.75) {Схема разложения диполя на $\vec{p}_1$ и $\vec{p}_2$ (по слайду \texttt{video\_1.mp4}, 06:00--07:13)};
+\end{tikzpicture}
+\end{center}
+
+\begin{cheatsheet}
+\textbf{Формулы (СГС, $C=1$):}
+$\vec{F}=C\frac{q_1q_2}{r_{12}^3}\vec{r}_{12}$, $\vec{p}=q\vec{l}$ ($-\to +$), $\vec{E}_A=\frac{2\vec{p}}{r^3}$, $\vec{E}_B=-\frac{\vec{p}}{r^3}$, $\vec{E}_C=\frac{3(\vec{p}\cdot\vec{r})\vec{r}}{r^5}-\frac{\vec{p}}{r^3}$.
+\begin{enumerate}
+  \item \emph{Почему в разложении $\vec{p}=\vec{p}_1+\vec{p}_2$ в точке $C_1$ законно добавить пару $-q$ и $+q$?} — Их суммарный заряд равен нулю и они находятся в одной точке, поэтому создаваемое ими поле тождественно равно нулю.
+  \item \emph{Как меняется $\vec{E}$ при переходе от точечного заряда к диполю?} — Убывание ускоряется с $1/r^2$ до $1/r^3$ из-за взаимной компенсации полей $+q$ и $-q$.
+  \item \extra\ \emph{Чему равна проекция $\vec{E}_C$ в сферических координатах?} — $E_r=\frac{2p\cos\theta}{r^3}$, $E_\theta=\frac{p\sin\theta}{r^3}$, $E=\frac{p}{r^3}\sqrt{1+3\cos^2\theta}$.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 2
+% ============================================================================
+\section{Билет №2. Теорема Гаусса для электрического поля в вакууме в интегральной и дифференциальной формах. Её применение для нахождения электростатических полей.}
+\src{\texttt{video\_3.mp4} (00:13--12:30); примеры для плоскости и шара/сферы — \extra.}
+
+\begin{essence}
+В электростатике теорема Гаусса — иная форма записи закона Кулона. Поток $\vec{E}$ через замкнутую поверхность равен $4\pi Q_{\text{внутр}}$, так как для точечного заряда он сводится к интегралу по телесному углу ($4\pi$ для внутренней точки и $0$ для внешней). Теорема Остроградского--Гаусса переводит это глобальное утверждение в локальное уравнение $\diver\vec{E}=4\pi\rho$. На практике симметрия задачи позволяет находить поля нити, цилиндра, плоскости и сферы в одну строчку.
+\end{essence}
+
+\subsection*{2.1. Поток вектора $\vec{E}$ и интегральная теорема Гаусса}
+Выберем замкнутую поверхность $S$ и малую площадку $dS$ с внешней нормалью $\vec{n}$ ($d\vec{S}=\vec{n}\,dS$) \ts{\texttt{video\_3.mp4}, 00:40--01:25}. Поток вектора $\vec{E}$ через $S$ равен:
+\[
+  \Phi_E = \oint_S \vec{E}\cdot d\vec{S} = 4\pi Q_{\text{внутр}} = 4\pi\iiint_V \rho\,dV \;\;(\text{СГС}),
+  \qquad \extra\quad \oint_S \vec{E}\cdot d\vec{S} = \frac{1}{\varepsilon_0}\iiint_V \rho\,dV \;\;(\text{СИ}).
+\]
+Два обязательных замечания лектора \ts{01:41--02:00}: (1) поверхность \emph{замкнута} (кружочек на интеграле); (2) $Q$ — суммарный заряд строго \emph{внутри} $S$ (внешние заряды вклада в поток не дают, но поле $\vec{E}$ под интегралом — полное поле всех зарядов).
+
+\subsection*{2.2. Телесный угол и доказательство теоремы Гаусса}
+Из точечного заряда проведём радиус-вектор $\vec{r}$ к площадке $dS$ и спроецируем $dS$ на сферу радиуса $r$ (получаем $dS_\perp$) \ts{02:21--03:40}. \textbf{Телесный угол:}
+\[
+  d\Omega = \frac{dS_\perp}{r^2}, \qquad
+  dS_\perp = dS\cdot\cos\alpha = \frac{d\vec{S}\cdot\vec{r}}{r}
+  \qquad \left(\text{для конечной проекции } S^* \text{ на сферу } R:\; \Omega = \frac{S^*}{R^2}\right).
+\]
+Поток поля точечного заряда $q$ через площадку $dS$ \ts{03:50--04:45}:
+\[
+  d\Phi = \vec{E}\cdot d\vec{S} = \frac{q}{r^3}\vec{r}\cdot d\vec{S} = q\frac{dS_\perp}{r^2} = q\,d\Omega.
+\]
+Интегрируя по всей замкнутой поверхности $S$ \ts{04:50--06:00}:
+\[
+  \Phi = q\oint_S d\Omega =
+  \begin{cases}
+    4\pi q, & q \text{ внутри } S \text{ (полный телесный угол всего пространства)}, \\
+    0, & q \text{ вне } S \text{ (вклады площадок } dS_1 \text{ и } dS_2 \text{ с разными нормалями гасятся)}.
+  \end{cases}
+\]
+По \textbf{принципу суперпозиции} результат мгновенно обобщается на произвольную систему зарядов (как сумму полей точечных зарядов) \ts{06:10--06:25}.
+
+\subsection*{2.3. Дифференциальная форма и физический смысл}
+Применяем математическую \textbf{теорему Остроградского--Гаусса} $\oint_S \vec{E}\cdot d\vec{S} = \iiint_V \diver\vec{E}\,dV$ \ts{06:31--07:25}:
+\[
+  \iiint_V \diver\vec{E}\,dV = 4\pi\iiint_V \rho\,dV
+  \implies \diver\vec{E} = \nabla\cdot\vec{E} = 4\pi\rho \;\;(\text{СГС})
+  \qquad \left(\text{СИ: }\diver\vec{E}=\frac{\rho}{\varepsilon_0}\right),
+\]
+где $\diver\vec{E} = \frac{\partial E_x}{\partial x} + \frac{\partial E_y}{\partial y} + \frac{\partial E_z}{\partial z}$, а $\nabla = \left(\frac{\partial}{\partial x},\frac{\partial}{\partial y},\frac{\partial}{\partial z}\right)$ \ts{07:25--07:50}.
+
+\textbf{Разница между формами} \ts{07:50--08:40}: дифференциальная форма — \emph{локальная} (связывает $\vec{E}$ и $\rho$ в ближайшей окрестности данной точки $A$); интегральная форма — \emph{глобальная} (даёт связь потока со всем зарядом внутри $S$, не интересуясь деталями распределения внутри объёма).
+
+\subsection*{2.4. Примеры применения теоремы Гаусса}
+\begin{enumerate}
+  \item \textbf{Равномерно заряженная бесконечная нить} (линейная плотность $\kappa$ — обозначение лектора!) \ts{08:41--10:15}: по симметрии (для $\kappa>0$) поле $\vec{E}$ радиально и зависит только от $r$. Выбираем коаксиальный цилиндр радиуса $r$ и длины $l$ (поток через торцы равен $0$):
+  \[
+    E\cdot 2\pi rl = 4\pi\kappa l \implies E(r) = \frac{2\kappa}{r}\;\;(\text{СГС}) = \frac{\kappa}{2\pi\varepsilon_0 r}\;\;(\text{СИ}).
+  \]
+  \item \textbf{Сплошной равномерно заряженный цилиндр} (радиус $R$, объёмная плотность $\rho$) \ts{10:15--12:30}:
+  \begin{itemize}
+    \item \emph{Внутри ($r \le R$):} заряд внутри гауссова цилиндра равен $\rho\pi r^2 l$, откуда $E\cdot 2\pi rl = 4\pi\rho\pi r^2 l \implies E(r) = 2\pi\rho r$ (линейный рост!).
+    \item \emph{Снаружи ($r \ge R$):} заряд ограничен радиусом $R$, т.\,е.\ $Q_{\text{внутр}} = \rho\pi R^2 l = \kappa l$, откуда $E(r) = \frac{2\pi\rho R^2}{r} = \frac{2\kappa}{r}$ (совпадает с нитью).
+  \end{itemize}
+  \item \extra\ \textbf{Бесконечная равномерно заряженная плоскость ($\sigma=\mathrm{const}$):} гауссов цилиндр с основаниями $S$ по обе стороны: $2ES = 4\pi\sigma S \implies E = 2\pi\sigma$ (СГС) $= \frac{\sigma}{2\varepsilon_0}$ (СИ). Для плоского конденсатора ($\pm\sigma$): $E=4\pi\sigma$ внутри, $0$ снаружи.
+  \item \extra\ \textbf{Сфера и сплошной шар (радиус $R$, заряд $Q$):} концентрическая сфера радиуса $r$, $E\cdot 4\pi r^2 = 4\pi Q_{\text{внутр}}(r)$. Для сферы: $E=0$ ($r<R$), $E=Q/r^2$ ($r>R$). Для шара ($\rho=3Q/4\pi R^3$): $E=\frac{4}{3}\pi\rho r = \frac{Qr}{R^3}$ ($r\le R$), $E=\frac{Q}{r^2}$ ($r\ge R$) в СГС.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92]
+  % Left: solid angle projection onto sphere (from video_3.mp4, 03:36)
+  \draw[Slate,thick] (0,0) circle (1.25);
+  \fill[Bred] (0,0) circle (2.2pt) node[below left,font=\footnotesize] {$q$};
+  \draw[->,Bred,thick] (0,0) -- (1.02,0.72) node[midway,above left,font=\footnotesize] {$\vec{r}$};
+  \draw[Slate,thin] (0,0) -- (1.95,1.02);
+  \draw[Slate,thin] (0,0) -- (1.72,1.58);
+  \draw[Eblue,very thick] (1.62,1.49) -- (1.84,0.96) node[midway,right=2pt,font=\footnotesize] {$dS$};
+  \draw[Ggreen,ultra thick] (1.13,0.59) arc (27.6:42.5:1.25);
+  \node[Ggreen,font=\footnotesize] at (0.85,0.95) {$dS_\perp$};
+  \draw[Slate] (1.28,0.85) arc (34:68:0.35);
+  \node[font=\tiny] at (1.35,1.18) {$\alpha$};
+  \node[note,Slate] at (0.6,-1.65) {(а) $d\Omega = dS_\perp/r^2 = d\vec{S}\cdot\vec{r}/r^3$};
+
+  % Right: E(r) for solid cylinder (video_3.mp4, 12:20)
+  \begin{scope}[shift={(5.4,-1.1)}]
+    \draw[axis] (0,0) -- (4.2,0) node[right,note] {$r$};
+    \draw[axis] (0,0) -- (0,2.2) node[above,note] {$E(r)$};
+    \draw[gray,dashed] (1.4,0) -- (1.4,1.75);
+    \draw[gray,dashed] (0,1.75) -- (1.4,1.75);
+    \node[below,note] at (1.4,0) {$R$};
+    \node[left,font=\footnotesize] at (0,1.75) {$2\pi\rho R$};
+    \draw[Eblue,very thick] (0,0) -- (1.4,1.75);
+    \draw[Eblue,very thick,domain=1.4:3.9,samples=40] plot (\x,{1.75*1.4/\x});
+    \node[Eblue,font=\footnotesize] at (0.5,1.15) {$2\pi\rho r$};
+    \node[Eblue,font=\footnotesize] at (2.8,1.15) {$2\kappa/r$};
+    \node[note,Slate] at (2.1,-0.55) {(б) Поле цилиндра ($\kappa=\pi R^2\rho$)};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{cheatsheet}
+\textbf{Формулы (СГС):}
+$\oint_S\vec{E}\cdot d\vec{S}=4\pi Q_{\text{внутр}}$, $\diver\vec{E}=\nabla\cdot\vec{E}=4\pi\rho$; нить $E=\frac{2\kappa}{r}$; цилиндр $2\pi\rho r$ ($r\le R$), $\frac{2\kappa}{r}$ ($r\ge R$).
+\begin{enumerate}
+  \item \emph{В чём различие между интегральной и дифференциальной теоремами Гаусса?} — Первая глобальна (связывает поток через всю $S$ с полным зарядом внутри), вторая локальна (действует в окрестности конкретной точки).
+  \item \extra\ \emph{Если поток $\Phi_E=0$, обязательно ли $\vec{E}=0$ на поверхности?} — Нет: внешние заряды или внутренний диполь создают ненулевое поле с нулевым суммарным потоком.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 3
+% ============================================================================
+\section{Билет №3. Потенциальный характер электростатического поля. Теорема о циркуляции электростатического поля. Потенциал и разность потенциалов. Связь напряжённости поля с градиентом потенциала. Граничные условия для вектора $\vec{E}$.}
+\src{\texttt{video\_5.mp4} (00:13--13:20) и \texttt{video\_9.mp4} (00:25--06:20 — граничные условия для $\vec{E}$).}
+
+\begin{essence}
+Электростатическое поле консервативно: работа при перемещении заряда по замкнутому контуру равна нулю ($\oint\vec{E}\cdot d\vec{l}=0$, локально $\rot\vec{E}=0$). Это позволяет ввести потенциал $\varphi_A=\int_A^0\vec{E}\cdot d\vec{l}$, определяющий поле как $\vec{E}=-(\grad\varphi)$. На любой заряженной поверхности (в модели сплошной среды) нормальная составляющая $\vec{E}$ испытывает скачок $4\pi\sigma$, а тангенциальная составляющая непрерывна.
+\end{essence}
+
+\subsection*{3.1. Консервативность поля и теорема о циркуляции}
+Работа при перемещении заряда $q$ на элемент $d\vec{l}$ равна $dA = \vec{F}\cdot d\vec{l} = q\vec{E}\cdot d\vec{l}$ \ts{\texttt{video\_5.mp4}, 00:40--01:00}. \textbf{Теорема о циркуляции:} работа по любому замкнутому контуру равна нулю:
+\[
+  \oint_L \vec{E}\cdot d\vec{l} = 0 \qquad (\text{одинаково в СГС и СИ}).
+\]
+\textbf{Доказательство} \ts{02:11--04:45}: для точечного заряда $q$ разобьём пространство на концентрические сферы (окружности на рисунке) с шагом $dr$ \ts{02:25--02:50}. На элементе траектории $d\vec{l}$ проекция на направление радиуса (вдоль $\vec{E}$) равна $dr$ ($\vec{r}\cdot d\vec{l} = r\,dr$). Тогда работа на единичный заряд от точки $1$ до $2$:
+\[
+  \int_1^2 \vec{E}\cdot d\vec{l} = q\int_1^2 \frac{\vec{r}\cdot d\vec{l}}{r^3}
+  = q\int_{r_1}^{r_2} \frac{dr}{r^2} = q\left(\frac{1}{r_1} - \frac{1}{r_2}\right) \quad (\text{СГС}).
+\]
+Она зависит только от $r_1$ и $r_2$, а не от формы пути (при $r_1=r_2$ равна $0$). Для произвольной системы зарядов результат следует из принципа суперпозиции \ts{04:15--04:45}.
+
+\textbf{Дифференциальная форма (через теорему Стокса)} \ts{07:15--09:50}: для любой поверхности $S$, натянутой на контур $L$:
+\[
+  \oint_L \vec{E}\cdot d\vec{l} = \iint_S (\rot\vec{E})\cdot d\vec{S} = 0 \implies \rot\vec{E} = 0
+  \qquad \left(\rot\vec{E} = \begin{vmatrix} \vec{i}&\vec{j}&\vec{k}\\ \partial_x&\partial_y&\partial_z\\ E_x&E_y&E_z\end{vmatrix}\right).
+\]
+
+\subsection*{3.2. Потенциал, разность потенциалов и связь с градиентом}
+Вследствие независимости интеграла от пути вводится \textbf{потенциал точки $A$ относительно выбранной нулевой точки $0$} (в точности как на слайде \ts{\texttt{video\_5.mp4}, 05:00--07:05}):
+\[
+  \varphi_A = \int_A^0 \vec{E}\cdot d\vec{l}, \qquad
+  \int_A^B \vec{E}\cdot d\vec{l} = \int_A^0 \vec{E}\cdot d\vec{l} + \int_0^B \vec{E}\cdot d\vec{l} = \varphi_A - \varphi_B.
+\]
+Для малого смещения $d\vec{l}=(dx,dy,dz)$:
+\[
+  \vec{E}\cdot d\vec{l} = \varphi_1 - \varphi_2 = -(\varphi_2 - \varphi_1) = -d\varphi.
+\]
+Поскольку полный дифференциал $d\varphi = \frac{\partial\varphi}{\partial x}dx + \frac{\partial\varphi}{\partial y}dy + \frac{\partial\varphi}{\partial z}dz = (\grad\varphi)\cdot d\vec{l}$, получаем локальную связь \ts{06:40--07:05}:
+\[
+  \vec{E}\cdot d\vec{l} = -(\grad\varphi)\cdot d\vec{l} \implies \vec{E} = -(\grad\varphi) \qquad (\text{СГС и СИ}).
+\]
+(Потенциал точечного заряда при $\varphi(\infty)=0$: $\varphi = q/r$ в СГС, $\frac{q}{4\pi\varepsilon_0 r}$ в СИ.)
+
+\subsection*{3.3. Потенциал точечного диполя (вывод лектора)}
+Используем обозначения со слайда \ts{\texttt{video\_5.mp4}, 10:00--12:50}: $\vec{r}_1$ направлен от $-q$ к точке наблюдения $A$, $\vec{r}_2$ — от $+q$ к $A$, $\vec{l}$ — от $-q$ к $+q$, угол между $\vec{l}$ и $\vec{r}_1$ равен $\alpha$. Из треугольника $\vec{r}_1 = \vec{l} + \vec{r}_2$, откуда при $r_1, r_2 \gg l$ (пренебрегаем $l^2$ и берём $\sqrt{1-x}\approx 1-x/2$):
+\[
+  r_2 = \sqrt{r_1^2 - 2r_1 l\cos\alpha + l^2} \approx r_1\sqrt{1 - \frac{2l}{r_1}\cos\alpha} \approx r_1 - l\cos\alpha.
+\]
+По принципу суперпозиции (полагая $r_1 r_2 \approx r^2$):
+\[
+  \varphi_A = \frac{q}{r_2} - \frac{q}{r_1} = q\frac{r_1 - r_2}{r_1 r_2}
+  \approx q\frac{l\cos\alpha}{r^2} = \frac{\vec{p}\cdot\vec{r}}{r^3}\;\;(\text{СГС})
+  = \frac{1}{4\pi\varepsilon_0}\frac{\vec{p}\cdot\vec{r}}{r^3}\;\;(\text{СИ}).
+\]
+Взятие $\vec{E}=-\grad\varphi_A$ воспроизводит формулу поля диполя из билета №1 \ts{13:00--13:20}.
+
+\subsection*{3.4. Граничные условия для вектора $\vec{E}$ \ts{из \texttt{video\_9.mp4}, 00:25--06:20}}
+Пусть поверхность с плотностью заряда $\sigma$ разделяет области `1` (над поверхностью, поле $\vec{E}_1$) и `2` (под поверхностью, поле $\vec{E}_2$).
+\begin{enumerate}
+  \item \textbf{Нормальные компоненты (из теоремы Гаусса)} \ts{\texttt{video\_9.mp4}, 01:11--03:45}: выберем маленький цилиндрик («таблетку») с основаниями $ds$, на которых поля $\vec{E}_1$ и $\vec{E}_2$ постоянны (нормали $\vec{n}_1$ и $\vec{n}_2$ направлены в противоположные стороны!):
+  \[
+    4\pi\sigma\,ds = \Phi_{\text{бок.\,пов-ти}} + E_{1n}\,ds - E_{2n}\,ds.
+  \]
+  Уменьшая высоту цилиндра, пренебрегаем потоком через боковую поверхность:
+  \[
+    E_{1n} - E_{2n} = 4\pi\sigma \;\;(\text{СГС}), \qquad E_{1n} - E_{2n} = \frac{\sigma}{\varepsilon_0}\;\;(\text{СИ}).
+  \]
+  \emph{Подчёркнуто лектором} \ts{03:50--04:30}: цилиндр — \textbf{физически бесконечно малый объём}; мы никогда не опускаемся до атомарного уровня, оставаясь в приближении сплошной среды!
+  \item \textbf{Тангенциальные компоненты (из теоремы о циркуляции)} \ts{04:40--06:20}: выбираем малый прямоугольный контур, пересекающий границу; векторы $d\vec{l}_1$ (сверху) и $d\vec{l}_2$ (снизу) направлены противоположно. Пренебрегая вкладом боковых (коротких) сторон:
+  \[
+    E_{1\tau}\,dl - E_{2\tau}\,dl = 0 \implies E_{1\tau} = E_{2\tau} \qquad (\text{СГС и СИ}).
+  \]
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  % Left: dipole potential (video_5.mp4, 11:00)
+  \coordinate (M) at (0,0.8);
+  \coordinate (P) at (2.1,0.8);
+  \coordinate (A) at (2.4,-1.05);
+  \draw[->,Bred,very thick] (M) -- (P) node[midway,above,note] {$\vec{l}$};
+  \draw[->,Bred,thick] (M) -- (A) node[midway,below left,note] {$\vec{r}_1$};
+  \draw[->,Bred,thick] (P) -- (A) node[midway,right,note] {$\vec{r}_2$};
+  \draw[Slate] (0.55,0.8) arc (0:-37.6:0.55);
+  \node[font=\footnotesize] at (0.72,0.58) {$\alpha$};
+  \fill[Bred] (M) circle (2.5pt) node[left=3pt,Bred,note] {$-q$};
+  \fill[Bred] (P) circle (2.5pt) node[right=3pt,Bred,note] {$+q$};
+  \fill[Slate] (A) circle (2pt) node[below,note] {$A$};
+  \node[note,Slate] at (1.15,-1.65) {(а) Потенциал диполя (\texttt{video\_5.mp4}, 11:00)};
+
+  % Right: pillbox boundary condition (video_9.mp4, 02:20-03:40)
+  \begin{scope}[shift={(6.4,0)}]
+    \fill[Bred!18] (-1.9,-0.08) rectangle (1.9,0.08);
+    \draw[Bred,very thick] (-1.9,0) -- (1.9,0);
+    \node[Bred,note] at (-1.5,0.28) {$\sigma$};
+    \draw[Gline,fill=SoftGreen,fill opacity=0.4] (-0.65,0.55) arc (180:360:0.65 and 0.14) -- (0.65,-0.55) arc (0:-180:0.65 and 0.14) -- cycle;
+    \draw[Gline] (0,0.55) ellipse (0.65 and 0.14);
+    \draw[Gline,dashed] (-0.65,-0.55) arc (180:0:0.65 and 0.14);
+    \draw[->,Ggreen,thick] (0,0.55) -- (0,1.25) node[left,font=\footnotesize] {$\vec{n}_1$};
+    \draw[->,Ggreen,thick] (0,-0.55) -- (0,-1.25) node[left,font=\footnotesize] {$\vec{n}_2$};
+    \draw[Evec,thick] (0.25,0.55) -- (0.8,1.35) node[right,note] {$\vec{E}_1$};
+    \draw[Evec,thick] (0.25,-0.55) -- (0.65,-1.15) node[right,note] {$\vec{E}_2$};
+    \node[font=\footnotesize,Slate] at (0.35,0.82) {$ds$};
+    \node[note,Slate] at (0,-1.65) {(б) $E_{1n}-E_{2n}=4\pi\sigma$ (\texttt{video\_9.mp4}, 03:40)};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{cheatsheet}
+\textbf{Формулы (СГС):}
+$\oint\vec{E}\cdot d\vec{l}=0$, $\rot\vec{E}=0$, $\varphi_A=\int_A^0\vec{E}\cdot d\vec{l}$, $\vec{E}=-\grad\varphi$, $\varphi_{\text{дип}}=\frac{\vec{p}\cdot\vec{r}}{r^3}$, $E_{1n}-E_{2n}=4\pi\sigma$, $E_{1\tau}=E_{2\tau}$.
+\begin{enumerate}
+  \item \emph{Почему в выводе гран.\,условий нельзя стягивать цилиндр до размера одного атома?} — Теоремы электростатики сформулированы для сплошной среды: цилиндр физически бесконечно мал (внутри него остаётся много частиц, поле усреднено).
+  \item \extra\ \emph{Могут ли силовые линии $\vec{E}$ в электростатике быть замкнутыми?} — Нет: тогда циркуляция вдоль такой линии была бы строго больше нуля.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 4
+% ============================================================================
+\section{Билет №4. Уравнения Пуассона и Лапласа. Проводники в электрическом поле. Граничные условия на поверхности проводника. Единственность решения электростатической задачи. Метод изображений. Изображение точечного заряда в проводящих плоскости и сфере.}
+\src{\texttt{video\_7.mp4} (00:13--09:11) и \texttt{video\_9.mp4} (06:25--19:10); доказательство единственности и изображение в сфере — \extra.}
+
+\begin{essence}
+Подстановка $\vec{E}=-\nabla\varphi$ в теорему Гаусса даёт уравнение Пуассона $\Delta\varphi=-4\pi\rho$ (при $\rho=0$ — уравнение Лапласа $\Delta\varphi=0$). По теореме единственности решение с заданными потенциалами (или нормальными производными) на границах единственно, поэтому в методе изображений решение просто «угадывается». Внутри равновесного проводника $\vec{E}=0$ и $\rho=0$, в пустой полости поле также равно нулю (экранирование), а незаряженный проводящий шар в точке $A$ принимает потенциал $\varphi_A$ (до внесения шара).
+\end{essence}
+
+\subsection*{4.1. Уравнения Пуассона и Лапласа}
+Записывая $\vec{E}=-\nabla\varphi$ и $\nabla\cdot\vec{E}=4\pi\rho$ через оператор $\nabla=(\partial_x,\partial_y,\partial_z)$ и вводя оператор Лапласа $\Delta = \nabla\cdot\nabla = \partial_x^2 + \partial_y^2 + \partial_z^2$ \ts{\texttt{video\_7.mp4}, 01:20--02:45}:
+\[
+  \Delta\varphi = -4\pi\rho \quad (\text{Пуассона, СГС}), \qquad
+  \Delta\varphi = -\frac{\rho}{\varepsilon_0} \quad (\text{СИ}); \qquad
+  \text{при }\rho=0:\;\; \Delta\varphi = 0 \quad (\text{Лапласа}).
+\]
+\textbf{Основная задача электростатики} \ts{02:55--05:10}: найти поле в области, на границах которой заданы либо \emph{потенциалы} $\varphi|_S$ (задача Дирихле), либо \emph{нормальные производные} $\frac{\partial\varphi}{\partial n}\big|_S$ (т.\,е.\ заряды/плотности $\sigma$ на проводниках — задача Неймана). Решение существует и единственно (в задаче Неймана — с точностью до аддитивной константы).
+
+\subsection*{4.2. Проводники в электростатическом поле \ts{\texttt{video\_9.mp4}, 06:25--19:10}}
+\textbf{Проводник} — вещество с большим числом свободных носителей заряда (металл, плазма) \ts{06:30--06:50}. В электростатическом равновесии:
+\begin{enumerate}
+  \item \textbf{Поле внутри равно нулю:} $\vec{E}_{\text{внутр}}=0$ \ts{07:00--07:45} (иначе свободные носители двигались бы, что противоречит статике). Отсюда весь проводник эквипотенциален ($\varphi=\mathrm{const}$).
+  \item \textbf{Граничные условия на поверхности проводника} \ts{07:50--08:25}: подставляя $\vec{E}_2=0$ в общие условия из билета №3, получаем $E_\tau=0$, $E_n = 4\pi\sigma$ (СГС) $= \sigma/\varepsilon_0$ (СИ). Линии $\vec{E}$ всегда перпендикулярны поверхности. (На острие поле больше, чем на тупых частях \ts{12:45--13:00}.)
+  \item \textbf{Объёмный заряд внутри равен нулю:} $\rho_{\text{внутр}}=0$ \ts{08:30--09:15} (для любой замкнутой поверхности внутри проводника поток равен $0$, значит, по теореме Гаусса заряд внутри $0$). Весь избыточный заряд — на поверхности.
+  \item \textbf{Поле в пустой полости равно нулю (электростатическая защита)} \ts{09:22--13:40}: лектор разбирает две возможные конфигурации линий внутри пустой полости и отбрасывает обе: (а) линии, сходящиеся в пустую точку, нарушают \emph{теорему Гаусса} (есть поток при отсутствии заряда); (б) линии, идущие от одной стенки полости к другой, при замыкании контура внутри металла дают ненулевую циркуляцию — нарушается \emph{теорема о циркуляции} (вечный двигатель!). Значит, металлическая заземлённая оболочка полностью экранирует приборы внутри от внешних полей.
+  \item \textbf{Потенциал незаряженного проводящего шара во внешнем поле} \ts{13:40--19:10}: пусть до внесения шара в некоторой точке $A$ внешнего поля был потенциал $\varphi_A = \int_\infty^A$. Поместим \emph{центр} незаряженного проводящего шара радиуса $R$ в точку $A$. В силу эквипотенциальности достаточно вычислить потенциал в центре $A$ по суперпозиции:
+  \[
+    \varphi = \varphi_A + \varphi_{\text{шара}}(A) = \varphi_A + \sum_i \frac{dq_i}{R} = \varphi_A + \frac{1}{R}\underbrace{\sum_i dq_i}_{=\,0} = \varphi_A.
+  \]
+  Поскольку все индуцированные заряды $dq_i$ находятся на одинаковом расстоянии $R$ от центра, а полный заряд шара по закону сохранения остался нулевым, потенциал шара строго равен $\varphi_A$!
+\end{enumerate}
+
+\subsection*{4.3. Теорема единственности \extra}
+Для двух решений $\varphi_1,\varphi_2$ уравнения Пуассона с одинаковыми граничными условиями разность $\psi=\varphi_1-\varphi_2$ удовлетворяет $\Delta\psi=0$. Интегрируя $\diver(\psi\nabla\psi)=(\nabla\psi)^2$ по $V$:
+\[
+  \iiint_V (\nabla\psi)^2\,dV = \oint_S \psi\frac{\partial\psi}{\partial n}\,dS + \sum_i \oint_{S_i} \psi\frac{\partial\psi}{\partial n}\,dS.
+\]
+На границах Дирихле $\psi=0$, Неймана — $\frac{\partial\psi}{\partial n}=0$, для проводников с заданным зарядом $Q_i$ — $\psi=C_i$ и $C_i\oint_{S_i}\frac{\partial\psi}{\partial n}\,dS = 4\pi C_i(Q_{1i}-Q_{2i})=0$, на сфере $R\to\infty$ — интеграл $\sim 1/R\to 0$. Отсюда $\iiint_V(\nabla\psi)^2\,dV=0 \implies \nabla\psi\equiv 0$, т.\,е.\ $\vec{E}_1\equiv\vec{E}_2$ и $\varphi_1=\varphi_2+\mathrm{const}$.
+
+\subsection*{4.4. Метод изображений («метод угадывания»)}
+По теореме единственности вместо решения уравнения Пуассона можно «угадать» фиктивную систему зарядов \emph{вне} исследуемой области, дающую те же граничные условия \ts{\texttt{video\_7.mp4}, 05:15--06:00}.
+
+\textbf{1) Точечный заряд $q$ на высоте $h$ над заземлённой плоскостью $AB$ ($\varphi=0$)} \ts{06:00--09:11}:
+Помещаем в области проводника (под $AB$) фиктивный заряд $-q$ на расстоянии $h$ от $AB$. В задаче 2 (без проводника, заряды $+q$ и $-q$) из симметрии на плоскости $AB$ потенциал строго равен нулю, а в верхнем полупространстве тот же единственный заряд $+q$. Значит, по теореме единственности поля в верхнем полупространстве обеих задач \textbf{полностью совпадают}!
+
+\extra\ Потенциал ($z\ge 0$, плоскость $z=0$), индуцированная плотность и сила притяжения:
+\[
+  \varphi(r,z) = \frac{q}{\sqrt{r^2+(z-h)^2}} - \frac{q}{\sqrt{r^2+(z+h)^2}}\;\;(\text{СГС}), \qquad
+  \sigma(r) = -\frac{qh}{2\pi(r^2+h^2)^{3/2}}, \qquad
+  F = \frac{q^2}{4h^2}\;\;(\text{СГС}).
+\]
+
+\textbf{2) Изображение в проводящей сфере радиуса $R$} \extra:
+Заряд $+q$ на расстоянии $d>R$ от центра $O$ заземлённой сферы ($\varphi=0$). На луче $Oq$ внутри сферы помещают изображение $q'=-q\frac{R}{d}$ на расстоянии $d'=\frac{R^2}{d}$ (из подобия $\triangle OPq'\sim\triangle OqP$ следует $\frac{r_2}{r_1}=\frac{R}{d}=-\frac{q'}{q}$, т.\,е.\ $\varphi|_S\equiv 0$). Сила притяжения: $F = \frac{q^2 Rd}{(d^2-R^2)^2}$ (СГС). Для изолированной сферы с зарядом $Q$ в центр $O$ добавляют заряд $q'' = Q + q\frac{R}{d}$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  % Left: cavity proof (video_9.mp4, 10:00-11:30)
+  \draw[Slate,thick,fill=SoftGray] plot[smooth cycle,tension=0.8] coordinates {(0,0.9) (1.2,1.3) (2.5,0.8) (2.6,-0.6) (1.3,-1.1) (-0.2,-0.5)};
+  \draw[Slate,thick,fill=white] plot[smooth cycle,tension=0.8] coordinates {(0.6,0.4) (1.4,0.65) (1.9,0.1) (1.6,-0.45) (0.7,-0.35)};
+  \draw[Evec,thick] (0.75,-0.2) .. controls (1.1,0.1) .. (1.55,0.42);
+  \draw[Bred,thick,dashed] (1.55,0.42) .. controls (2.25,0.2) and (2.15,-0.75) .. (0.75,-0.2);
+  \node[font=\tiny,Slate] at (1.15,0.25) {1};
+  \node[font=\tiny,Bred] at (2.12,-0.28) {2};
+  \node[note,Slate] at (1.25,-1.55) {(а) Невозможный контур в полости (\texttt{video\_9.mp4})};
+
+  % Right: mirror image over grounded plane AB (video_7.mp4, 06:10-08:10)
+  \begin{scope}[shift={(5.4,0)}]
+    \fill[SoftGray] (0,-1.15) rectangle (3.6,0);
+    \draw[Slate,very thick] (0,0) -- (3.6,0);
+    \node[above left,font=\footnotesize] at (0.35,0) {$A$};
+    \node[above right,font=\footnotesize] at (3.25,0) {$B$};
+    \node[right,font=\footnotesize,Slate] at (3.6,0) {$\varphi=0$};
+    \draw[Slate,dashed] (1.8,-0.85) -- (1.8,0.85);
+    \fill[Bred] (1.8,0.85) circle (2.8pt) node[right=4pt,note] {$+q$};
+    \draw[Eblue,dashed,fill=white,thick] (1.8,-0.85) circle (2.8pt) node[right=4pt,note] {$-q$};
+    \node[font=\footnotesize,Slate] at (1.58,0.42) {$h$};
+    \node[font=\footnotesize,Slate] at (1.58,-0.42) {$h$};
+    \node[note,Slate] at (1.8,-1.55) {(б) Метод изображений (\texttt{video\_7.mp4})};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{cheatsheet}
+\textbf{Формулы (СГС):}
+$\Delta\varphi=-4\pi\rho$; на проводнике $E_\tau=0, E_n=4\pi\sigma$; незаряж.\,шар $\varphi=\varphi_A$; плоскость $q'=-q, F=\frac{q^2}{4h^2}$; сфера $d'=\frac{R^2}{d}, q'=-q\frac{R}{d}$.
+\begin{enumerate}
+  \item \emph{Почему незаряженный проводящий шар, помещённый центром в точку $A$ неоднородного поля, получает именно потенциал $\varphi_A$?} — Индуцированные заряды $dq_i$ равноудалены от центра на расстояние $R$, а $\sum dq_i = 0$ по закону сохранения заряда.
+  \item \emph{Почему в методе изображений фиктивные заряды нельзя помещать внутрь исследуемой области?} — Иначе изменится правая часть уравнения Пуассона $\Delta\varphi=-4\pi\rho$ в самой исследуемой области.
+\end{enumerate}
+\end{cheatsheet}
+
+\end{document}

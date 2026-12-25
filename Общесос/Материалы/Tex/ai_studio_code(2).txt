@@ -1,0 +1,813 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage[a4paper,left=1.7cm,right=1.7cm,top=1.8cm,bottom=1.8cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist{nosep,topsep=2pt,leftmargin=1.5em}
+
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{booktabs,array}
+
+\usepackage{xcolor}
+\definecolor{Eblue}{HTML}{1D4ED8}
+\definecolor{Bred}{HTML}{DC2626}
+\definecolor{Ggreen}{HTML}{15803D}
+\definecolor{Oorange}{HTML}{C2410C}
+\definecolor{Slate}{HTML}{334155}
+\definecolor{SoftBlue}{HTML}{EFF6FF}
+\definecolor{SoftGreen}{HTML}{F0FDF4}
+\definecolor{SoftRed}{HTML}{FEF2F2}
+\definecolor{SoftAmber}{HTML}{FFFBEB}
+\definecolor{SoftGray}{HTML}{F1F5F9}
+
+\usepackage[most]{tcolorbox}
+\newtcolorbox{essence}{
+  colback=SoftBlue, colframe=Eblue, boxrule=0.7pt, arc=2.5pt,
+  left=7pt, right=7pt, top=4pt, bottom=4pt,
+  title={\textbf{Физическая суть}}, fonttitle=\footnotesize\bfseries,
+  coltitle=white, colbacktitle=Eblue, breakable
+}
+\newtcolorbox{cheatsheet}{
+  colback=SoftAmber, colframe=Oorange, boxrule=0.7pt, arc=2.5pt,
+  left=7pt, right=7pt, top=4pt, bottom=4pt,
+  title={\textbf{Шпаргалка и «коварные вопросы» экзаменатора}},
+  fonttitle=\footnotesize\bfseries, coltitle=white, colbacktitle=Oorange, breakable
+}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,calc}
+\tikzset{
+  >=Stealth,
+  Evec/.style={->,thick,Eblue},
+  Bvec/.style={->,thick,Bred},
+  Gline/.style={Ggreen,thick},
+  axis/.style={->,Slate,thin},
+  note/.style={font=\footnotesize}
+}
+
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\rot}{\operatorname{rot}}
+\newcommand{\grad}{\operatorname{grad}}
+\newcommand{\tg}{\operatorname{tg}}
+\newcommand{\extra}{\textbf{\footnotesize\color{Slate}[Дополнено вне лекции]}}
+\newcommand{\ts}[1]{{\footnotesize\color{Slate}(#1)}}
+\newcommand{\src}[1]{\noindent{\footnotesize\color{Slate}\textit{Видео:} #1}\par\vspace{3pt}}
+
+\title{\textbf{Экзаменационные билеты по курсу\\«Электричество и магнетизм» (2025/26 уч.\,г.)}\\[4pt]
+\large Часть 3: Билеты №10--20 (по реальным видеозаписям МФТИ)}
+\author{Лектор: к.\,ф.-м.\,н.\ Л.\,М.\,Колдунов (кафедра общей физики МФТИ)}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\clearpage
+
+% ============================================================================
+% БИЛЕТ 10
+% ============================================================================
+\section{Билет №10. Магнитное поле постоянного тока в вакууме. Вектор магнитной индукции. Сила Лоренца. Сила Ампера. Закон Био–Савара. Теорема о циркуляции магнитного поля в вакууме. Теорема Гаусса для магнитного поля. Магнитное поле прямого провода, соленоида, тороидальной катушки.}
+\src{\texttt{video\_19.mp4} (00:13--11:15, 14:45--16:25) и \texttt{video\_21.mp4} (00:12--20:10).}
+
+\begin{essence}
+Магнетизм строится на двух фактах: движущиеся заряды создают поле $\vec{B}$, и оно действует на другие движущиеся заряды силой Лоренца (на элементы тока — силой Ампера). Суммирование полей зарядов даёт закон Био--Савара, откуда выводятся поля провода, соленоида и тороида; геометрия этих линий отражена в теореме о циркуляции ($\rot\vec{B}=\frac{4\pi}{c}\vec{j}$) и теореме Гаусса ($\diver\vec{B}=0$ — магнитных зарядов нет).
+\end{essence}
+
+\subsection*{10.1. Поле движущегося заряда и закон Био--Савара}
+Экспериментальный факт \ts{\texttt{video\_19.mp4}, 01:00--02:20}: заряд $q$, движущийся со скоростью $\vec{v}$, создаёт в точке $\vec{r}$ (от заряда к точке наблюдения) магнитное поле с замкнутыми круговыми силовыми линиями:
+\[
+  \vec{B} = \frac{q[\vec{v}\times\vec{r}]}{cr^3}\;\;(\text{СГС})
+  = \frac{\mu_0 q[\vec{v}\times\vec{r}]}{4\pi r^3}\;\;(\text{СИ}).
+\]
+Для цилиндрика длиной $dl$ и сечения $S$ ($dN = nS\,dl$, $nq\vec{v}=\vec{j}$, $jS=I$) вектор переносится на $d\vec{l}$ вдоль $\vec{j}$, и по принципу суперпозиции получается \textbf{закон Био--Савара} \ts{02:30--05:45}:
+\[
+  \vec{B} = \frac{1}{c}\iiint_V \frac{[\vec{j}\times\vec{r}]}{r^3}\,dV
+  = \frac{I}{c}\oint_L \frac{[d\vec{l}\times\vec{r}]}{r^3}\;\;(\text{СГС})
+  \qquad \left(\text{СИ: }\frac{\mu_0}{4\pi}\text{ вместо }\frac{1}{c}\right).
+\]
+
+\subsection*{10.2. Сила Лоренца и сила Ампера}
+На заряд $q$, движущийся со скоростью $\vec{v}$ в поле $\vec{B}$, действует магнитная часть силы Лоренца; суммирование по $dN=nS\,dl$ носителям даёт силу Ампера \ts{\texttt{video\_19.mp4}, 14:45--16:25}:
+\[
+  \vec{F}_{\text{Л}} = \frac{q}{c}[\vec{v}\times\vec{B}]\;\;(\text{СГС}), \qquad
+  d\vec{F}_A = \frac{I}{c}[d\vec{l}\times\vec{B}]\;\;(\text{СГС}), \qquad
+  \vec{F}_A = \frac{I}{c}\int_L [d\vec{l}\times\vec{B}]
+\]
+(в СИ без множителя $1/c$; полная сила Лоренца $\vec{F}=q\vec{E}+\frac{q}{c}[\vec{v}\times\vec{B}]$). Магнитная сила $\perp\vec{v}$ и работы не совершает.
+
+\subsection*{10.3. Поле прямого провода, теорема о циркуляции и теорема Гаусса}
+\textbf{Бесконечный прямой провод} (расстояние $R$) \ts{\texttt{video\_19.mp4}, 05:50--08:30}: параметризуя через угол $\alpha$ ($\tg\alpha = x/R$, $dx = R\,d\alpha/\cos^2\alpha$, $r = R/\cos\alpha$):
+\[
+  dB = \frac{I}{cr^3}\,dx\cdot r\cos\alpha = \frac{I}{cR}\cos\alpha\,d\alpha
+  \implies B = \frac{I}{cR}\int_{-\pi/2}^{\pi/2}\cos\alpha\,d\alpha = \frac{2I}{cR}\;\;(\text{СГС}) = \frac{\mu_0 I}{2\pi R}\;\;(\text{СИ}).
+\]
+\textbf{Теорема о циркуляции в интегральной форме} \ts{\texttt{video\_21.mp4}, 01:00--09:45}: для окружности вокруг провода $\oint\vec{B}\cdot d\vec{l} = B\cdot 2\pi R = \frac{4\pi}{c}I$ (не зависит от $R$!). Лектор доказывает её для \emph{произвольного} контура в три шага: (1) для контура из двух дуг и двух радиусов, не охватывающего ток, циркуляция равна $0$ (длина дальней дуги во столько же раз больше, во сколько $B$ меньше; знаки обхода противоположны); (2) произвольный внешний контур разбивается сеткой из таких секторов (внутренние стороны компенсируются) $\implies 0$; (3) контур, охватывающий ток, соединяют узким разрезом с малой окружностью (обходимой в обратную сторону): суммарный интеграл равен $0$, откуда:
+\[
+  \oint_L \vec{B}\cdot d\vec{l} = \frac{4\pi}{c}I_{\text{охв}} = \frac{4\pi}{c}\iint_S \vec{j}\cdot d\vec{S}\;\;(\text{СГС})
+  \qquad \left(\text{СИ: }\mu_0 I_{\text{охв}}\right),
+\]
+где знак каждого тока задаётся правилом правого винта относительно обхода контура $L$ \ts{07:30--09:40}.
+
+\textbf{Дифференциальная форма} \ts{13:15--17:55}: для малого прямоугольника $dy\times dz$ в плоскости $zy$ вклад отрезков $AD, CB$ равен $-B_z(x,y,z)\,dz + B_z(x,y+dy,z)\,dz = \frac{\partial B_z}{\partial y}\,dy\,dz$, а отрезков $BA, CD$ равен $-\frac{\partial B_y}{\partial z}\,dy\,dz$. Приравнивая $\frac{4\pi}{c}j_x\,dS$ (и аналогично в плоскостях $xz, xy$):
+\[
+  \rot\vec{B} = [\nabla\times\vec{B}] = \frac{4\pi}{c}\vec{j}\;\;(\text{СГС}) = \mu_0\vec{j}\;\;(\text{СИ}).
+\]
+\textbf{Теорема Гаусса для магнитного поля} \ts{18:00--20:10}: поток поля движущегося заряда через любую замкнутую поверхность равен нулю (отсутствие магнитных монополей):
+\[
+  \oint_S \vec{B}\cdot d\vec{S} = 0, \qquad \diver\vec{B} = 0 \qquad (\text{СГС и СИ}).
+\]
+
+\subsection*{10.4. Поле бесконечного соленоида и тороидальной катушки}
+\begin{enumerate}
+  \item \textbf{Бесконечный соленоид} ($n=N/L$ витков на единицу длины, линейная плотность тока $i=NI/L$) \ts{\texttt{video\_21.mp4}, 09:50--12:05}: прямоугольный контур со стороной $L$ внутри (вдоль оси) и внешней стороной вне (где $B=0$): $BL = \frac{4\pi}{c}NI \implies$
+  \[
+    B = \frac{4\pi}{c}nI = \frac{4\pi}{c}i\;\;(\text{СГС}) = \mu_0 nI\;\;(\text{СИ}).
+  \]
+  \item \textbf{Тороидальная катушка} ($N$ витков, радиус контура $R$ внутри) \ts{12:12--13:10}: из осевой симметрии для окружности радиуса $R$: $B\cdot 2\pi R = \frac{4\pi}{c}NI \implies$
+  \[
+    B(R) = \frac{2NI}{cR}\;\;(\text{СГС}) = \frac{\mu_0 NI}{2\pi R}\;\;(\text{СИ}) \qquad (\text{вне тора } B = 0).
+  \]
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+  % Arbitrary loop + cut around wire (video_21.mp4, 06:00)
+  \draw[Gline,thick] plot[smooth,tension=0.8] coordinates {(0.4,-0.15) (0.2,0.8) (1.2,1.25) (2.3,0.9) (2.5,-0.2) (1.8,-1.0) (0.7,-0.95) (0.42,-0.28)};
+  \draw[Gline,thick] (0.4,-0.15) -- (0.9,-0.15);
+  \draw[Gline,thick] (0.42,-0.28) -- (0.9,-0.28);
+  \draw[Gline,thick] (0.9,-0.15) arc (170:-170:0.42);
+  \fill[Bred] (1.32,-0.22) circle (2.2pt) node[above=4pt,Bred,font=\tiny] {$\odot\,I$};
+  \node[note,Slate] at (1.35,-1.45) {(а) Вывод циркуляции с разрезом};
+  % Differential rectangle (video_21.mp4, 13:20)
+  \begin{scope}[shift={(5.4,-0.65)}]
+    \draw[axis] (0,0) -- (3.0,0) node[right,font=\footnotesize] {$y$};
+    \draw[axis] (0,0) -- (0,2.0) node[above,font=\footnotesize] {$z$};
+    \draw[Eblue,very thick] (0.7,0.5) rectangle (2.1,1.4);
+    \draw[->,Eblue,thick] (1.3,1.4) -- (1.5,1.4);
+    \draw[->,Eblue,thick] (2.1,0.9) -- (2.1,1.05);
+    \node[below,font=\tiny] at (1.4,0.5) {$dy$};
+    \node[right,font=\tiny] at (2.1,0.65) {$dz$};
+    \node[note,Slate] at (1.5,-0.75) {(б) $\rot\vec{B}=\frac{4\pi}{c}\vec{j}$ на контуре $dy\times dz$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{cheatsheet}
+\textbf{Формулы (СГС):} $d\vec{B}=\frac{I}{c}\frac{[d\vec{l}\times\vec{r}]}{r^3}$, $\vec{F}_{\text{Л}}=\frac{q}{c}[\vec{v}\times\vec{B}]$, $\oint\vec{B}\cdot d\vec{l}=\frac{4\pi}{c}I_{\text{охв}}$, $\rot\vec{B}=\frac{4\pi}{c}\vec{j}$, $\diver\vec{B}=0$; провод $\frac{2I}{cR}$, соленоид $\frac{4\pi}{c}nI$, тор $\frac{2NI}{cR}$.
+\begin{enumerate}
+  \item \emph{Почему в доказательстве для соленоида мы считаем $B=0$ снаружи?} — Из симметрии поле снаружи зависит лишь от $r$ и при контуре, не охватывающем витки, $B(r_1)=B(r_2)$; устремляя $r_2\to\infty$ ($B\to 0$), получаем $B\equiv 0$.
+  \item \emph{Какой физический смысл $\diver\vec{B}=0$?} — Отсутствие изолированных магнитных зарядов (монополей) и замкнутость силовых линий $\vec{B}$.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 11
+% ============================================================================
+\section{Билет №11. Магнитный момент тока. Точечный магнитный диполь. Сила и момент сил, действующие на виток с током в магнитном поле. Эквивалентность витка с током и магнитного диполя.}
+\src{\texttt{video\_19.mp4} (08:35--14:40, 16:25--19:40).}
+
+\begin{essence}
+На оси кругового витка с током вдали ($x\gg R$) поле убывает как $\frac{2IS}{cx^3}$, что мотивирует определение магнитного момента $\vec{m}=\frac{I}{c}\vec{S}$ (СГС). Внешнее поле диполя повторяет поле электрического диполя ($\vec{p}\to\vec{m}$), а плоский виток \emph{произвольной} формы в однородном поле испытывает момент сил $\vec{M}=[\vec{m}\times\vec{B}]$ (компонента $\vec{B}$ по нормали к витку лишь растягивает его).
+\end{essence}
+
+\subsection*{11.1. Поле на оси витка и магнитный момент}
+Для кругового витка радиуса $R$ с током $I$ на расстоянии $x$ по оси ($r=\sqrt{R^2+x^2}$) \ts{\texttt{video\_19.mp4}, 08:35--11:15}: по симметрии выживает только $B_x$. По теореме о трёх перпендикулярах $d\vec{l}\perp\vec{r}$ ($\sin 90^\circ=1$), и $dB_x = \frac{I\,dl}{cr^2}\cos\alpha$ (где $\cos\alpha = R/r$ постоянно по витку). Интегрируя по длине окружности $2\pi R$:
+\[
+  B_x = \frac{2\pi R^2 I}{cr^3} \;\;(\text{СГС}).
+\]
+При $r\gg R$ ($r\approx x$, площадь витка $S=\pi R^2$): $B_x \approx \frac{2IS}{cx^3}$ \ts{11:20--12:05}. Вводим \textbf{магнитный момент витка с током} (нормаль $\vec{S}$ — по правилу буравчика) \ts{12:05--12:45}:
+\[
+  \vec{m} = \frac{I}{c}\vec{S}\;\;(\text{СГС}), \qquad \vec{m} = I\vec{S}\;\;(\text{СИ})
+  \qquad \extra\quad \left(\vec{m}=\frac{1}{2c}\iiint[\vec{r}\times\vec{j}]\,dV\right).
+\]
+Поле \textbf{точечного магнитного диполя} ($r\gg\sqrt{S}$) по аналогии с электрическим диполем (в \texttt{video\_19.mp4} 12:50--14:40 приведено без доказательства):
+\[
+  \vec{B}(\vec{r}) = \frac{3(\vec{m}\cdot\vec{r})\vec{r}}{r^5} - \frac{\vec{m}}{r^3}\;\;(\text{СГС}), \qquad
+  \vec{F} = \nabla(\vec{m}\cdot\vec{B}) = (\vec{m}\cdot\nabla)\vec{B}, \qquad
+  W = -\vec{m}\cdot\vec{B}.
+\]
+
+\subsection*{11.2. Момент сил на плоский виток произвольной формы}
+Пусть однородное поле $\vec{B}$ лежит в плоскости плоского витка произвольной формы \ts{\texttt{video\_19.mp4}, 16:25--19:40}. Разобьём контур на пары элементов $d\vec{l}$ на одинаковой высоте $x$ (расстояние между ними $\Delta y$, вертикальная проекция $dx = dl\sin\alpha$). Силы Ампера на них равны по модулю $dF = \frac{IB\,dx}{c}$ и противоположны по направлению (перпендикулярны плоскости витка), образуя пару сил с плечом $\Delta y$:
+\[
+  dM = \frac{IB\,dx}{c}\cdot\Delta y \implies M = \frac{IB}{c}\int dx\,\Delta y = \frac{IS}{c}B = mB,
+\]
+где $\int dx\,\Delta y = S$ — площадь витка! Если у $\vec{B}$ есть ещё компонента $\perp$ плоскости витка, она создаёт силы, лежащие в плоскости витка и лишь \emph{деформирующие} (растягивающие) его, без вращающего момента \ts{19:00--19:35}. Векторно (одинаково в СГС и СИ):
+\[
+  \vec{M} = [\vec{m}\times\vec{B}].
+\]
+\textbf{Эквивалентность:} вдали от витка ($r\gg\sqrt{S}$) его поле, сила и момент сил совпадают с таковыми для точечного магнитного диполя $\vec{m}$. \extra\ Внутри витка линии $\vec{B}$ замкнуты и направлены \emph{вдоль} $\vec{m}$ (в отличие от электрического диполя, где $\vec{E}$ направлено против $\vec{p}$).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+  % Arbitrary flat loop in B (video_19.mp4, 16:30-18:40)
+  \draw[Bvec] (-0.3,0) -- (3.8,0) node[right,note] {$\vec{B}$};
+  \draw[Slate,ultra thick,fill=SoftBlue,fill opacity=0.35] plot[smooth cycle,tension=0.8] coordinates {(0.8,0.0) (1.2,0.9) (2.3,1.0) (2.7,0.1) (2.2,-0.8) (1.1,-0.7)};
+  \draw[Bred,dashed] (1.05,0.65) -- (2.48,0.65) node[midway,above,font=\tiny] {$\Delta y$};
+  \draw[Bred,very thick] (1.05,0.5) -- (1.05,0.8);
+  \draw[Bred,very thick] (2.48,0.5) -- (2.48,0.8);
+  \node[Bred,font=\footnotesize] at (0.8,0.65) {$\otimes$};
+  \node[Bred,font=\footnotesize] at (2.75,0.65) {$\odot$};
+  \node[font=\tiny,Slate] at (1.75,-0.3) {$S$};
+  \node[note,Slate] at (1.75,-1.25) {(а) Пара сил на полоске $dx\cdot\Delta y$};
+  % B_x on loop axis
+  \begin{scope}[shift={(6.4,0)}]
+    \draw[Slate,ultra thick] (0,-0.8) -- (0,0.8);
+    \draw[axis] (-0.4,0) -- (3.4,0) node[right,note] {$x$};
+    \draw[Bred,dashed] (0,0.8) -- (2.2,0) node[midway,above,font=\tiny] {$r$};
+    \draw[->,Bred,thick] (2.2,0) -- (2.6,0.95) node[right,font=\tiny] {$d\vec{B}$};
+    \draw[Bvec,very thick] (2.2,0) -- (2.6,0) node[below,font=\tiny] {$dB_x$};
+    \node[left,font=\footnotesize] at (0,0.8) {$R$};
+    \node[note,Slate] at (1.5,-1.25) {(б) Поле на оси витка: $B_x=\frac{2\pi R^2 I}{cr^3}$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{cheatsheet}
+\textbf{Формулы (СГС):} $\vec{m}=\frac{I}{c}\vec{S}$, $B_x=\frac{2\pi R^2 I}{cr^3}\xrightarrow{x\gg R}\frac{2m}{x^3}$, $\vec{M}=[\vec{m}\times\vec{B}]$, $\vec{F}=\nabla(\vec{m}\cdot\vec{B})$, $W=-\vec{m}\cdot\vec{B}$.
+\begin{enumerate}
+  \item \emph{Зачем при выводе $B_x$ кругового витка нужна теорема о трёх перпендикулярах?} — Чтобы строго обосновать, что $d\vec{l}\perp\vec{r}$ и $|\,[d\vec{l}\times\vec{r}]\,|=r\,dl$.
+  \item \emph{Что делает составляющая $\vec{B}$, перпендикулярная плоскости витка?} — Создаёт радиальные силы, стремящиеся растянуть или сжать виток, не поворачивая его.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 12
+% ============================================================================
+\section{Билет №12. Магнитное поле в веществе. Магнитная индукция и напряжённость поля. Вектор намагниченности. Токи проводимости и молекулярные токи. Теорема о циркуляции магнитного поля в веществе. Граничные условия на границе двух магнетиков. Постоянные магниты.}
+\src{\texttt{video\_23.mp4} (00:13--12:30), \texttt{video\_25.mp4} (00:13--06:15) и \texttt{video\_27.mp4} (00:12--14:00).}
+
+\begin{essence}
+В веществе присутствуют неизвестные молекулярные токи, поэтому микроскопическое поле $\vec{H}_\mu$ усредняют по физически бесконечно малому объёму, получая силовую характеристику $\vec{B}=\langle\vec{H}_\mu\rangle$ и вектор намагниченности $\vec{M}$ ($\langle\vec{j}_{\text{мол}}\rangle=c\rot\vec{M}$). Вспомогательное поле $\vec{H}=\vec{B}-4\pi\vec{M}$ зависит по циркуляции лишь от токов проводимости. Однородный постоянный магнит эквивалентен соленоиду с молекулярным током $i_{\text{мол}}=cM$, причём внутри него $\vec{H}$ направлено \emph{против} $\vec{B}$ и $\vec{M}$ (как у двух заряженных дисков).
+\end{essence}
+
+\subsection*{12.1. Усреднение, намагниченность $\vec{M}$ и молекулярные токи}
+В обозначениях лектора \ts{\texttt{video\_23.mp4}, 02:25--07:40}: на микроуровне $\rot\vec{H}_\mu = \frac{4\pi}{c}(\vec{j}_{\text{out}}+\vec{j}_{\text{in}})$, где $\vec{j}_{\text{out}}$ — токи проводимости (управляемые экспериментатором), $\vec{j}_{\text{in}}$ — молекулярные (связанные) токи. Усредняя по физически бесконечно малому объёму: $\langle\vec{H}_\mu\rangle \equiv \vec{B}$ (силовая характеристика — индукция), $\langle\vec{j}_{\text{in}}\rangle = c\rot\vec{M}$, где \textbf{вектор намагниченности} $\vec{M} = \frac{1}{\Delta V}\sum_i \vec{m}_i$. Тогда:
+\[
+  \rot\vec{B} = \frac{4\pi}{c}(\vec{j}_{\text{out}} + c\rot\vec{M})
+  \implies \rot(\vec{B}-4\pi\vec{M}) = \frac{4\pi}{c}\vec{j}_{\text{out}}.
+\]
+Вводим \textbf{напряжённость магнитного поля} (расчётная характеристика):
+\[
+  \vec{H} = \vec{B} - 4\pi\vec{M}\;\;(\text{СГС}), \qquad
+  \vec{H} = \frac{\vec{B}}{\mu_0} - \vec{M}\;\;(\text{СИ}).
+\]
+\textbf{Теорема о циркуляции в веществе} (и связь $\vec{M}$ с $\vec{j}_{\text{мол}}$ по теореме Стокса) \ts{08:35--12:30}:
+\[
+  \oint_L\vec{H}\cdot d\vec{l} = \frac{4\pi}{c}I_{\text{пров}}, \quad \rot\vec{H}=\frac{4\pi}{c}\vec{j}_{\text{пров}};
+  \qquad \oint_L\vec{M}\cdot d\vec{l} = \frac{1}{c}I_{\text{мол}}, \quad \vec{j}_{\text{мол}} = c\rot\vec{M} \;\;(\text{СГС}).
+\]
+(Для цилиндра с однородной $\vec{M}$ внутри токи компенсируются, а по боковой поверхности течёт линейная плотность молекулярного тока $i_{\text{мол}} = cM$.) Для линейных сред: $\vec{M}=\chi\vec{H}$, $\vec{B}=\mu\vec{H}$ (СГС) $=\mu_0\mu\vec{H}$ (СИ), где $\mu = 1+4\pi\chi_{\text{СГС}} = 1+\chi_{\text{СИ}}$.
+
+\subsection*{12.2. Граничные условия на границе двух магнетиков}
+Из $\oint\vec{B}\cdot d\vec{S}=0$ (цилиндрик, $h\to 0$) и $\oint\vec{H}\cdot d\vec{l}=\frac{4\pi}{c}I_{\text{пров}}$ (прямоугольник, $h\to 0$) \ts{\texttt{video\_25.mp4}, 00:50--06:15}:
+\[
+  B_{1n} = B_{2n}, \qquad
+  H_{1\tau} - H_{2\tau} = \frac{4\pi}{c}i_{\text{пров}}\;\;(\text{СГС}), \qquad
+  \Delta M_\tau = \frac{i_{\text{мол}}}{c}\;\;(\text{СГС}).
+\]
+При отсутствии токов проводимости ($i_{\text{пров}}=0$): $H_{1\tau}=H_{2\tau}$ и $B_{1n}=B_{2n}$ ($\frac{\tg\alpha_1}{\tg\alpha_2}=\frac{\mu_1}{\mu_2}$).
+
+\subsection*{12.3. Постоянные магниты \ts{\texttt{video\_27.mp4}, 00:12--14:00}}
+Постоянный магнит — ферромагнитный цилиндр (радиус $R$, длина $L$) с фиксированной однородной намагниченностью $\vec{M}$ вдоль оси $x$. Внутри молекулярные токи скомпенсированы, а по поверхности течёт $i_{\text{мол}} = cM$ — магнит эквивалентен \textbf{соленоиду} \ts{00:30--02:35}.
+
+\textbf{Поле на оси} (углы $\alpha, \beta$ на торцы, параметризация $dB_x = \frac{2\pi R^2 i_{\text{мол}}\,dx}{cr^3}$ через переменный угол $\varphi$: $r=R/\sin\varphi$, $dx = -R\,d\varphi/\sin^2\varphi$) \ts{02:40--06:55}:
+\[
+  B_x = \frac{2\pi i_{\text{мол}}}{c}(\cos\beta - \cos\alpha) = 2\pi M(\cos\beta - \cos\alpha)
+  = 2\pi M\!\left(\frac{L/2+z}{\sqrt{R^2+(L/2+z)^2}} + \frac{L/2-z}{\sqrt{R^2+(L/2-z)^2}}\right),
+\]
+где $z = x - L/2$ отсчитывается от середины магнита \ts{06:10--06:55}.
+\begin{itemize}
+  \item В центре длинного магнита ($L\gg R$): $B\approx 4\pi M$, $H = B - 4\pi M \approx 0$ \ts{07:50--09:50}.
+  \item На торцах: $B\approx 2\pi M$, снаружи $H=B\approx +2\pi M$, внутри $H = B-4\pi M \approx -2\pi M$ (разрыв на $4\pi M$!).
+  \item Вдали ($|z|\gg L, R$): $B=H\propto 1/z^3$ (как поле диполя) \ts{08:30--08:50}.
+\end{itemize}
+\textbf{Четыре главных свойства линий $\vec{B}$ и $\vec{H}$} \ts{10:00--13:55}: (1) $B_n$ непрерывно; (2) $H_n$ испытывает скачок ($\diver\vec{H}=-4\pi\diver\vec{M}$ — поле $\vec{H}$ полностью аналогично полю $\vec{E}$ двух разноимённо заряженных дисков на торцах!); (3) $B_\tau$ испытывает скачок (есть $i_{\text{мол}}$); (4) $H_\tau$ непрерывно (нет $i_{\text{пров}}$).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+  % B(z) and H(z) along axis of permanent magnet (video_27.mp4, 07:30-09:50)
+  \draw[axis] (-2.6,0) -- (2.6,0) node[right,font=\footnotesize] {$z$};
+  \draw[axis] (0,-1.1) -- (0,1.95) node[above,font=\footnotesize] {$B, H$};
+  \draw[gray,dashed] (-1.0,-1.0) -- (-1.0,1.65);
+  \draw[gray,dashed] (1.0,-1.0) -- (1.0,1.65);
+  % B(z) continuous
+  \draw[Bred,very thick] (-2.4,0.06) .. controls (-1.5,0.12) and (-1.15,0.5) .. (-1.0,0.85)
+                         .. controls (-0.8,1.38) and (-0.5,1.52) .. (0,1.52)
+                         .. controls (0.5,1.52) and (0.8,1.38) .. (1.0,0.85)
+                         .. controls (1.15,0.5) and (1.5,0.12) .. (2.4,0.06);
+  % H(z) dropped by 4pi M inside (-1 to 1)
+  \draw[Eblue,very thick,dashed] (-1.0,-0.8) .. controls (-0.75,-0.22) and (-0.45,-0.08) .. (0,-0.08)
+                                 .. controls (0.45,-0.08) and (0.75,-0.22) .. (1.0,-0.8);
+  \node[Bred,font=\tiny] at (0.38,1.68) {$4\pi M$};
+  \node[Bred,font=\tiny] at (1.35,0.85) {$2\pi M$};
+  \node[Eblue,font=\tiny] at (0,-0.32) {$H\approx 0$};
+  \node[Eblue,font=\tiny] at (1.42,-0.82) {$-2\pi M$};
+  \node[note,Slate] at (0,-1.35) {(а) $B(z)$ и $H(z)$ на оси магнита};
+
+  % Sketch of B vs H lines
+  \begin{scope}[shift={(6.4,0.3)}]
+    \draw[Slate,thick,fill=SoftGray] (-1.2,-0.55) rectangle (1.2,0.55);
+    \draw[->,Bred,thick] (-0.8,0.2) -- (0.8,0.2) node[midway,above,font=\tiny] {$\vec{B}$};
+    \draw[->,Eblue,thick,dashed] (0.8,-0.22) -- (-0.8,-0.22) node[midway,below,font=\tiny] {$\vec{H}$};
+    \draw[Bvec] (1.2,0.35) .. controls (2.0,0.75) and (0,1.25) .. (-1.2,0.35);
+    \draw[Bvec] (1.2,-0.35) .. controls (2.0,-0.75) and (0,-1.25) .. (-1.2,-0.35);
+    \node[note,Slate] at (0,-1.65) {(б) Линии $\vec{B}$ замкнуты, $\vec{H}$ разрываются на торцах};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{cheatsheet}
+\textbf{Формулы (СГС):} $\vec{j}_{\text{мол}}=c\rot\vec{M}$, $\vec{H}=\vec{B}-4\pi\vec{M}$, $\rot\vec{H}=\frac{4\pi}{c}\vec{j}_{\text{пров}}$, $\vec{B}=\mu\vec{H}$, $B_{1n}=B_{2n}$, $H_{1\tau}-H_{2\tau}=\frac{4\pi}{c}i_{\text{пров}}$.
+\begin{enumerate}
+  \item \emph{В чём разница между $\vec{B}$ и $\vec{H}$?} — $\vec{B}$ — усреднённое истинное поле (задаёт силу Лоренца); $\vec{H}$ — расчётное поле, исключающее молекулярные токи.
+  \item \emph{Почему внутри короткого плоского магнита $\vec{H}\approx -4\pi\vec{M}$?} — Торцы близко, как пластины плоского конденсатора с $\sigma_m=\pm M$, создающие поле $H = -4\pi M$ и почти гасящие $B$!
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 13
+% ============================================================================
+\section{Билет №13. Электромагнитная индукция. Поток магнитного поля. ЭДС индукции в движущихся и неподвижных проводниках. Вихревое электрическое поле. Правило Ленца. Закон электромагнитной индукции в интегральной и дифференциальной формах. Фарадеевская и максвелловская трактовка явления электромагнитной индукции.}
+\src{\texttt{video\_31.mp4} (00:13--17:40).}
+
+\begin{essence}
+Изменение магнитного потока $\Phi$ через контур вызывает ЭДС индукции $\mathcal{E}_i=-\frac{1}{c}\frac{d\Phi}{dt}$ (правило Ленца — знак «$-$», запрещающий вечный двигатель). Если контур движется в постоянном поле, ЭДС создаётся силой Лоренца $\vec{E}_{\text{стор}}=\frac{1}{c}[\vec{u}\times\vec{B}]$. Если контур неподвижен, а меняется $\vec{B}(t)$, по трактовке Максвелла в пространстве (даже без провода!) возникает вихревое электрическое поле $\rot\vec{E}=-\frac{1}{c}\frac{\partial\vec{B}}{\partial t}$.
+\end{essence}
+
+\subsection*{13.1. Работа силы Ампера, опыт Фарадея и правило Ленца}
+\textbf{Работа силы Ампера при перемещении витка} \ts{\texttt{video\_31.mp4}, 00:52--06:30}: элемент $d\vec{l}$ смещается на $d\vec{r}$ (заметает боковую площадку $d\vec{S}=[d\vec{r}\times d\vec{l}]$): $dA = \frac{I}{c}[d\vec{l}\times\vec{B}]\cdot d\vec{r} = \frac{I}{c}\vec{B}\cdot d\vec{S}$. Замыкая боковую поверхность $S$ крышками $S_1, S_2$ и используя $\oint\vec{B}\cdot d\vec{S}=0$:
+\[
+  \Delta A = \frac{I}{c}\iint_S \vec{B}\cdot d\vec{S} = \frac{I}{c}(\Phi_2 - \Phi_1) = \frac{I}{c}\Delta\Phi \;\;(\text{СГС}).
+\]
+\textbf{Опыт Фарадея, закон и правило Ленца} \ts{06:40--08:40}: при относительном движении катушки и магнита возникает ток:
+\[
+  \mathcal{E}_i = -\frac{1}{c}\frac{d\Phi}{dt}\;\;(\text{СГС}) = -\frac{d\Phi}{dt}\;\;(\text{СИ}).
+\]
+Знак «$-$» (\textbf{правило Ленца}) означает, что система сопротивляется изменению потока (при знаке «$+$» мы получили бы вечный двигатель с самораскачкой!).
+
+\subsection*{13.2. Движущиеся и неподвижные проводники. Фарадей vs Максвелл}
+\begin{enumerate}
+  \item \textbf{Движущийся контур в постоянном $\vec{B}$} \ts{09:15--12:45}: при скорости провода $\vec{u}$ на носители вдоль провода действует магнитная сила Лоренца $\vec{F}_L = \frac{q}{c}[\vec{u}\times\vec{B}]$, играющая роль стороннего поля $\vec{E}_{\text{стор}} = \frac{1}{c}[\vec{u}\times\vec{B}]$. Подставляя $\vec{u}=d\vec{r}/dt$:
+  \[
+    \mathcal{E}_i = \frac{1}{c}\oint_L [\vec{u}\times\vec{B}]\cdot d\vec{l}
+    = -\frac{1}{c}\oint_L \vec{B}\cdot\left[\frac{d\vec{r}}{dt}\times d\vec{l}\right]
+    = -\frac{1}{c}\frac{d\Phi}{dt}\;\;(\text{СГС}).
+  \]
+  \item \textbf{Неподвижный контур в переменном $\vec{B}(t)$} \ts{12:45--17:30}: \emph{Фарадей} рассуждал о проводниках (нужен провод). \emph{Максвелл} показал, что провод не нужен — само переменное поле $\vec{B}(t)$ порождает в пространстве \textbf{вихревое электрическое поле $\vec{E}$}:
+  \[
+    \oint_L \vec{E}\cdot d\vec{l} = -\frac{1}{c}\iint_S \frac{\partial\vec{B}}{\partial t}\cdot d\vec{S}
+    = -\frac{1}{c}\frac{\partial\Phi}{\partial t}, \qquad
+    \rot\vec{E} = -\frac{1}{c}\frac{\partial\vec{B}}{\partial t}\;\;(\text{СГС}) = -\frac{\partial\vec{B}}{\partial t}\;\;(\text{СИ}),
+  \]
+  причём поверхность $S$ на контуре $L$ можно выбирать произвольно (плоский диск или «шапочку» \ts{15:25--15:50}).
+  \item \textbf{Пример лектора} \ts{15:50--16:55}: в круге радиуса $R$ однородное поле нарастает как $B(t)=B_0 t/\tau$. Из осевой симметрии $E\cdot 2\pi R = \frac{1}{c}\frac{B_0}{\tau}\pi R^2 \implies E = \frac{B_0 R}{2c\tau}$ (СГС).
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+  % Closed surface S1 + S2 + S for loop motion (video_31.mp4, 04:00)
+  \draw[Slate,thick] (0,0.6) ellipse (1.1 and 0.25);
+  \draw[Slate,thick] (0,-0.45) ellipse (1.1 and 0.25);
+  \draw[Slate,thick] (-1.1,0.6) -- (-1.1,-0.45);
+  \draw[Slate,thick] (1.1,0.6) -- (1.1,-0.45);
+  \draw[->,Oorange,thick] (1.3,0.45) -- (1.3,-0.25) node[midway,right,font=\tiny] {$d\vec{r}$};
+  \node[font=\tiny] at (0,0.6) {$S_1$};
+  \node[font=\tiny] at (0,-0.45) {$S_2$};
+  \node[font=\tiny] at (-1.35,0.08) {$S$};
+  \node[note,Slate] at (0,-1.05) {(а) $\Delta A = \frac{I}{c}(\Phi_2-\Phi_1)$};
+  % Vortex E in B(t) = B0 t / tau (video_31.mp4, 16:00)
+  \begin{scope}[shift={(6.2,0.05)}]
+    \draw[Bred,thick,fill=SoftRed] (0,0) circle (0.65);
+    \node[Bred,font=\tiny] at (0,0) {$\otimes\;B_0 t/\tau$};
+    \draw[Evec,thick] (0.95,0) arc (0:355:0.95);
+    \node[Eblue,font=\footnotesize] at (1.35,0.55) {$E=\frac{B_0 R}{2c\tau}$};
+    \node[note,Slate] at (0,-1.1) {(б) Вихревое $\vec{E}$ в переменном $\vec{B}(t)$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{cheatsheet}
+\textbf{Формулы (СГС):} $\mathcal{E}_i=-\frac{1}{c}\frac{d\Phi}{dt}$, $\Delta A=\frac{I}{c}\Delta\Phi$, $\oint\vec{E}\cdot d\vec{l}=-\frac{1}{c}\iint\dot{\vec{B}}\cdot d\vec{S}$, $\rot\vec{E}=-\frac{1}{c}\dot{\vec{B}}$.
+\begin{enumerate}
+  \item \emph{Почему в формуле для вихревого $\vec{E}$ можно натягивать на контур как плоский диск, так и «шапочку»?} — Благодаря $\diver\vec{B}=0$ поток $\vec{B}$ через любую поверхность с общим краем $L$ одинаков.
+  \item \emph{Зачем нужно правило Ленца с точки зрения термодинамики?} — Без знака «$-$» любое малое возмущение потока усиливало бы само себя, давая вечный двигатель.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 14
+% ============================================================================
+\section{Билет №14. Коэффициенты само- и взаимоиндукции. Теорема взаимности. Взаимная индуктивность двух катушек на общем магнитопроводе. Взаимная энергия токов. Локализация магнитной энергии в пространстве, объёмная плотность магнитной энергии.}
+\src{\texttt{video\_35.mp4} (00:12--10:15) и \texttt{video\_37.mp4} (00:12--14:00).}
+
+\begin{essence}
+Поток контура пропорционален току ($\Phi=\frac{1}{c}LI$ в СГС, $[L]=\text{см}$), а взаимный поток — $\Phi_{21}=\frac{1}{c}L_{21}I_1$. При включении тока источник совершает работу против ЭДС самоиндукции, запасая энергию $W=\frac{LI^2}{2c^2}$ (для системы токов — $\frac{1}{2c^2}\sum L_{ik}I_i I_k$); равенство смешанных вторых производных энергии доказывает теорему взаимности $L_{ik}=L_{ki}$. На примере соленоида эта энергия локализуется в поле с плотностью $w_m=\frac{\vec{B}\cdot\vec{H}}{8\pi}$.
+\end{essence}
+
+\subsection*{14.1. Само- и взаимоиндукция (соленоид, тор, две катушки)}
+В СГС (лектор оговаривает отличие от СГСМ и СИ, где $1/c$ нет \ts{\texttt{video\_35.mp4}, 01:00--02:00}):
+\[
+  \Phi = \frac{1}{c}LI, \qquad \Phi_{21} = \frac{1}{c}L_{21}I_1, \qquad \Phi_{12} = \frac{1}{c}L_{12}I_2
+  \qquad (\text{СИ: }\Phi=LI,\;\Phi_{21}=M I_1).
+\]
+\begin{enumerate}
+  \item \textbf{Идеальный соленоид} (длина $l$, площадь $S$, $N$ витков, сердечник $\mu$) \ts{03:40--05:35}: $H=\frac{4\pi NI}{cl}$, $B=\mu H$, $\Phi = NBS \implies L = \frac{4\pi\mu N^2 S}{l}$ (СГС) $= \frac{\mu_0\mu N^2 S}{l}$ (СИ).
+  \item \textbf{Тороидальная катушка с прямоугольным сечением $a\times b$} (внутренний радиус $R$, $N$ витков, $\mu$) \ts{05:40--07:35}: $B(r)=\frac{2\mu NI}{cr}$, $\Phi = N\int_R^{R+a} B(r)b\,dr \implies L = 2\mu N^2 b\ln\!\left(1+\frac{a}{R}\right)$ (СГС). (Упражнение лектора: при $a/R\ll 1$ перейти к соленоиду.)
+  \item \textbf{Две катушки ($N_1, N_2$) на общем магнитопроводе} ($l, S, \mu$, без рассеяния) \ts{07:45--10:15}: $B_1 = \frac{4\pi\mu N_1 I_1}{cl}$, $\Phi_{21} = N_2 B_1 S \implies$
+  \[
+    L_{21} = L_{12} = \frac{4\pi\mu N_1 N_2 S}{l} = \sqrt{L_1 L_2}\;\;(\text{СГС})
+    = \frac{\mu_0\mu N_1 N_2 S}{l}\;\;(\text{СИ})
+  \]
+  (при наличии рассеяния $|L_{12}| < \sqrt{L_1 L_2}$).
+\end{enumerate}
+
+\subsection*{14.2. Установление тока, энергия, теорема взаимности и локализация}
+\textbf{Установление тока в $RL$-цепи} (лектор временно переходит в \textbf{СИ} \ts{\texttt{video\_37.mp4}, 00:55--02:45}): $\mathcal{E}-L\frac{dI}{dt}=IR \implies I(t)=\frac{\mathcal{E}}{R}(1-e^{-t/\tau})$, $\tau = L/R$ (в СГС $\tau = L/(c^2 R)$).
+
+\textbf{Магнитная энергия тока (СГС)} \ts{02:50--05:55}: при закреплённых контурах работа источника против ЭДС самоиндукции $dA = -\mathcal{E}_s I\,dt = \frac{I}{c}\,d\Phi$:
+\[
+  U = \frac{LI^2}{2c^2} = \frac{I\Phi}{2c} = \frac{\Phi^2}{2L}\;\;(\text{СГС})
+  \qquad \left(\text{СИ: }\frac{LI^2}{2}=\frac{I\Phi}{2}=\frac{\Phi^2}{2L}\right).
+\]
+\textbf{Локализация через соленоид} \ts{06:15--08:35} (векторный потенциал в программе не используется): подставляя $I = \frac{cHl}{4\pi N}$ и $d\Phi = NS\,dB$ в $dU = \frac{I}{c}\,d\Phi$:
+\[
+  dU = \frac{H\,dB}{4\pi}Sl = \frac{H\,dB}{4\pi}V
+  \implies w_m = \frac{\mu H^2}{8\pi} = \frac{\vec{B}\cdot\vec{H}}{8\pi} = \frac{B^2}{8\pi\mu}\;\;(\text{СГС})
+  = \frac{\vec{B}\cdot\vec{H}}{2}\;\;(\text{СИ}).
+\]
+\textbf{Теорема взаимности} \ts{08:40--11:10}: для системы неподвижных контуров $\Phi_i = \frac{1}{c}\sum_k L_{ik} I_k$, $dU = \frac{1}{c}\sum_i I_i\,d\Phi_i = \frac{1}{c^2}\sum_{i,k} L_{ik} I_i\,dI_k$. Берём смешанную вторую производную по $I_i$ и $I_k$ в двух порядках:
+\[
+  \frac{\partial^2 U}{\partial I_i\partial I_k} = \frac{L_{ik}}{c^2} = \frac{L_{ki}}{c^2}
+  \implies L_{ik} = L_{ki}.
+\]
+\textbf{Взаимная энергия системы токов} \ts{11:10--14:00}: используя $L_{ik}=L_{ki}$, пары $L_{12}I_1\,dI_2 + L_{21}I_2\,dI_1 = L_{12}\,d(I_1 I_2)$ сворачиваются в полный дифференциал; интегрируя:
+\[
+  U = \frac{1}{2c^2}\sum_i L_{ii} I_i^2 + \frac{1}{2c^2}\sum_{i\ne k} L_{ik} I_i I_k
+    = \frac{1}{2c^2}\sum_{i,k} L_{ik} I_i I_k \;\;(\text{СГС}).
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.86]
+  % Toroid rectangular cross-section (video_35.mp4, 05:50)
+  \draw[Slate,thick,fill=SoftGray] (0,0) rectangle (1.3,0.95);
+  \draw[<->,Slate,thin] (0,-0.22) -- (1.3,-0.22) node[midway,below,font=\tiny] {$a$};
+  \draw[<->,Slate,thin] (1.5,0) -- (1.5,0.95) node[midway,right,font=\tiny] {$b$};
+  \draw[axis] (-1.0,-0.2) -- (-1.0,1.25);
+  \draw[<->,Oorange,thin] (-1.0,0.48) -- (0,0.48) node[midway,above,font=\tiny] {$R$};
+  \node[note,Slate] at (0.3,-0.75) {(а) Сечение тороида};
+  % Transformer (video_35.mp4, 08:00)
+  \begin{scope}[shift={(4.8,-0.15)}]
+    \draw[Slate,ultra thick,fill=SoftGray,rounded corners=3pt] (0,0) rectangle (3.0,1.45);
+    \draw[Slate,ultra thick,fill=white,rounded corners=2pt] (0.45,0.4) rectangle (2.55,1.05);
+    \foreach \y in {0.48,0.68,0.88}{\draw[Eblue,very thick] (-0.1,\y) -- (0.55,\y-0.04);}
+    \foreach \y in {0.48,0.68,0.88}{\draw[Oorange,very thick] (2.45,\y) -- (3.1,\y-0.04);}
+    \node[Eblue,left,font=\tiny] at (-0.1,0.7) {$N_1$};
+    \node[Oorange,right,font=\tiny] at (3.1,0.7) {$N_2$};
+    \draw[Bvec] (1.0,1.25) -- (2.0,1.25) node[midway,above,font=\tiny] {$\Phi$};
+    \node[note,Slate] at (1.5,-0.6) {(б) Общий магнитопровод: $L_{12}=\sqrt{L_1 L_2}$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{cheatsheet}
+\textbf{Формулы (СГС):} $\Phi=LI/c$, $L_{\text{сол}}=\frac{4\pi\mu N^2 S}{l}$, $L_{\text{тор}}=2\mu N^2 b\ln(1+\frac{a}{R})$, $L_{12}=\sqrt{L_1 L_2}$, $U=\frac{LI^2}{2c^2}=\frac{1}{2c^2}\sum L_{ik}I_i I_k$, $w_m=\frac{\vec{B}\cdot\vec{H}}{8\pi}$.
+\begin{enumerate}
+  \item \emph{Почему в доказательстве теоремы взаимности важно, что контуры жёстко закреплены?} — Чтобы $dL_{ik}=0$ и вся работа источника шла только в магнитную энергию $dU$, без механической работы.
+  \item \emph{Как проверить $L_{\text{тор}}\to L_{\text{сол}}$ при $a\ll R$?} — $\ln(1+a/R)\approx a/R$, $S=ab$, $l=2\pi R \implies L_{\text{тор}}\approx \frac{2\mu N^2 ab}{R} = \frac{4\pi\mu N^2 S}{2\pi R} = L_{\text{сол}}$.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 15
+% ============================================================================
+\section{Билет №15. Энергетический метод вычисления сил в магнитном поле. Вычисление сил при постоянном токе и потоке магнитного поля. Магнитные цепи. Подъёмная сила электромагнита.}
+\src{\texttt{video\_25.mp4} (06:20--09:00 — магнитная цепь) и \texttt{video\_39.mp4} (00:12--07:05 — силы и электромагнит).}
+
+\begin{essence}
+Если контуры могут смещаться (обобщённая координата $\lambda$), работа источников $\frac{1}{c}\sum I_k\,\delta\Phi_k$ делится на приращение магнитной энергии $dW$ и механическую работу $\delta A$ (без учёта джоулева тепла). При постоянном потоке ($\Phi=\mathrm{const}$) сила равна $-(\partial W/\partial\lambda)_\Phi$, а при постоянном токе ($I=\mathrm{const}$) — $+(\partial W/\partial\lambda)_I$. Этот метод сразу даёт подъёмную силу электромагнита $\frac{B^2 S}{4\pi}$ (два зазора).
+\end{essence}
+
+\subsection*{15.1. Силы при постоянном потоке и при постоянном токе}
+Уравнение баланса работ \ts{\texttt{video\_39.mp4}, 00:25--01:45} (без тепла): $\frac{1}{c}\sum_k I_k\,\delta\Phi_k = dW + \delta A$, где $W = \frac{1}{2c}\sum_k I_k\Phi_k$.
+\begin{enumerate}
+  \item \textbf{Постоянный поток ($\Phi_k=\mathrm{const}$)} \ts{02:05--02:45}: $\delta\Phi_k=0 \implies \delta A = -dW|_{\Phi}$, откуда:
+  \[
+    F_\lambda = -\left(\frac{\partial W}{\partial\lambda}\right)_\Phi.
+  \]
+  \item \textbf{Постоянный ток ($I_k=\mathrm{const}$)} \ts{02:45--04:30}: $dW|_I = \frac{1}{2c}\sum_k I_k\,\delta\Phi_k$ — ровно \emph{половина} работы источников! Перенося $dW$ влево, получаем $\delta A = +dW|_I$:
+  \[
+    F_\lambda = +\left(\frac{\partial W}{\partial\lambda}\right)_I = +\frac{I^2}{2c^2}\frac{dL}{d\lambda}\;\;(\text{для одного контура, СГС}).
+  \]
+\end{enumerate}
+
+\subsection*{15.2. Магнитная цепь с зазором \ts{\texttt{video\_25.mp4}, 06:20--09:00}}
+Пусть магнитопровод длиной $L$ (проницаемость $\mu$, $N$ витков с током $I$) имеет зазор шириной $d$. По теореме о циркуляции для вектора $\vec{H}$ (поле в зазоре обозначено $H_z$, в магните $H_1$):
+\[
+  H_1(L-d) + H_z d = \frac{4\pi}{c}NI.
+\]
+В пренебрежении рассеянием из непрерывности $B_n$: $B_1 = B_z \implies \mu H_1 = H_z \implies H_1 = H_z/\mu$. Подставляя:
+\[
+  H_z = \frac{4\pi NI/c}{(L-d)/\mu + d}\;\;(\text{СГС})
+  \qquad \extra\;\; \left(\Phi = \frac{\mathcal{E}_m}{\mathcal{R}_m},\;\; \mathcal{R}_m = \sum_k\frac{l_k}{\mu_k S_k}\right).
+\]
+
+\subsection*{15.3. Подъёмная сила электромагнита \ts{\texttt{video\_39.mp4}, 04:40--07:05}}
+Подковообразный магнит (длина магнита $L$, проницаемость $\mu$, $N$ витков, ток $I$) с якорем на расстоянии $x$ (два зазора шириной $x$, площадь каждого полюса $S$). Из циркуляции $\vec{H}$ и непрерывности $B_n$:
+\[
+  \frac{B}{\mu}L + 2Bx = \frac{4\pi}{c}NI
+  \implies B = \frac{4\pi\mu NI}{c(L + 2\mu x)}, \qquad
+  \Phi = NBS = \frac{4\pi\mu N^2 IS}{c(L + 2\mu x)}.
+\]
+При постоянном токе $I=\mathrm{const}$ энергия $W = \frac{I\Phi}{2c}$, поэтому сила (вдоль координаты $x$):
+\[
+  F = \left(\frac{\partial W}{\partial x}\right)_I = \frac{I}{2c}\left(\frac{\partial\Phi}{\partial x}\right)_I
+    = -\frac{4\pi\mu^2 N^2 I^2 S}{c^2(L + 2\mu x)^2} = -\frac{B^2 S}{4\pi}\;\;(\text{СГС})
+    = -\frac{B^2 S}{\mu_0}\;\;(\text{СИ}).
+\]
+Знак «$-$» означает, что сила стремится уменьшить зазор $x$ (притягивает якорь к полюсам!).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.86]
+  % Electromagnet from video_39.mp4 (04:50)
+  \draw[Slate,ultra thick,fill=SoftGray] (0,0.4) -- (0,1.9) -- (2.8,1.9) -- (2.8,0.4) -- (2.15,0.4) -- (2.15,1.3) -- (0.65,1.3) -- (0.65,0.4) -- cycle;
+  \foreach \x in {0.85,1.1,1.35,1.6,1.85}{\draw[Eblue,very thick] (\x,2.02) -- (\x+0.07,1.18);}
+  \node[Eblue,above,font=\tiny] at (1.4,2.02) {$N, I$};
+  \draw[Slate,ultra thick,fill=SoftGray] (0,-0.45) rectangle (2.8,0.05);
+  \draw[<->,Oorange,thick] (3.0,0.05) -- (3.0,0.4) node[midway,right,font=\tiny] {$x$};
+  \draw[Bvec] (0.32,0.42) -- (0.32,0.03);
+  \draw[Bvec] (2.48,0.03) -- (2.48,0.42);
+  \draw[->,Bred,very thick] (1.4,-0.45) -- (1.4,-1.05) node[right,font=\tiny] {$F<0$};
+  \node[note,Slate] at (1.4,-1.35) {$|F| = \frac{B^2 S}{4\pi}$ (два зазора, $S$)};
+\end{tikzpicture}
+\end{center}
+
+\begin{cheatsheet}
+\textbf{Формулы (СГС):} $F_\lambda=-(\partial W/\partial\lambda)_\Phi=+(\partial W/\partial\lambda)_I$, $H_z=\frac{4\pi NI/c}{(L-d)/\mu+d}$, $|F|=\frac{B^2 S}{4\pi}$ (2 зазора).
+\begin{enumerate}
+  \item \emph{Почему в формуле для электромагнита сила пропорциональна $1/(L+2\mu x)^2$?} — При увеличении зазора $x$ поток падает, поскольку магнитное сопротивление зазора $2x$ умножается на $\mu\gg 1$.
+  \item \emph{Как соотносится сила при $I=\mathrm{const}$ и при $\Phi=\mathrm{const}$?} — Мгновенное значение силы одинаково ($F = -B^2 S/4\pi$); отличаются лишь знаки частных производных энергии.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 16
+% ============================================================================
+\section{Билет №16. Магнитные свойства вещества. Качественные представления о механизме намагничивания пара- и диамагнетиков. Качественные представления о ферромагнетиках. Ферромагнитный гистерезис.}
+\src{отдельного видео в загруженном плейлисте нет — полный разбор \extra.}
+
+\begin{essence}
+Диамагнетики ($\chi<0$) слабо выталкивают поле за счёт ларморовской прецессии электронных орбит (правило Ленца на атомном уровне). Парамагнетики ($\chi>0$, закон Кюри $\chi\propto 1/T$) усиливают поле из-за частичной ориентации собственных магнитных моментов атомов вопреки тепловому движению. Ферромагнетики ($\mu\gg 1$) спонтанно намагничены в доменах за счёт квантового обменного взаимодействия и обнаруживают гистерезис $B(H)$.
+\end{essence}
+
+\begin{center}
+\small
+\begin{tabular}{llll}
+\toprule
+Класс & $\chi$ (СГС), $\mu=1+4\pi\chi$ & Зависимость от $T$ & Примеры \\
+\midrule
+Диамагнетики & $\chi<0$, $|\chi|\sim 10^{-6}\text{--}10^{-5}$, $\mu\lesssim 1$ & почти не зависит & Bi, Cu, $\text{H}_2\text{O}$, He \\
+Парамагнетики & $\chi>0$, $\chi\sim 10^{-6}\text{--}10^{-3}$, $\mu\gtrsim 1$ & $\chi = C/T$ (Кюри) & $\text{O}_2$, Al, Pt \\
+Ферромагнетики & $\chi\gg 1$, $\mu\sim 10^2\text{--}10^5$ & $T>T_C$: $\chi\propto(T-T_C)^{-1}$ & Fe, Co, Ni, Gd \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item \textbf{Диамагнетизм:} универсален (в чистом виде — у атомов с $\vec{m}_0=0$). В поле $\vec{B}$ орбитальные электроны совершают ларморовскую прецессию $\vec{\omega}_L = +\frac{e}{2mc}\vec{B}$, создавая наведённый момент $\Delta\vec{m}\propto -\vec{B}$ (против поля).
+  \item \textbf{Парамагнетизм:} атомы имеют собственный момент $\vec{m}_0\ne 0$. Поле ориентирует их (энергия $-\vec{m}_0\cdot\vec{B}$), тепловое движение мешает; при $m_0 B\ll k_B T$: $\langle m\rangle = \frac{m_0^2}{3k_B T}B$ ($\chi=\frac{nm_0^2}{3k_B T}$).
+  \item \textbf{Ферромагнетизм и гистерезис:} при $T<T_C$ квантовое \textbf{обменное взаимодействие} выстраивает спины параллельно внутри \textbf{доменов} ($10^{-4}\text{--}10^{-2}\text{ см}$). Во внешнем поле смещаются границы доменов и поворачиваются их моменты до насыщения $B_s$. При уменьшении поля до $H=0$ остаётся \textbf{остаточная индукция $B_r$}; для $B=0$ нужно обратное поле — \textbf{коэрцитивная сила $H_c$}. Потери энергии за цикл в единице объёма: $q_{\text{цикл}} = \frac{1}{4\pi}\oint H\,dB$ (СГС).
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.84]
+  \draw[axis] (-2.6,0) -- (2.6,0) node[right,font=\footnotesize] {$H$};
+  \draw[axis] (0,-1.6) -- (0,1.75) node[above,font=\footnotesize] {$B$};
+  \draw[Slate,dashed] (0,0) .. controls (0.5,0.12) and (1.0,1.1) .. (2.1,1.35);
+  \draw[Bred,very thick]
+    (2.1,1.35) .. controls (1.0,1.28) and (0.35,1.1) .. (0,0.92)
+               .. controls (-0.4,0.7) and (-0.65,0.35) .. (-0.8,0)
+               .. controls (-1.0,-0.5) and (-1.25,-1.25) .. (-2.1,-1.35)
+               .. controls (-1.0,-1.28) and (-0.35,-1.1) .. (0,-0.92)
+               .. controls (0.4,-0.7) and (0.65,-0.35) .. (0.8,0)
+               .. controls (1.0,0.5) and (1.25,1.25) .. (2.1,1.35);
+  \fill[Bred] (0,0.92) circle (1.8pt) node[above right,font=\tiny] {$B_r$};
+  \fill[Bred] (0.8,0) circle (1.8pt) node[below right,font=\tiny] {$H_c$};
+  \fill[Bred] (2.1,1.35) circle (1.8pt) node[above,font=\tiny] {$B_s$};
+  \node[note,Slate] at (0,-1.95) {Петля ферромагнитного гистерезиса $B(H)$};
+\end{tikzpicture}
+\end{center}
+
+\begin{cheatsheet}
+\textbf{Коварные вопросы:}
+\begin{enumerate}
+  \item \emph{Почему в классической статистике невозможен диа- и парамагнетизм?} — По теореме Бора--ван Левен магнитное поле не меняет энергию частиц, поэтому $\vec{M}\equiv 0$; магнетизм имеет квантовую природу.
+  \item \emph{Чем отличаются магнитомягкие и магнитотвёрдые материалы?} — У первых узкая петля ($H_c$ мало — трансформаторы), у вторых широкая ($B_r, H_c$ велики — постоянные магниты).
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 17
+% ============================================================================
+\section{Билет №17. Магнитные свойства сверхпроводников I рода, эффект Мейсснера. Сверхпроводящий шар в магнитном поле. Метод изображений для сверхпроводников.}
+\src{\texttt{video\_29.mp4} (00:12--15:45); метод изображений для сверхпроводников — \extra.}
+
+\begin{essence}
+В отличие от гипотетического идеального проводника ($R=0$, который лишь «замораживает» магнитный поток $\dot{\Phi}=0$), сверхпроводник I рода при $T<T_c$ и $B<B_c$ \emph{активно выталкивает} магнитное поле из своей толщи ($\vec{B}_{\text{внутр}}\equiv 0$, эффект Мейсснера 1933\,г.) независимо от порядка охлаждения. На поверхности $B_n=0$, что даёт у сверхпроводящего шара в $\vec{B}_0$ момент $\vec{m}=-\frac{R^3}{2}\vec{B}_0$ и усиление поля на экваторе в $3/2$ раза.
+\end{essence}
+
+\subsection*{17.1. Идеальный проводник vs эффект Мейсснера}
+Зависимость $\rho(T)$ \ts{\texttt{video\_29.mp4}, 00:35--01:55}: у сверхпроводника при конечной критической температуре $T_c$ происходит фазовый переход с резким скачком $\rho\to 0$. Из закона Фарадея $\mathcal{E}_i = -\frac{1}{c}\dot{\Phi} = IR = 0$ следует \emph{сохранение потока} $\dot{\Phi}=0$ через любой контур с $R=0$ \ts{02:00--03:30}.
+\begin{itemize}
+  \item \textbf{Идеальный проводник} \ts{03:35--07:05}: если охладить при $B=0$, а затем включить $\vec{B}_0$ — поток внутри останется $0$; если сначала включить $\vec{B}_0$, а затем охладить — поток \emph{заморозится} внутри (при выключении $\vec{B}_0$ шар станет магнитом!).
+  \item \textbf{Сверхпроводник (эффект Мейсснера--Оксенфельда, 1933)} \ts{07:05--10:15}: в \emph{обоих} порядках при $T<T_c$ (и $B<B_c$) поле полностью выталкивается из толщи материала ($\vec{B}_{\text{внутр}}\equiv 0$; реально проникает на тонкую глубину $\lambda_L$). (В дырке сверхпроводящего кольца поток сохраняется.)
+\end{itemize}
+\textbf{Граничные условия} ($\vec{B}_{\text{внутр}}=0$, $\vec{H}_{\text{внутр}}=0$) \ts{10:25--11:40}:
+\[
+  B_n\big|_S = 0, \qquad H_\tau\big|_S = \frac{4\pi}{c}i_{\text{пров}}\;\;(\text{СГС}).
+\]
+
+\subsection*{17.2. Сверхпроводящий шар радиуса $R$ в однородном поле $\vec{B}_0$}
+Повторяем точную геометрию лектора \ts{\texttt{video\_29.mp4}, 11:45--15:35}: поле $\vec{B}_0$ горизонтально (вправо), угол $\theta$ отсчитывается от \emph{вертикали} (поэтому $\vec{B}_0\cdot\vec{r} = B_0 r\sin\theta$). Заменяем шар диполем $\vec{m}$ в центре:
+\[
+  \vec{B}_A = \vec{B}_0 + \frac{3(\vec{m}\cdot\vec{r})\vec{r}}{r^5} - \frac{\vec{m}}{r^3}.
+\]
+Условие $B_n = \vec{B}_A\cdot\vec{r}/r = 0$ на $r=R$ даёт $B_0 R\sin\theta + \frac{2m}{R^2}\sin\theta = 0$, откуда:
+\[
+  \vec{m} = -\frac{R^3}{2}\vec{B}_0\;\;(\text{СГС}) \qquad \left(\text{СИ: }\vec{m}=-\frac{2\pi R^3}{\mu_0}\vec{B}_0\right).
+\]
+Тангенциальная компонента на поверхности ($3(\vec{m}\cdot\vec{r})\vec{r}/r^5$ направлена по нормали и вклада не даёт!):
+\[
+  B_\tau(R,\theta) = B_0\cos\theta - \frac{m}{R^3}\cos\theta = \frac{3}{2}B_0\cos\theta,
+  \qquad i(\theta) = \frac{3c}{8\pi}B_0\cos\theta\;\;(\text{СГС}).
+\]
+(На экваторе $\theta=0$ поле максимально и равно $\frac{3}{2}B_0$, поэтому разрушение сверхпроводимости начинается при $B_0 = \frac{2}{3}B_c$!)
+
+\subsection*{17.3. Метод изображений для сверхпроводников \extra}
+Для магнитного диполя $\vec{m}=\vec{m}_\parallel+\vec{m}_z$ на высоте $h$ над плоским сверхпроводником ($z=0$) условие $B_z=0$ выполняется изображением в $(0,0,-h)$:
+\[
+  m'_z = -m_z, \qquad \vec{m}'_\parallel = +\vec{m}_\parallel.
+\]
+Диполь отталкивается вверх (магнитная левитация): $F_z^{(\perp)}=\frac{3m_z^2}{8h^4}$ ($W=\frac{m_z^2}{8h^3}$), $F_z^{(\parallel)}=\frac{3m_\parallel^2}{16h^4}$ ($W=\frac{m_\parallel^2}{16h^3}$).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.86]
+  % rho(T) comparison (video_29.mp4, 00:45-01:50)
+  \draw[axis] (0,0) -- (3.4,0) node[right,font=\footnotesize] {$T$};
+  \draw[axis] (0,0) -- (0,1.75) node[above,font=\footnotesize] {$\rho$};
+  \draw[Slate,thick,dashed] (0,0.4) .. controls (1.2,0.5) and (2.2,0.9) .. (3.0,1.55);
+  \draw[Bred,very thick] (0,0.02) -- (1.1,0.02) -- (1.1,0.52) .. controls (1.8,0.8) and (2.4,1.1) .. (3.0,1.45);
+  \node[below,font=\tiny] at (1.1,0) {$T_c$};
+  \node[note,Slate] at (1.7,-0.5) {(а) Переход при $T_c$ (сверхпр.\,vs примесь)};
+  % SC sphere (video_29.mp4, 12:00)
+  \begin{scope}[shift={(7.0,0.8)}]
+    \draw[Slate,very thick,fill=SoftBlue] (0,0) circle (0.78);
+    \node[Eblue,font=\tiny] at (0,0) {$\vec{B}=0$};
+    \draw[Bvec] (-1.9,0) -- (-0.8,0);
+    \draw[Bvec] (0.8,0) -- (1.9,0) node[right,font=\tiny] {$\vec{B}_0$};
+    \foreach \s in {1,-1}{\draw[Bvec] (-1.9,\s*0.4) .. controls (-0.8,\s*0.45) and (-0.7,\s*0.95) .. (0,\s*0.95) .. controls (0.7,\s*0.95) and (0.8,\s*0.45) .. (1.9,\s*0.4);}
+    \draw[->,Slate,thin] (0,0) -- (0.55,0.55);
+    \draw[Slate,dashed] (0,0) -- (0,0.95);
+    \node[font=\tiny] at (0.18,0.58) {$\theta$};
+    \node[note,Slate] at (0,-1.3) {(б) $\vec{m}=-\frac{R^3}{2}\vec{B}_0$, $B_\tau=\frac{3}{2}B_0\cos\theta$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{cheatsheet}
+\textbf{Формулы (СГС):} $B_n|_S=0$, $H_\tau|_S=\frac{4\pi}{c}i$, шар $\vec{m}=-\frac{R^3}{2}\vec{B}_0$, $i(\theta)=\frac{3c}{8\pi}B_0\cos\theta$ ($\theta$ от вертикали).
+\begin{enumerate}
+  \item \emph{Почему в формуле у лектора стоит $\cos\theta$, а в части учебников $\sin\theta$?} — Только из-за выбора начала отсчёта угла: у лектора $\theta$ отсчитывается от вертикали ($\perp\vec{B}_0$), а в учебниках — от оси $\vec{B}_0$.
+  \item \emph{В чём главное отличие сверхпроводника от идеального проводника?} — Эффект Мейсснера: выталкивание поля при охлаждении \emph{в уже включённом} поле (независимость от предыстории).
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 18
+% ============================================================================
+\section{Билет №18. Относительный характер электрического и магнитного полей. Сила Лоренца. Преобразование $\vec{E}$ и $\vec{B}$ при смене системы отсчёта (при $v \ll c$). Поле равномерно движущегося точечного заряда.}
+\src{\texttt{video\_33.mp4} (00:12--05:45).}
+
+\begin{essence}
+Если в одной ИСО заряд движется сквозь чисто магнитное поле и испытывает силу Лоренца, то в ИСО, движущейся вместе с ним, скорость заряда равна нулю — значит, силу там должно создавать электрическое поле $\vec{E}'=\frac{1}{c}[\vec{v}\times\vec{B}]$. Аналогично движущийся заряд порождает магнитное поле $\vec{B}=\frac{1}{c}[\vec{v}\times\vec{E}']$. Так проявляется относительный характер $\vec{E}$ и $\vec{B}$ (здесь — в первом порядке по $v/c$).
+\end{essence}
+
+Пусть ИСО $K'$ движется относительно $K$ со скоростью $\vec{v}$ ($v\ll c$, отбрасываем члены $O(v^2/c^2)$) \ts{\texttt{video\_33.mp4}, 01:55--05:40}.
+\begin{enumerate}
+  \item \textbf{Преобразование $\vec{E}$:} пусть заряд $q$ покоится в $K'$ (т.\,е.\ движется со скоростью $\vec{v}$ в $K$). В нерелятивистском пределе сила одинакова ($\vec{F}'=\vec{F}$):
+  \[
+    q\vec{E}' = q\vec{E} + \frac{q}{c}[\vec{v}\times\vec{B}]
+    \implies \vec{E}' = \vec{E} + \frac{1}{c}[\vec{v}\times\vec{B}]\;\;(\text{СГС}) = \vec{E} + [\vec{v}\times\vec{B}]\;\;(\text{СИ}).
+  \]
+  \item \textbf{Поле равномерно движущегося заряда и преобразование $\vec{B}$:} в сопутствующей системе $K'$ заряд $q$ создаёт кулоновское поле $\vec{E}' = \frac{q\vec{r}'}{r'^3}$. В системе $K$ (где он движется со скоростью $\vec{v}$) он создаёт магнитное поле:
+  \[
+    \vec{B} = \frac{q[\vec{v}\times\vec{r}]}{cr^3} = \frac{1}{c}[\vec{v}\times\vec{E}']\;\;(\text{СГС})
+    = \frac{\mu_0 q[\vec{v}\times\vec{r}]}{4\pi r^3}\;\;(\text{СИ}).
+  \]
+  При наличии собственного поля $\vec{B}'$ (обратное преобразование меняет штрихи и знак $\vec{v}$):
+  \[
+    \vec{B}' = \vec{B} - \frac{1}{c}[\vec{v}\times\vec{E}]\;\;(\text{СГС}) = \vec{B} - \frac{1}{c^2}[\vec{v}\times\vec{E}]\;\;(\text{СИ}).
+  \]
+\end{enumerate}
+\extra\ Инварианты поля: $\vec{E}\cdot\vec{B}=\mathrm{inv}$ и $E^2-B^2=\mathrm{inv}$ (СГС). В релятивистском случае ($\beta=v/c$) поле движущегося заряда сплющивается: $\vec{E}=\frac{q\vec{r}}{r^3}\frac{1-\beta^2}{(1-\beta^2\sin^2\theta)^{3/2}}$, $\vec{B}=\frac{1}{c}[\vec{v}\times\vec{E}]$.
+
+\begin{cheatsheet}
+\textbf{Формулы (СГС, $v\ll c$):} $\vec{E}'=\vec{E}+\frac{1}{c}[\vec{v}\times\vec{B}]$, $\vec{B}'=\vec{B}-\frac{1}{c}[\vec{v}\times\vec{E}]$, $\vec{B}=\frac{q[\vec{v}\times\vec{r}]}{cr^3}$.
+\begin{enumerate}
+  \item \emph{До какого порядка точности верны эти преобразования?} — До первого порядка по $v/c$ (члены $\sim v^2/c^2$ отброшены).
+  \item \emph{Связана ли ЭДС в движущемся проводнике с преобразованием $\vec{E}'$?} — Да: в ИСО проводника сила Лоренца переходит в электрическое поле $\frac{1}{c}[\vec{v}\times\vec{B}]$.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 19
+% ============================================================================
+\section{Билет №19. Движение заряженных частиц в электрических и магнитных полях. Циклотронная частота и ларморовский радиус. Дрейф в скрещенных однородных полях.}
+\src{\texttt{video\_33.mp4} (05:45--12:00).}
+
+\begin{essence}
+В однородном $\vec{B}$ частица летит по винтовой линии с постоянной \emph{циклотронной частотой} $\vec{\omega}_c=-\frac{q\vec{B}}{mc}$ (не зависящей от скорости!). В скрещенных полях ($\vec{E}\perp\vec{B}$, $E\ll B$) переход в ИСО, движущуюся со скоростью дрейфа $\vec{u}=c\frac{[\vec{E}\times\vec{B}]}{B^2}$, полностью зануляет $\vec{E}'$ — поэтому движение сводится к вращению, смещающемуся вбок с универсальной скоростью $\vec{u}$ (не зависящей от $q$ и $m$!).
+\end{essence}
+
+\begin{enumerate}
+  \item \textbf{Однородное $\vec{E}$ ($\vec{B}=0$)} \ts{06:00--06:35}: равноускоренное движение, $\vec{v}=\vec{v}_0+\frac{q\vec{E}}{m}t$.
+  \item \textbf{Однородное $\vec{B}$ ($\vec{E}=0$)} \ts{06:35--08:05}: $m\dot{\vec{v}}=\frac{q}{c}[\vec{v}\times\vec{B}]$. Вдоль поля $m\dot{v}_\parallel=0$ ($v_\parallel=\mathrm{const}$); поперёк — равномерное вращение по окружности с \textbf{циклотронной частотой} (как вектор!) и \extra\ \textbf{ларморовским радиусом}:
+  \[
+    \vec{\omega}_c = -\frac{q\vec{B}}{mc}\;\;(\text{СГС}), \qquad
+    \omega_c = \frac{|q|B}{mc}\;\;(\text{СГС}) = \frac{|q|B}{m}\;\;(\text{СИ}), \qquad
+    R_L = \frac{v_\perp}{\omega_c} = \frac{mcv_\perp}{|q|B}\;\;(\text{СГС}).
+  \]
+  (Траектория — спираль / винтовая линия с шагом $h = 2\pi v_\parallel/\omega_c$.)
+  \item \textbf{Параллельные поля ($\vec{E}\parallel\vec{B}$)} \ts{08:10--08:55}: спираль с линейно возрастающим шагом.
+  \item \textbf{Скрещенные однородные поля ($\vec{E}\perp\vec{B}$, $E\ll B$)} \ts{08:55--12:00}: переходим в ИСО $K'$, движущуюся со скоростью $\vec{u}$ так, чтобы $\vec{E}' = \vec{E} + \frac{1}{c}[\vec{u}\times\vec{B}] = 0$. Умножаем векторно слева на $\vec{B}$ и раскрываем двойное векторное произведение по правилу «бац минус цаб»:
+  \[
+    [\vec{B}\times\vec{E}] + \frac{1}{c}\bigl(\vec{u}B^2 - \vec{B}(\vec{u}\cdot\vec{B})\bigr) = 0.
+  \]
+  Выбирая $\vec{u}\perp\vec{B}$ ($\vec{u}\cdot\vec{B}=0$), находим \textbf{скорость дрейфа}:
+  \[
+    \vec{u} = c\frac{[\vec{E}\times\vec{B}]}{B^2}\;\;(\text{СГС}) = \frac{[\vec{E}\times\vec{B}]}{B^2}\;\;(\text{СИ}) \qquad (\text{условие } E/B \ll 1 \implies u\ll c,\; \vec{B}'\approx\vec{B}).
+  \]
+  В $K'$ частица крутится с частотой $\omega_c$; в лабораторной ИСО это — вращение + дрейф (трохоида; при $\vec{v}(0)=0$ — \textbf{циклоида}).
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.84]
+  \draw[Bvec,very thick] (0,0) -- (0,1.9) node[above,font=\footnotesize] {$\vec{B}$};
+  \draw[Eblue,thick,domain=0:15,samples=120,smooth] plot ({1.0+0.5*cos(\x r)},{0.09*\x+0.11*sin(\x r)});
+  \node[note,Slate] at (0.8,-0.45) {(а) Винтовая линия ($\omega_c=\frac{|q|B}{mc}$)};
+  \begin{scope}[shift={(4.8,0)}]
+    \draw[axis] (0,0) -- (4.2,0) node[right,font=\footnotesize] {$x$};
+    \draw[axis] (0,0) -- (0,1.4) node[above,font=\footnotesize] {$y$};
+    \draw[Evec] (0.25,0.15) -- (0.25,1.0) node[right,font=\tiny] {$\vec{E}$};
+    \node[Bred,font=\tiny] at (3.7,1.1) {$\otimes\,\vec{B}$};
+    \draw[Eblue,very thick,domain=0:12.56,samples=100,smooth] plot ({0.31*(\x-sin(\x r))},{0.45*(1-cos(\x r))});
+    \draw[->,Oorange,thick] (1.6,1.18) -- (2.5,1.18) node[midway,above,font=\tiny] {$\vec{u}$};
+    \node[note,Slate] at (2.1,-0.45) {(б) Циклоида ($\vec{u}=c[\vec{E}\times\vec{B}]/B^2$)};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{cheatsheet}
+\textbf{Формулы (СГС):} $\vec{\omega}_c=-\frac{q\vec{B}}{mc}$, $R_L=\frac{mcv_\perp}{|q|B}$, $\vec{u}=c\frac{[\vec{E}\times\vec{B}]}{B^2}$.
+\begin{enumerate}
+  \item \emph{Зависит ли скорость дрейфа $\vec{u}$ от знака заряда и массы частицы?} — Нет! И электроны, и ионы дрейфуют в одну сторону с одинаковой скоростью.
+  \item \emph{Почему векторная $\vec{\omega}_c$ имеет знак «$-$»?} — Положительная частица в $\vec{B}$ вращается так, что её угловая скорость антипараллельна $\vec{B}$ (правило правого винта).
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 20
+% ============================================================================
+\section{Билет №20. Эффект Холла, влияние магнитного поля на проводящие свойства сред.}
+\src{отдельного видео в загруженном плейлисте нет — полный разбор \extra.}
+
+\begin{essence}
+Поперечное магнитное поле $\vec{B}$ отклоняет носители тока в пластине к одной из боковых граней, создавая компенсирующее холловское поле $\vec{E}_H = -\frac{1}{nqc}[\vec{j}\times\vec{B}]$. Знак напряжения Холла выдаёт тип носителей (электроны или дырки), а величина — их концентрацию $n$. В общем случае магнитное поле делает проводимость анизотропной (тензорной), подавляя поперечный ток при $\omega_c\tau\gtrsim 1$ (например, в диске Корбино).
+\end{essence}
+
+Для пластины толщиной $d$ (вдоль $\vec{B}=B\hat{z}$) и шириной $b$ (вдоль $y$) с током $I$ вдоль $x$ ($\vec{j}=nq\vec{v}$) в стационарном состоянии $q\vec{E}_H + \frac{q}{c}[\vec{v}\times\vec{B}] = 0$, откуда:
+\[
+  E_H = R_H j B, \qquad U_H = E_H b = R_H\frac{IB}{d}, \qquad
+  R_H = \frac{1}{nqc}\;\;(\text{СГС}) = \frac{1}{nq}\;\;(\text{СИ}),
+\]
+где $R_H$ — \textbf{постоянная Холла} (с учётом знака $q=\pm e$). Угол Холла: $\tg\theta_H = E_H/E_x = \omega_B\tau$ ($\omega_B = qB/mc$).
+
+\textbf{Тензор проводимости (модель Друде):} из $q\vec{E}+\frac{q}{c}[\vec{v}\times\vec{B}]-\frac{m}{\tau}\vec{v}=0$ имеем $\vec{j}-\omega_B\tau[\vec{j}\times\hat{b}]=\sigma_0\vec{E}$ ($\sigma_0=\frac{nq^2\tau}{m}$). При $\vec{B}=B\hat{z}$ ($\omega_c=|\omega_B|$):
+\[
+  j_x = \frac{\sigma_0}{1+(\omega_c\tau)^2}(E_x - \omega_B\tau E_y), \qquad
+  j_y = \frac{\sigma_0}{1+(\omega_c\tau)^2}(\omega_B\tau E_x + E_y), \qquad
+  j_z = \sigma_0 E_z.
+\]
+Вдоль поля проводимость не меняется ($\sigma_\parallel=\sigma_0$); поперёк поля при $E_y=0$ (в \emph{диске Корбино}) проводимость падает: $\sigma_\perp = \frac{\sigma_0}{1+(\omega_c\tau)^2}$ (положительное магнетосопротивление).
+
+\begin{cheatsheet}
+\textbf{Формулы (СГС):} $R_H=\frac{1}{nqc}$, $U_H=R_H\frac{IB}{d}$, $\tg\theta_H=\omega_B\tau$, $\sigma_\perp=\frac{\sigma_0}{1+(\omega_c\tau)^2}$.
+\begin{enumerate}
+  \item \emph{Почему эффект Холла в полупроводниках намного сильнее, чем в металлах?} — Концентрация $n$ в полупроводниках на порядки меньше, а $R_H\propto 1/n$.
+  \item \emph{В чём отличие длинной пластины ($j_y=0$) от диска Корбино ($E_\varphi=0$)?} — В пластине холловское поле компенсирует снос (в простой однозонной модели Друде $\rho_{xx}=\rho_0$); в диске Корбино заряды не накапливаются и сопротивление растёт как $1+(\omega_c\tau)^2$.
+\end{enumerate}
+\end{cheatsheet}
+
+\end{document}

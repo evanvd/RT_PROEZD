@@ -1,0 +1,599 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage[a4paper,left=1.7cm,right=1.7cm,top=1.8cm,bottom=1.8cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist{nosep,topsep=2pt,leftmargin=1.5em}
+
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{booktabs,array}
+
+\usepackage{xcolor}
+\definecolor{Eblue}{HTML}{1D4ED8}
+\definecolor{Bred}{HTML}{DC2626}
+\definecolor{Ggreen}{HTML}{15803D}
+\definecolor{Oorange}{HTML}{C2410C}
+\definecolor{Slate}{HTML}{334155}
+\definecolor{SoftBlue}{HTML}{EFF6FF}
+\definecolor{SoftGreen}{HTML}{F0FDF4}
+\definecolor{SoftRed}{HTML}{FEF2F2}
+\definecolor{SoftAmber}{HTML}{FFFBEB}
+\definecolor{SoftGray}{HTML}{F1F5F9}
+
+\usepackage[most]{tcolorbox}
+\newtcolorbox{essence}{
+  colback=SoftBlue, colframe=Eblue, boxrule=0.7pt, arc=2.5pt,
+  left=7pt, right=7pt, top=4pt, bottom=4pt,
+  title={\textbf{Физическая суть}}, fonttitle=\footnotesize\bfseries,
+  coltitle=white, colbacktitle=Eblue, breakable
+}
+\newtcolorbox{cheatsheet}{
+  colback=SoftAmber, colframe=Oorange, boxrule=0.7pt, arc=2.5pt,
+  left=7pt, right=7pt, top=4pt, bottom=4pt,
+  title={\textbf{Шпаргалка и «коварные вопросы» экзаменатора}},
+  fonttitle=\footnotesize\bfseries, coltitle=white, colbacktitle=Oorange, breakable
+}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,calc}
+\tikzset{
+  >=Stealth,
+  Evec/.style={->,thick,Eblue},
+  Bvec/.style={->,thick,Bred},
+  Gline/.style={Ggreen,thick},
+  axis/.style={->,Slate,thin},
+  note/.style={font=\footnotesize}
+}
+
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\rot}{\operatorname{rot}}
+\newcommand{\grad}{\operatorname{grad}}
+\newcommand{\tg}{\operatorname{tg}}
+\newcommand{\extra}{\textbf{\footnotesize\color{Slate}[Дополнено вне лекции]}}
+\newcommand{\ts}[1]{{\footnotesize\color{Slate}(#1)}}
+\newcommand{\src}[1]{\noindent{\footnotesize\color{Slate}\textit{Видео:} #1}\par\vspace{3pt}}
+
+\title{\textbf{Экзаменационные билеты по курсу\\«Электричество и магнетизм» (2025/26 уч.\,г.)}\\[4pt]
+\large Часть 5 (финал): Билеты №31--43 (по реальным видеозаписям МФТИ)}
+\author{Лекторы: Л.\,М.\,Колдунов (видео 45), А.\,В.\,Гавриков (видео 47--59, 73--77)}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\clearpage
+
+% ============================================================================
+% БИЛЕТ 31
+% ============================================================================
+\section{Билет №31. Электрические флуктуации. Тепловой шум. Тепловые флуктуации в колебательном контуре. Интенсивность теплового шума. Формула Найквиста.}
+\src{в плейлисте отсутствует — полный разбор \extra.}
+
+\begin{essence}
+Хаотическое тепловое движение носителей в резисторе $R$ при температуре $T$ создаёт случайную ЭДС (тепловой шум). По теореме о равнораспределении в равновесном $RLC$-контуре $\frac{1}{2}C\langle U_C^2\rangle=\frac{1}{2}L\langle I^2\rangle=\frac{1}{2}k_B T$, откуда следует формула Найквиста: спектральная плотность шумовой ЭДС равна $4k_B T R$ (белый шум при $\hbar\omega\ll k_B T$).
+\end{essence}
+
+Моделируем реальный резистор идеальным $R$ и последовательной случайной ЭДС $\mathcal{E}(t)$ с плотностью $\langle\mathcal{E}^2\rangle_{\Delta f} = S_{\mathcal{E}}(f)\,\Delta f$. В $RLC$-контуре (СИ):
+\[
+  \langle I^2\rangle = \int_0^\infty \frac{S_{\mathcal{E}}(f)\,df}{R^2+(\omega L - 1/\omega C)^2}
+  = \frac{S_{\mathcal{E}}}{2\pi}\int_0^\infty \frac{d\omega}{R^2+(\omega L - 1/\omega C)^2}
+  = \frac{S_{\mathcal{E}}}{2\pi}\cdot\frac{\pi}{2RL} = \frac{S_{\mathcal{E}}}{4RL}.
+\]
+Приравнивая к результату теоремы о равнораспределении $\langle I^2\rangle = \frac{k_B T}{L}$, получаем \textbf{формулу Найквиста} (одинакова по виду в СГС и СИ):
+\[
+  \langle\mathcal{E}^2\rangle_{\Delta f} = 4k_B T R\,\Delta f \qquad
+  \left(\text{при }\hbar\omega\gtrsim k_B T:\;\; k_B T\to\frac{\hbar\omega}{e^{\hbar\omega/k_B T}-1}\right).
+\]
+
+\begin{cheatsheet}
+\textbf{Формулы:} $\langle U_C^2\rangle = k_B T/C$, $\langle I^2\rangle = k_B T/L$, $\langle\mathcal{E}^2\rangle_{\Delta f} = 4k_B TR\,\Delta f$.
+\begin{enumerate}
+  \item \emph{Зависит ли $\langle U_C^2\rangle$ в равновесии от $R$?} — Нет: рост шумовой ЭДС ($\propto\sqrt{R}$) точно компенсируется уширением/затуханием.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 32
+% ============================================================================
+\section{Билет №32. Электрические флуктуации. Дробовой шум. Интенсивность дробового шума, закон $\sqrt{N}$. Формула Шоттки.}
+\src{в плейлисте отсутствует — полный разбор \extra.}
+
+\begin{essence}
+Из-за дискретности заряда $e$ и случайного независимого пролёта электронов через барьер число частиц $N$ за время $\tau$ флуктуирует по закону Пуассона с дисперсией $\sqrt{\langle N\rangle}$. Это создаёт дробовой шум тока с плотностью $2eI_0\,\Delta f$ (формула Шоттки), позволяющий напрямую измерять $e$.
+\end{essence}
+
+Пусть в среднем за время $\tau$ пролетает $\langle N\rangle = \nu\tau$ электронов ($\nu=I_0/e$). Для распределения Пуассона $\langle(\Delta N)^2\rangle = \langle N\rangle \implies \sigma_N = \sqrt{\langle N\rangle}$ (относительная флуктуация $1/\sqrt{\langle N\rangle}$). Представляя ток суммой независимых импульсов $I(t)=\sum_k f(t-t_k)$ длительности $\tau_0$ ($\int f(t)\,dt=e$), по теореме Карсона при низких частотах ($\omega\tau_0\ll 1$, $F(\omega)\approx e$) получаем \textbf{формулу Шоттки} (СГС и СИ):
+\[
+  \langle(\Delta I)^2\rangle_{\Delta f} = 2\nu |F(2\pi f)|^2\,\Delta f \approx 2\nu e^2\,\Delta f = 2eI_0\,\Delta f.
+\]
+
+\begin{cheatsheet}
+\textbf{Формулы:} $\sigma_N = \sqrt{\langle N\rangle}$, $\langle(\Delta I)^2\rangle_{\Delta f} = 2eI_0\,\Delta f$.
+\begin{enumerate}
+  \item \emph{Почему в металле доминирует тепловой, а не дробовой шум?} — Носители в металле сильно скоррелированы; дробовой шум характерен для электровакуумных диодов и $p$-$n$-переходов.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 33
+% ============================================================================
+\section{Билет №33. Параметрическое возбуждение колебаний. Условие параметрического резонанса.}
+\src{\texttt{video\_73.mp4} (00:12--09:43; лектор А.\,В.\,Гавриков); случай синусоидальной модуляции — \extra.}
+
+\begin{essence}
+Колебания можно раскачивать без внешнего генератора ЭДС, периодически меняя параметр запасающего элемента (индуктивность $L$ или ёмкость $C$). Если дважды за период при максимальном токе быстро уменьшать $L$ (при сохранении потока $\Phi=LI$ ток возрастает!) и возвращать $L$ при $I=0$, то при превышении порога $|\Delta L|/L \ge \pi/Q$ подкачка обгоняет джоулевы потери и колебания экспоненциально растут.
+\end{essence}
+
+Рассмотрим $RLC$-контур (в \textbf{СИ}) с изменяемой индуктивностью \ts{\texttt{video\_73.mp4}, 01:25--05:40}: пусть $|\Delta L|\ll L$ (частота $\omega_0=1/\sqrt{LC}$ и период $T=2\pi/\omega_0$ почти постоянны), а переключение $L_0\to L_1<L_0$ происходит за время $\tau\ll T$ в моменты максимума тока ($I=\pm I_{\max}$, возвращение $L_1\to L_0$ — при $I=0$). Из правила Ленца при быстром скачке поток сохраняется ($\Phi=LI=\mathrm{const}$), поэтому $I$ скачкообразно растёт.
+
+\textbf{Энергетический баланс за период} \ts{05:45--09:30}:
+\begin{itemize}
+  \item Подкачка энергии (дважды за период, при $\Phi=\mathrm{const}$, $W=\frac{\Phi^2}{2L}$):
+  \[
+    \Delta W_{\text{подк}} = 2\,d\!\left(\frac{\Phi^2}{2L}\right) = -\frac{\Phi^2}{L^2}\,\Delta L = -I_{\max}^2\,\Delta L > 0 \qquad (\Delta L = L_1-L_0 < 0).
+  \]
+  \item Джоулевы потери за период $T$ ($I(t)\approx I_{\max}\cos\omega_0 t$): $\Delta W_{\text{пот}} = \int_0^T R I_{\max}^2\cos^2\omega_0 t\,dt = \frac{1}{2}I_{\max}^2 RT$.
+\end{itemize}
+\textbf{Условие параметрического резонанса} ($\Delta W_{\text{подк}} \ge \Delta W_{\text{пот}}$; используя $D = \frac{R}{2L}T = \frac{\pi}{Q}$):
+\[
+  |\Delta L| \ge \frac{RT}{2} \quad \Longleftrightarrow \quad \frac{|\Delta L|}{L} \ge \frac{RT}{2L} = D = \frac{\pi}{Q}.
+\]
+(Главный резонанс — при частоте изменения параметра $\Omega \approx 2\omega_0$.) \extra\ Для гладкой синусоидальной модуляции $1/C(t) = C_0^{-1}(1+m\cos 2\omega_0 t)$ (уравнение Матьё) порог равен $m > \frac{4\gamma}{\omega_0} = \frac{2}{Q}$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.86]
+  \draw[axis] (0,0) -- (4.8,0) node[right,font=\footnotesize] {$t$};
+  \draw[axis] (0,-1.0) -- (0,1.4) node[above,font=\footnotesize] {$I(t),\,L(t)$};
+  \draw[Eblue,very thick,domain=0:4.5,samples=120] plot (\x,{0.75*cos(3.14*\x r)});
+  % Step modulation of L: drops at t=0,1,2,3,4 (where |I|=max), rises at 0.5,1.5,... (where I=0)
+  \draw[Bred,thick] (0,1.15) -- (0.04,0.88) -- (0.5,0.88) -- (0.54,1.15) -- (1.0,1.15) -- (1.04,0.88) -- (1.5,0.88) -- (1.54,1.15) -- (2.0,1.15) -- (2.04,0.88) -- (2.5,0.88) -- (2.54,1.15) -- (3.0,1.15) -- (3.04,0.88) -- (3.5,0.88) -- (3.54,1.15) -- (4.0,1.15);
+  \node[Bred,font=\tiny] at (4.3,1.05) {$L(t)$};
+  \node[Eblue,font=\tiny] at (4.3,0.45) {$I(t)$};
+  \node[note,Slate] at (2.4,-1.25) {Два переключения $L(t)$ за один период $T$ ($\Omega=2\omega_0$)};
+\end{tikzpicture}
+\end{center}
+
+\begin{cheatsheet}
+\textbf{Формулы (СИ):} ступенька $|\Delta L|/L \ge \pi/Q$; синусоида $m > 2/Q$; частота накачки $\Omega\approx 2\omega_0$.
+\begin{enumerate}
+  \item \emph{Почему в линейной задаче при $I(0)=\dot{I}(0)=0$ раскачки нет?} — Уравнение однородно: нужны хотя бы тепловые флуктуации для старта.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 34
+% ============================================================================
+\section{Билет №34. Автоколебания в электрических цепях. Положительная обратная связь. Условие самовозбуждения.}
+\src{\texttt{video\_75.mp4} (00:12--20:25; лектор А.\,В.\,Гавриков).}
+
+\begin{essence}
+Автоколебания возникают в системе, соединяющей колебательный контур, источник энергии, нелинейный усилитель (в лекции — электронная лампа-триод) и цепь положительной обратной связи (ПОС). Триод формирует периодические толчки тока, точно синхронизированные с колебаниями самого контура; при достаточной связи ($|M|S > RC$, $M<0$) эффективное затухание становится отрицательным, и колебания самовозбуждаются.
+\end{essence}
+
+Лекция строится из трёх блоков \ts{\texttt{video\_75.mp4}}:
+\begin{enumerate}
+  \item \textbf{Вакуумный диод и триод, усилитель} \ts{00:40--09:55}: в диоде электроны вылетают из нагретого катода (термоэмиссия) и достигают анода лишь при $U_a>0$. В \textbf{триоде} добавляется управляющая \emph{сетка}, разделяющая функции источника тока ($U_a$) и управления ($U_g$). (Полупроводниковые аналоги — $npn/pnp$-транзисторы, но на мегаваттных мощностях до сих пор применяются лампы!) На линейном участке $I_a = I_0 + S U_g$; при крутизне $S=2\cdot 10^{-3}\text{ А/В}$ и $R=50\text{ кОм}$ коэффициент усиления $K = SR = 100$. Возвращая часть выходного сигнала на вход, получаем генератор (ПОС).
+  \item \textbf{Колебания под действием периодических толчков} \ts{10:00--14:20}: если короткие толчки ($\tau\ll T_0$) подаются с периодом $T=T_0$, то между ними идут свободные затухающие колебания ($A\to Ae^{-DT}$). На фазовой плоскости спираль раскручивается, пока скачок от толчка не уравновесит затухание за период ($A_n = A_{n-1}$ — стационарная амплитуда).
+  \item \textbf{Ламповый $LC$-генератор с ПОС} \ts{14:25--20:25}: напряжение на сетку подаётся с конденсатора контура ($U_g = q/C$), а анодная катушка связана с контурной взаимной индуктивностью $M$:
+  \[
+    L\ddot{q} + R\dot{q} + \frac{q}{C} = -M\frac{dI_a}{dt}.
+  \]
+  Подставляя $I_a = I_0 + S\frac{q}{C}$ (так что $\frac{dI_a}{dt} = \frac{S}{C}\dot{q}$), получаем однородное уравнение со скорректированным коэффициентом затухания $\delta^*$:
+  \[
+    \ddot{q} + 2\delta^*\dot{q} + \omega_0^2 q = 0, \qquad
+    \delta^* = \frac{1}{2L}\!\left(R + \frac{MS}{C}\right).
+  \]
+  \textbf{Условие самовозбуждения} ($\delta^* < 0$, амплитуда $\propto e^{-\delta^* t}$ растёт):
+  \[
+    M < 0 \qquad \text{и} \qquad |M|S > RC \qquad \extra\;\; (\text{баланс Баркгаузена: }\tilde{K}\tilde{\beta}=1).
+  \]
+  *(При положительном и отрицательном $U_g$ характеристика триода ограничивает $I_a$, превращая $-M\dot{I}_a$ в серию периодических толчков в такт колебаниям контура. Линеаризованное уравнение показывает только возможность роста; конечная амплитуда определяется нелинейностью ВАХ.)*
+\end{enumerate}
+
+\begin{cheatsheet}
+\textbf{Формулы (СИ):} $L\ddot{q}+R\dot{q}+q/C=-M\dot{I}_a$, $\delta^*=\frac{1}{2L}(R+MS/C)<0 \implies |M|S>RC$ ($M<0$).
+\begin{enumerate}
+  \item \emph{Что будет, если поменять знак $M$ (перекинуть концы катушки)?} — $\delta^*>0$: ПОС превратится в ООС, и колебания затухнут.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 35
+% ============================================================================
+\section{Билет №35. Волновое уравнение как следствие уравнений Максвелла. Электромагнитные волны в однородном диэлектрике, их поперечность и скорость распространения.}
+\src{\texttt{video\_45.mp4} (00:12--19:35; лектор Л.\,М.\,Колдунов).}
+
+\begin{essence}
+Чтобы расцепить уравнения Максвелла в однородном диэлектрике без свободных зарядов и токов, берут ротор от роторного уравнения (осторожно раскрывая $\rot\rot\vec{E} = \grad\diver\vec{E}-\Delta\vec{E}$ — «бац минус abc»!). Получается волновое уравнение для $\vec{E}$ и $\vec{H}$ со скоростью $v=c/\sqrt{\varepsilon\mu}$; из дивергентных и роторных уравнений следует поперечность волны и правая тройка $(\vec{E},\vec{H},\vec{k})$.
+\end{essence}
+
+\subsection*{35.1. Вывод волнового уравнения}
+При $\rho=0, \vec{j}=0$ и однородной линейной среде ($\vec{D}=\varepsilon\vec{E}$, $\vec{B}=\mu\vec{H}$) \ts{\texttt{video\_45.mp4}, 00:35--05:10} берём ротор от $\rot\vec{E}=-\frac{\mu}{c}\frac{\partial\vec{H}}{\partial t}$. Лектор акцентирует правило: \emph{«не бац минус цап, а бац минус abc»} (нельзя выносить $\vec{E}$ за знак операторов $\nabla$!):
+\[
+  \rot\rot\vec{E} = \grad(\diver\vec{E}) - \Delta\vec{E} = -\frac{\mu}{c}\frac{\partial}{\partial t}(\rot\vec{H})
+  = -\frac{\varepsilon\mu}{c^2}\frac{\partial^2\vec{E}}{\partial t^2}.
+\]
+Так как $\diver\vec{E}=0$ (и аналогично для $\vec{H}$), получаем \textbf{волновые уравнения}:
+\[
+  \Delta\vec{E} - \frac{\varepsilon\mu}{c^2}\frac{\partial^2\vec{E}}{\partial t^2} = 0, \qquad
+  \Delta\vec{H} - \frac{\varepsilon\mu}{c^2}\frac{\partial^2\vec{H}}{\partial t^2} = 0 \;\;(\text{СГС})
+  \qquad \left(\text{СИ: }\frac{\varepsilon\mu}{c^2}=\varepsilon_0\varepsilon\mu_0\mu\right).
+\]
+(Три базовых типа решений: плоская, цилиндрическая и сферическая волны \ts{05:15}.)
+
+\subsection*{35.2. Плоская волна, скорость и поперечность}
+Пробуем плоскую волну $\vec{E} = \vec{E}_0 e^{i(\omega t - \vec{k}\cdot\vec{r})}$ (фазовая скорость при $\omega t - kz=\mathrm{const}$: $v_\phi = \frac{\omega}{k}$; волна влево имеет знак $+kz$) \ts{05:30--12:50}. Подстановка в волновое уравнение даёт:
+\[
+  k^2 = \frac{\varepsilon\mu}{c^2}\omega^2 \implies v_\phi = \frac{\omega}{k} = \frac{c}{\sqrt{\varepsilon\mu}},
+  \qquad \lambda\nu = \frac{c}{\sqrt{\varepsilon\mu}}.
+\]
+Для плоской волны $\frac{\partial}{\partial t}\to +i\omega$ и $\nabla\to -i\vec{k}$ \ts{13:30--18:45}. Подстановка в уравнения Максвелла:
+\begin{itemize}
+  \item $\diver\vec{E}=0 \implies -i\vec{k}\cdot\vec{E}=0 \implies \vec{k}\perp\vec{E}$; $\diver\vec{H}=0 \implies \vec{k}\perp\vec{H}$ (\textbf{поперечность}!).
+  \item $\rot\vec{E}=-\frac{\mu}{c}\dot{\vec{H}} \implies -i[\vec{k}\times\vec{E}] = -i\frac{\mu\omega}{c}\vec{H} \implies [\vec{k}\times\vec{E}] = \frac{\mu\omega}{c}\vec{H}$.
+\end{itemize}
+Отсюда $(\vec{E},\vec{H},\vec{k})$ образуют \textbf{правую тройку}, а по модулям:
+\[
+  \sqrt{\varepsilon}\,E = \sqrt{\mu}\,H, \qquad E = \sqrt{\frac{\mu}{\varepsilon}}\,H \;\;(\text{СГС})
+  \qquad \left(\text{волновое сопротивление }\sqrt{\frac{\mu}{\varepsilon}}\right).
+\]
+
+\begin{cheatsheet}
+\textbf{Формулы (СГС):} $\Delta\vec{E}-\frac{\varepsilon\mu}{c^2}\ddot{\vec{E}}=0$, $v_\phi=\frac{c}{\sqrt{\varepsilon\mu}}$, $(\vec{E},\vec{H},\vec{k})$ — правая тройка, $\sqrt{\varepsilon}E=\sqrt{\mu}H$.
+\begin{enumerate}
+  \item \emph{Почему в $\rot\rot\vec{E}$ нельзя писать «бац минус цап»?} — Потому что $\nabla$ — дифференциальный оператор, не коммутирующий с $\vec{E}(\vec{r})$; верно $\grad\diver\vec{E}-\Delta\vec{E}$.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 36
+% ============================================================================
+\section{Билет №36. Монохроматические волны. Комплексная амплитуда волны. Плоская электромагнитная волна. Связь полей $\vec{E}$ и $\vec{B}$ в плоской электромагнитной волне. Стоячие и бегущие волны. Отражение волн от идеального проводника.}
+\src{\texttt{video\_47.mp4} (00:12--09:15, 19:00--21:20; лектор А.\,В.\,Гавриков).}
+
+\begin{essence}
+Общее одномерное решение волнового уравнения $f_1(z-vt)+f_2(z+vt)$ описывает встречные бегущие волны, в каждой из которых $\vec{E}$ и $\vec{B}$ колеблются строго в одной фазе. Их суперпозиция создаёт стоячую волну, в которой колебания $\vec{E}$ и $\vec{B}$ сдвинуты по фазе на $\pi/2$. На поверхности идеального проводника $E_\tau=0$, поэтому отражённая волна меняет фазу $\vec{E}$ на $\pi$, а $\vec{H}$ удваивается.
+\end{essence}
+
+Для одномерной волны вдоль $z$ ($E_x(z,t)$, $B_y(z,t)$) \ts{\texttt{video\_47.mp4}, 00:30--06:35}:
+\[
+  \frac{\partial^2 E_x}{\partial z^2} - \frac{1}{v^2}\frac{\partial^2 E_x}{\partial t^2} = 0
+  \implies E_x = f_1(z-vt) + f_2(z+vt) \quad \left(v=\frac{c}{\sqrt{\varepsilon\mu}}\right).
+\]
+(Для монохроматической волны $E_x = E_0 e^{i(\omega t - kz)}$, $\Delta E + k^2 E = 0$ — уравнение Гельмгольца, $k=\omega/v$.) Из $\rot\vec{E}=-\frac{1}{c}\dot{\vec{B}}$ следует связь полей в прямой ($+$) и обратной ($-$) волнах (в вакууме $v=c$, СГС):
+\[
+  E_x^{(1)} = +B_y^{(1)} = E_0\cos(\omega t - kz), \qquad
+  E_x^{(2)} = -B_y^{(2)} = E_0\cos(\omega t + kz)
+\]
+(в \emph{бегущей} волне $\vec{E}$ и $\vec{B}$ синфазны!).
+
+\textbf{Стоячая волна} \ts{06:40--09:15} (сложение встречных волн с равными амплитудами, например при отражении от идеального проводника при $z=0$, где $E_x(0,t)=0 \implies E_x^{(2)}=-E_0\cos(\omega t+kz)$ и $B_y^{(2)}=+E_0\cos(\omega t+kz)$ \ts{19:15--21:20}):
+\[
+  E_x(z,t) = 2E_0\sin(kz)\sin(\omega t), \qquad
+  B_y(z,t) = 2E_0\cos(kz)\cos(\omega t) \quad (\text{вакуум, СГС}).
+\]
+Узлы $\vec{E}$ (вкл.\,$z=0$) совпадают с пучностями $\vec{B}$; сдвиг фаз между $\vec{E}$ и $\vec{B}$ равен $\pi/2$ и в пространстве, и во времени.
+
+\begin{cheatsheet}
+\textbf{Формулы (вакуум, СГС):} $E_x=\pm B_y$; стоячая волна $E_x=2E_0\sin kz\sin\omega t$, $B_y=2E_0\cos kz\cos\omega t$.
+\begin{enumerate}
+  \item \emph{Почему при отражении от идеального проводника фаза $\vec{E}$ меняется на $\pi$, а фаза $\vec{H}$ нет?} — $E_{1\tau}+E_{2\tau}=0$ даёт $E_2=-E_1$, а разворот $\vec{k}\to -\vec{k}$ для сохранения правой тройки $(\vec{E},\vec{H},\vec{k})$ оставляет $\vec{H}_2 = +\vec{H}_1$.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 37
+% ============================================================================
+\section{Билет №37. Поток энергии в электромагнитной волне. Давление излучения. Электромагнитный импульс.}
+\src{\texttt{video\_47.mp4} (09:15--23:30; лектор А.\,В.\,Гавриков).}
+
+\begin{essence}
+Электрическое поле волны вызывает в проводящей среде ток $\vec{j}$, а магнитное поле волны давит на этот ток силой Ампера $\frac{1}{c}[\vec{j}\times\vec{B}]$ строго вдоль $\vec{k}$ — так возникает давление излучения. При полном поглощении $p = \langle w\rangle = S/c$, при полном отражении от идеального проводника $p = 2\langle w\rangle = 2S/c$, а электромагнитное поле несёт объёмную плотность импульса $\vec{g}=\vec{S}/c^2$.
+\end{essence}
+
+\begin{enumerate}
+  \item \textbf{Полное поглощение (слабо проводящая среда, $R=0$)} \ts{\texttt{video\_47.mp4}, 10:00--17:15}: объёмная плотность силы Ампера $\vec{f} = \frac{1}{c}[\vec{j}\times\vec{B}]$ направлена вдоль $\vec{k}$, давление $p = \int_0^\infty f_z\,dz$. Из уравнений Максвелла (умножая и складывая, затем усредняя по времени, так что $\langle\sin(2\omega t-2kz)\rangle=0$):
+  \[
+    \langle f_z\rangle = -\frac{\partial\langle w\rangle}{\partial z}
+    \implies p = \langle w(0)\rangle - \underbrace{\langle w(\infty)\rangle}_{=\,0} = \langle w\rangle = \frac{\langle S\rangle}{c}\;\;(\text{вакуум, СГС}).
+  \]
+  (В плоской волне $w_e=w_m$, $w = \frac{E^2}{4\pi}$, $\langle w\rangle = \frac{E_0^2}{8\pi}$, $S = \frac{c}{4\pi}EH = cw$.)
+  \item \textbf{Электромагнитный импульс} \ts{17:20--18:55}: по аналогии с МКТ ($p = n\cdot mv\cdot v = \rho_p v$): при $p = S/c$ объёмная плотность импульса волны в вакууме:
+  \[
+    \vec{g} = \frac{\vec{S}}{c^2} = \frac{[\vec{E}\times\vec{B}]}{4\pi c}\;\;(\text{СГС}) = \varepsilon_0[\vec{E}\times\vec{B}]\;\;(\text{СИ}).
+  \]
+  \item \textbf{Полное отражение (идеальный проводник, $R=1$)} \ts{19:00--23:25}: на границе $H(0)=2H_{\text{пад}}$ даёт поверхностный ток $i = \frac{c}{4\pi}H(0)$ (СГС). Сила Ампера на единицу площади (с учётом среднего поля $\frac{1}{2}H(0)$ внутри тонкого слоя):
+  \[
+    p = \frac{1}{c}i\cdot\frac{H(0)}{2} = \frac{\langle H^2(0)\rangle}{8\pi} = \frac{4\langle H_{\text{пад}}^2\rangle}{8\pi}
+      = 2\langle w\rangle = \frac{2\langle S\rangle}{c}.
+  \]
+  \textbf{Общая формула} (при коэффициенте отражения по энергии $R$): $p = (1+R)\langle w\rangle = (1+R)\frac{\langle S\rangle}{c}$ \extra\ (при наклонном падении под углом $\theta$ — множитель $\cos^2\theta$).
+\end{enumerate}
+
+\begin{cheatsheet}
+\textbf{Формулы (СГС):} $\langle w\rangle=\frac{E_0^2}{8\pi}$, $\langle S\rangle=c\langle w\rangle$, $p=(1+R)\frac{\langle S\rangle}{c}\cos^2\theta$, $\vec{g}=\frac{\vec{S}}{c^2}$.
+\begin{enumerate}
+  \item \emph{Почему в формуле для давления на идеальный проводник берётся $\frac{1}{2}H(0)$?} — Поле спадает в токовом слое от $H(0)$ снаружи до $0$ внутри (аналог $\frac{1}{2}E_n$ для электростатического давления).
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 38
+% ============================================================================
+\section{Билет №38. Электромагнитные волны на границе раздела двух диэлектриков. Формулы Френеля. Явление Брюстера. Полное внутреннее отражение.}
+\src{\texttt{video\_57.mp4} (00:12--14:15; лектор А.\,В.\,Гавриков); ПВО — \extra.}
+
+\begin{essence}
+Падающая волна раскачивает частицы среды, которые переизлучают отражённую и преломлённую волны на той же частоте $\omega$. Непрерывность $E_\tau, H_\tau$ даёт законы отражения и Снеллиуса и формулы Френеля для $\parallel$- и $\perp$-поляризаций. При угле Брюстера ($\tg\varphi_B=n$) отражение $\parallel$-волны исчезает, так как диполи среды не излучают вдоль своей оси колебаний.
+\end{essence}
+
+\subsection*{38.1. Законы отражения и преломления, формулы Френеля}
+Из непрерывности $E_\tau$ на $z=0$ для всех $x$ и $t$ \ts{\texttt{video\_57.mp4}, 02:10--05:05}: $\omega_i=\omega_r=\omega_t$ и $k\sin\varphi = k_r\sin\varphi_r = k_t\sin\varphi_t$. Так как $k = \frac{\omega}{c}\sqrt{\varepsilon\mu}$:
+\[
+  \varphi_r = \varphi, \qquad \frac{\sin\varphi_1}{\sin\varphi_2} = \frac{n_2}{n_1} = \sqrt{\frac{\varepsilon_2}{\varepsilon_1}} \qquad (\mu_1=\mu_2=1).
+\]
+Раскладывая произвольную поляризацию на **$\parallel$ ($p$)** ($\vec{E}$ в плоскости падения) и **$\perp$ ($s$)** ($\vec{E}\perp$ плоскости падения) и применяя непрерывность $E_\tau$ и $H_\tau$ ($H=nE$) \ts{05:15--10:25}, получаем \textbf{формулы Френеля} \extra\ явная запись коэффициентов со слайда:
+\[
+  \frac{E_{r\perp}}{E_{i\perp}} = -\frac{\sin(\varphi_1-\varphi_2)}{\sin(\varphi_1+\varphi_2)}, \qquad
+  \frac{E_{r\parallel}}{E_{i\parallel}} = \frac{\tg(\varphi_1-\varphi_2)}{\tg(\varphi_1+\varphi_2)},
+\]
+\[
+  R_\perp = \frac{\sin^2(\varphi_1-\varphi_2)}{\sin^2(\varphi_1+\varphi_2)}, \qquad
+  R_\parallel = \frac{\tg^2(\varphi_1-\varphi_2)}{\tg^2(\varphi_1+\varphi_2)}.
+\]
+(Прошедшие амплитуды: $E_{t\perp}/E_{i\perp} = \frac{2\sin\varphi_2\cos\varphi_1}{\sin(\varphi_1+\varphi_2)}$, $E_{t\parallel}/E_{i\parallel} = \frac{2\sin\varphi_2\cos\varphi_1}{\sin(\varphi_1+\varphi_2)\cos(\varphi_1-\varphi_2)}$.)
+
+\subsection*{38.2. Явление Брюстера (и физическая мнемоника) и ПВО}
+\textbf{Угол Брюстера} \ts{10:25--14:15}: $R_\parallel = 0$ при $\tg(\varphi_1+\varphi_2)=\infty$, т.\,е.\ $\varphi_1+\varphi_2=\pi/2$. Из закона Снеллиуса: $\tg\varphi_B = \frac{n_2}{n_1} = n$. В отражённом свете остаётся только $\perp$-поляризация! \emph{Мнемоника лектора} \ts{12:20--14:10}: в $\parallel$-случае частицы среды колеблются вдоль $\vec{E}_t$ — при $\varphi_1+\varphi_2=\pi/2$ это направление совпадает с отражённым лучом, а диполь вдоль своей оси не излучает; в $\perp$-случае колебания всегда перпендикулярны плоскости падения, поэтому отражённая волна не может обратиться в нуль!
+
+\extra\ \textbf{Полное внутреннее отражение (ПВО):} при $n_1>n_2$ и $\sin\varphi_1 > \sin\varphi_{\text{пр}} = n_2/n_1$ величина $\cos\varphi_2 = i\sqrt{\frac{n_1^2}{n_2^2}\sin^2\varphi_1-1}$ чисто мнимая: $|r_\perp|=|r_\parallel|=1$ ($R=1$, сдвиг фаз $\delta_\perp\ne\delta_\parallel$), а во второй среде возникает затухающая волна $\propto e^{-\kappa z}e^{i(k_x x-\omega t)}$ ($\kappa = k_2\sqrt{\frac{n_1^2}{n_2^2}\sin^2\varphi_1-1}$), не уносящая энергии вглубь.
+
+\begin{cheatsheet}
+\textbf{Формулы:} $n_1\sin\varphi_1=n_2\sin\varphi_2$, $R_\perp=\frac{\sin^2(\varphi_1-\varphi_2)}{\sin^2(\varphi_1+\varphi_2)}$, $R_\parallel=\frac{\tg^2(\varphi_1-\varphi_2)}{\tg^2(\varphi_1+\varphi_2)}$, $\tg\varphi_B=n_2/n_1$, $\sin\varphi_{\text{пр}}=n_2/n_1$.
+\begin{enumerate}
+  \item \emph{Как без формул вспомнить, для какой поляризации $R=0$ под углом Брюстера?} — Для той, где $\vec{E}$ лежит в плоскости падения: при $\varphi_1+\varphi_2=\pi/2$ ось колебаний диполей среды смотрит прямо на отражённый луч.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 39
+% ============================================================================
+\section{Билет №39. Излучение электромагнитных волн. Зависимость интенсивности дипольного излучения от частоты, диаграмма направленности.}
+\src{\texttt{video\_55.mp4} (00:12--12:06; лектор А.\,В.\,Гавриков).}
+
+\begin{essence}
+Ускоренно движущийся заряд создаёт «излом» на своих силовых линиях, который распространяется со скоростью света $c$ — это и есть поперечная электромагнитная волна (метод Дж.\,Дж.\,Томсона). Волновая компонента убывает как $1/r$ и зависит от запаздывающего ускорения $a(t-r/c)$. Для гармонического диполя интенсивность распределена как $\sin^2\theta$ (максимум поперёк, ноль вдоль оси) и растёт с частотой как $\omega^4$.
+\end{essence}
+
+\textbf{Качественный вывод Томсона} \ts{\texttt{video\_55.mp4}, 00:40--08:55}: пусть заряд $q$ покоился, в течение короткого времени $\tau\ll t$ двигался с постоянным ускорением $a$ (приобретая скорость $v=a\tau\ll c$), а затем движется равномерно со скоростью $v$. В момент наблюдения $t$:
+\begin{itemize}
+  \item Снаружи сферы радиуса $r=ct$ информация о рывке не дошла (силовые линии идут от старого центра).
+  \item Внутри сферы радиуса $c(t-\tau)$ заряд уже сместился на $vt$ (линии радиальны от нового положения).
+  \item По теореме Гаусса линии не обрываются — в слое толщины $c\tau$ они испытывают \emph{излом}, дающий поперечную компоненту $E_\perp$ (излучаемую волну!).
+\end{itemize}
+Из прямоугольного треугольника в слое излома (угол $\theta$ между $\vec{a}$ и $\vec{r}$):
+\[
+  \frac{E_\perp}{E_\parallel} = \frac{vt\sin\theta}{c\tau}, \qquad
+  E_\parallel = \frac{q}{r^2}, \qquad
+  r = ct, \qquad a = \frac{v}{\tau}
+\]
+*(в ролике на 06:58 оговорена связь $v$ с ускорением; физически $v=a\tau$, т.\,к.\ ускорение длилось время $\tau$!).* Подставляя, получаем (с учётом \textbf{запаздывающего времени} $t'=t-r/c$):
+\[
+  E_\perp(r,\theta,t) = \frac{q\,a(t-r/c)\sin\theta}{c^2 r}\;\;(\text{СГС})
+  \qquad \left(\text{для диполя }\ddot{p}=qa:\;\; E_\perp = \frac{\ddot{p}(t-r/c)\sin\theta}{c^2 r}\right).
+\]
+Поперечная волна убывает как $1/r$ (медленнее кулоновского $1/r^2$ — излучение «отрывается» от заряда!).
+
+\textbf{Гармонический осциллирующий заряд / диполь} ($x=x_0\cos\omega t$, $\ddot{x}=-\omega^2 x_0\cos\omega t$) \ts{09:05--12:06}:
+\[
+  I(\theta) = \frac{c}{4\pi}\langle E_\perp^2\rangle = \frac{\omega^4 p_0^2}{8\pi c^3 r^2}\sin^2\theta\;\;(\text{СГС}),
+  \qquad \extra\;\; \langle P\rangle = \frac{\omega^4 p_0^2}{3c^3}\;\;(\text{СГС}) = \frac{\omega^4 p_0^2}{12\pi\varepsilon_0 c^3}\;\;(\text{СИ}).
+\]
+Диаграмма направленности $\propto\sin^2\theta$: максимум в экваториальной плоскости ($\theta=\pi/2$), вдоль оси колебаний ($\theta=0,\pi$) — нуль. Мощность $\langle P\rangle\propto\omega^4\propto\lambda^{-4}$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.84]
+  % Thomson kinked field line (video_55.mp4, 05:05)
+  \draw[Slate,dashed] (0,0) circle (1.5);
+  \draw[Slate,dashed] (0,0) circle (1.2);
+  \fill[Bred] (0,0) circle (1.5pt);
+  \fill[Bred] (0.4,0) circle (2.2pt);
+  \draw[->,Oorange,thin] (0,0) -- (0.4,0) node[below,font=\tiny] {$vt$};
+  \draw[Eblue,thick] (0.4,0) -- (1.02,1.01) -- (0.85,1.24) -- (1.18,1.72);
+  \node[Eblue,font=\tiny] at (1.35,1.12) {$E_\perp$};
+  \node[font=\tiny,Slate] at (-0.95,1.4) {$ct$};
+  \node[note,Slate] at (0.3,-1.8) {(а) Излом линии (Дж.\,Дж.\,Томсон)};
+  % sin^2(theta) pattern
+  \begin{scope}[shift={(6.4,0)}]
+    \draw[axis] (-1.9,0) -- (1.9,0);
+    \draw[axis] (0,-1.1) -- (0,1.25) node[above,font=\tiny] {$\vec{p}(t)$};
+    \draw[Eblue,very thick,domain=0:360,samples=100,smooth] plot ({1.45*sin(\x)^2*sin(\x)},{1.45*sin(\x)^2*cos(\x)});
+    \node[note,Slate] at (0,-1.8) {(б) $I(\theta)\propto\omega^4\sin^2\theta/r^2$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{cheatsheet}
+\textbf{Формулы (СГС):} $E_\perp=\frac{qa(t-r/c)\sin\theta}{c^2 r}$, $I(\theta)=\frac{\omega^4 p_0^2}{8\pi c^3 r^2}\sin^2\theta$, $\langle P\rangle=\frac{\omega^4 p_0^2}{3c^3}$.
+\begin{enumerate}
+  \item \emph{Почему в формулу входит ускорение в момент $t-r/c$?} — Сигнал распространяется от заряда до точки наблюдения со скоростью света $c$.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 40
+% ============================================================================
+\section{Билет №40. Линии передачи энергии. Двухпроводная линия, коаксиальный кабель. Скорость волны, волновое сопротивление. Коэффициент стоячей волны. Согласованная нагрузка.}
+\src{\texttt{video\_51.mp4} (00:12--13:35; лектор А.\,В.\,Гавриков); КСВ и формулы $C_1, L_1$ — \extra.}
+
+\begin{essence}
+Когда длина волны $\lambda$ сравнима с длиной проводов, квазистационарность нарушается: ток и напряжение зависят и от времени, и от координаты $z$ по телеграфным уравнениям. Вдоль линии без потерь бегут волны со скоростью $u_\phi = c/\sqrt{L_0 C_0}$ и отношением $V/I = \rho = \frac{1}{c}\sqrt{L_0/C_0}$ (волновое сопротивление). Если нагрузить конец линии резистором $R=\rho$, волна не «отличает» его от бесконечного продолжения линии и полностью поглощается без отражений.
+\end{essence}
+
+Разбиваем двухпроводную линию (погонные индуктивность $L_0$ и ёмкость $C_0$, без потерь) на малые квазистационарные участки $\Delta z\ll\lambda$ \ts{\texttt{video\_51.mp4}, 01:40--05:55}. По правилам Кирхгофа (СГС):
+\[
+  \frac{\partial V}{\partial z} = -\frac{L_0}{c^2}\frac{\partial I}{\partial t}, \qquad
+  \frac{\partial I}{\partial z} = -C_0\frac{\partial V}{\partial t}
+  \quad (\text{\textbf{телеграфные уравнения}}).
+\]
+Дифференцируя и исключая $I$ (или $V$), получаем волновые уравнения:
+\[
+  \frac{\partial^2 V}{\partial z^2} = \frac{L_0 C_0}{c^2}\frac{\partial^2 V}{\partial t^2}
+  \implies u_\phi = \frac{c}{\sqrt{L_0 C_0}}\;\;(\text{СГС}) = \frac{1}{\sqrt{L_0 C_0}}\;\;(\text{СИ}).
+\]
+(Для коаксиального кабеля с $\varepsilon, \mu$ это даёт $u_\phi = c/\sqrt{\varepsilon\mu}$ \ts{06:40--07:20}.) Подставляя бегущую волну $V(z-u_\phi t)$, $I(z-u_\phi t)$ в первое телеграфное уравнение \ts{07:30--09:25}, находим \textbf{волновое сопротивление $\rho$}:
+\[
+  V = \pm\rho I, \qquad \rho = \frac{1}{c}\sqrt{\frac{L_0}{C_0}}\;\;(\text{СГС})
+  = \sqrt{\frac{L_0}{C_0}}\;\;(\text{СИ}).
+\]
+\textbf{Физический смысл $\rho$ и согласованная нагрузка} \ts{09:30--13:35}: в бесконечной линии в любом сечении выполняется $V/I=\rho$, и отражений нет. Если отрезать правую половину и подключить резистор $R=\rho$, для набегающей волны ничего не изменится — вся энергия поглотится в нагрузке без отражения (\textbf{согласованная нагрузка}). При разрыве ($I=0$), КЗ ($V=0$) или произвольном $Z_H\ne\rho$ возникает отражённая волна.
+
+\extra\ \textbf{Формулы $Z_0$, $\Gamma$ и КСВ:} для двухпроводной линии ($a\ll d$): $\rho \approx 120\sqrt{\mu/\varepsilon}\ln(d/a)\text{ Ом}$; для коаксиала ($R_1<R_2$): $\rho \approx 60\sqrt{\mu/\varepsilon}\ln(R_2/R_1)\text{ Ом}$. Коэффициент отражения $\Gamma = \frac{Z_H-\rho}{Z_H+\rho}$, \textbf{КСВ} $= \frac{|V|_{\max}}{|V|_{\min}} = \frac{1+|\Gamma|}{1-|\Gamma|}$ (при согласовании $\Gamma=0$, $\text{КСВ}=1$).
+
+\begin{cheatsheet}
+\textbf{Формулы (СГС):} $V'_z=-\frac{L_0}{c^2}I'_t$, $I'_z=-C_0 V'_t$, $u_\phi=\frac{c}{\sqrt{L_0 C_0}}$, $\rho=\frac{1}{c}\sqrt{\frac{L_0}{C_0}}$; $\Gamma=\frac{Z_H-\rho}{Z_H+\rho}$, $\text{КСВ}=\frac{1+|\Gamma|}{1-|\Gamma|}$.
+\begin{enumerate}
+  \item \emph{Зависит ли волновое сопротивление $\rho$ от длины линии?} — Нет: входят только погонные $L_0$ и $C_0$.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 41
+% ============================================================================
+\section{Билет №41. Электромагнитные волны в прямоугольном волноводе. Простейшие типы волн в волноводе прямоугольного сечения. Дисперсионное уравнение, критическая частота, длина волны и фазовая скорость волны в волноводе. Объёмные электромагнитные резонаторы.}
+\src{\texttt{video\_49.mp4} (00:12--14:35; лектор А.\,В.\,Гавриков); объёмные резонаторы — \extra.}
+
+\begin{essence}
+Внутри идеально проводящей трубы (волновода) граничные условия $E_\tau=0, B_n=0$ не могут выполняться одновременно для обоих продольных полей, поэтому волны делятся на $TM$ ($B_z=0$) и $TE$ ($E_z=0$) и приобретают продольную составляющую! Поперечная константа $\gamma$ квантуется геометрией сечения, порождая критическую частоту $\omega_{\text{кр}}$, дисперсию и скорости $v_\phi > v > v_{\text{гр}}$.
+\end{essence}
+
+Волновод заполнен диэлектриком $(\varepsilon,\mu)$ внутри идеально проводящих стенок ($E_\tau=0$, $B_n=0$) \ts{\texttt{video\_49.mp4}, 00:25--04:35}. Поля $\propto e^{i(\omega t - k_z z)}$ разделяются на продольные ($E_z, B_z$) и поперечные ($\vec{E}_\perp, \vec{B}_\perp$), причём поперечные выражаются через $E_z, B_z$. Выделяются три типа: **$TM$** ($E$-волна: $B_z=0$, $E_z|_S=0$), **$TE$** ($H$-волна: $E_z=0$, $\frac{\partial B_z}{\partial n}\big|_S=0$) и **$TEM$** ($E_z=B_z=0$, в полом односвязном волноводе невозможна).
+
+Поперечное уравнение ($\gamma^2 = \frac{\varepsilon\mu\omega^2}{c^2} - k_z^2$) \ts{04:40--09:50}:
+\[
+  \Delta_\perp f + \gamma^2 f = 0.
+\]
+Как видно на одномерной модели ($f''+\gamma^2 f=0$, $f(0)=f(a)=0$), решения существуют лишь при \emph{дискретных} $\gamma$, определяемых размерами сечения! Отсюда \textbf{дисперсионное соотношение}, \textbf{критическая частота} и \textbf{скорости} \ts{09:55--11:40}:
+\[
+  \omega^2 = \omega_{\text{кр}}^2 + \frac{c^2}{\varepsilon\mu}k_z^2, \qquad
+  \omega_{\text{кр}} = \frac{c\gamma}{\sqrt{\varepsilon\mu}}, \qquad
+  k_z = \sqrt{\frac{\varepsilon\mu\omega^2}{c^2}-\gamma^2},
+\]
+\[
+  v_\phi = \frac{\omega}{k_z} = \frac{c/\sqrt{\varepsilon\mu}}{\sqrt{1-\omega_{\text{кр}}^2/\omega^2}} > \frac{c}{\sqrt{\varepsilon\mu}}, \qquad
+  v_{\text{гр}} = \frac{d\omega}{dk_z} = \frac{c}{\sqrt{\varepsilon\mu}}\sqrt{1-\omega_{\text{кр}}^2/\omega^2} < \frac{c}{\sqrt{\varepsilon\mu}}.
+\]
+(Ниже $\omega_{\text{кр}}$ волновое число $k_z$ мнимо — волна затухает. \extra\ Длина волны в волноводе $\lambda_w = \frac{2\pi}{k_z} = \frac{\lambda}{\sqrt{1-(\omega_{\text{кр}}/\omega)^2}} > \lambda$.)
+
+\textbf{Прямоугольный волновод $a\times b$ (мода $TE_{mn}$)} \ts{11:50--14:35}:
+\[
+  B_z = B_0\cos\!\left(\frac{\pi m x}{a}\right)\cos\!\left(\frac{\pi n y}{b}\right)e^{i(\omega t - k_z z)}, \qquad
+  \gamma_{mn} = \pi\sqrt{\frac{m^2}{a^2}+\frac{n^2}{b^2}}.
+\]
+Основная (низшая) мода **$TE_{10}$** ($m=1,n=0$): $\gamma_{10}=\pi/a$, $\omega_{10}=\frac{\pi c}{a\sqrt{\varepsilon\mu}}$ ($\lambda_{\text{кр}}=2a\sqrt{\varepsilon\mu}$); отличны от нуля $B_z, B_x, E_y$ — волна имеет \emph{продольную} составляющую $B_z$!
+
+\extra\ \textbf{Объёмный резонатор} (закрытая коробка $a\times b\times d$): квантуется и $k_z = \frac{\pi l}{d}$, давая дискретные собственные частоты $\omega_{mnl} = \frac{\pi c}{\sqrt{\varepsilon\mu}}\sqrt{\frac{m^2}{a^2}+\frac{n^2}{b^2}+\frac{l^2}{d^2}}$.
+
+\begin{cheatsheet}
+\textbf{Формулы ($TE_{10}$, вакуум):} $\omega_{\text{кр}}=\pi c/a$, $\lambda_{\text{кр}}=2a$, $\omega^2=\omega_{\text{кр}}^2+c^2 k_z^2$, $v_\phi v_{\text{гр}}=c^2$.
+\begin{enumerate}
+  \item \emph{Почему в волноводе $v_\phi>c$ не нарушает теорию относительности?} — Сигнал и энергия переносятся с групповой скоростью $v_{\text{гр}}<c$.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 42
+% ============================================================================
+\section{Билет №42. Квазистационарное проникновение электрического и магнитного полей в проводящую среду. Скин-эффект. Глубина скин-слоя для постоянного и переменного полей.}
+\src{\texttt{video\_59.mp4} (00:12--16:10; лектор А.\,В.\,Гавриков); диффузия постоянного поля — \extra.}
+
+\begin{essence}
+Из классической модели осциллятора ($\omega_0\to 0$ для свободных электронов, время свободного пробега $\tau$) получается комплексная проницаемость проводника $n^2 = 1 - \frac{4\pi ne^2}{m(\omega^2-i\omega/\tau)}$. На низких частотах ($\omega\tau\ll 1$, $\omega\ll\sigma$) показатель преломления имеет равные действительную и мнимую части, и волна затухает в тонком скин-слое $\delta = \frac{c}{\sqrt{2\pi\mu\sigma\omega}}$. На высоких частотах ($\omega\tau\gg 1$) металлы становятся прозрачными при $\omega>\omega_p$.
+\end{essence}
+
+\subsection*{42.1. Дисперсия в диэлектрике и проводнике \ts{\texttt{video\_59.mp4}, 01:10--08:30}}
+Для связанного электрона ($\ddot{z}+2\delta\dot{z}+\omega_0^2 z = \frac{e}{m}E_0 e^{i\omega t}$, $\vec{p}=e\vec{z}$, $\vec{P}=n\vec{p}$, $\vec{D}=\vec{E}+4\pi\vec{P}$):
+\[
+  n^2(\omega) = \varepsilon(\omega) = 1 + \frac{4\pi ne^2}{m(\omega_0^2-\omega^2+2i\delta\omega)} \;\;(\text{СГС}).
+\]
+Для **проводника** возвращающей силы нет ($\omega_0=0$), а эффективное трение определяется временем свободного пробега $\tau$ ($2\delta = 1/\tau$, проводимость $\sigma = \frac{ne^2\tau}{m}$):
+\[
+  n^2(\omega) = 1 - \frac{4\pi ne^2}{m(\omega^2 - i\omega/\tau)} = 1 - \frac{4\pi i\sigma}{\omega(1+i\omega\tau)}\;\;(\text{СГС}).
+\]
+
+\subsection*{42.2. Скин-эффект ($\omega\tau\ll 1$) и прозрачность металлов ($\omega\tau\gg 1$)}
+\begin{enumerate}
+  \item \textbf{Низкие частоты ($\omega\tau\ll 1$ и $\omega\ll 4\pi\sigma$)} \ts{08:30--13:55}: $n^2 \approx -i\frac{4\pi\sigma}{\omega}$ (при $e^{+i\omega t}$), откуда $n \approx (1-i)\sqrt{\frac{2\pi\sigma}{\omega}}$. Подстановка $k=\frac{\omega n}{c}$ в $E=E_0 e^{i(\omega t-kz)}$ даёт:
+  \[
+    E(z,t) = E_0\,e^{-z/z_0}\cos\!\left(\omega t - \frac{z}{z_0}\right), \qquad
+    z_0 = \frac{c}{\sqrt{2\pi\sigma\omega}}\;\;(\text{СГС, с }\mu:\; \frac{c}{\sqrt{2\pi\mu\sigma\omega}})
+    = \sqrt{\frac{2}{\mu_0\mu\sigma\omega}}\;\;(\text{СИ}).
+  \]
+  Оценка лектора \ts{12:55--13:50}: для меди на $50\text{ Гц}$ $z_0 \approx 0{,}7\text{ см}$, а условие $\omega\tau\ll 1$ работает вплоть до частот много меньше $\tau^{-1}\sim 10^{14}\text{ с}^{-1}$!
+  \item \textbf{Высокие частоты ($\omega\tau\gg 1$)} \ts{14:00--16:10}: $n^2 \approx 1 - \frac{\omega_p^2}{\omega^2}$ ($\omega_p^2=\frac{4\pi ne^2}{m}$). При $\omega<\omega_p$ волна отражается, при $\omega>\omega_p$ — металл \textbf{прозрачен} (УФ-прозрачность щелочных металлов!).
+\end{enumerate}
+
+\extra\ \textbf{Проникновение постоянного поля (уравнение диффузии):} из $\rot\vec{B}=\frac{4\pi\mu\sigma}{c}\vec{E}$ и $\rot\vec{E}=-\frac{1}{c}\dot{\vec{B}}$ следует $\dot{\vec{B}}=D_m\Delta\vec{B}$, $D_m=\frac{c^2}{4\pi\mu\sigma}$ (СГС) $= (\mu_0\mu\sigma)^{-1}$ (СИ). После включения постоянного поля глубина проникновения растёт как $\delta(t)\sim\sqrt{D_m t}$.
+
+\begin{cheatsheet}
+\textbf{Формулы (СГС):} $z_0=\frac{c}{\sqrt{2\pi\mu\sigma\omega}}$, $D_m=\frac{c^2}{4\pi\mu\sigma}$, $\delta(t)\sim\sqrt{D_m t}$, $R_{\text{ВЧ}}\approx R_0\frac{a}{2z_0}$.
+\begin{enumerate}
+  \item \emph{Почему затухание возникает при появлении мнимой части у $n$ или $k$?} — В экспоненте $e^{-ikz}$ произведение $-i\cdot(-i\kappa z)=-\kappa z$ даёт реальную убывающую экспоненту.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 43
+% ============================================================================
+\section{Билет №43. Плазма. Дебаевский радиус экранирования. Плазменные колебания, плазменная частота. Диэлектрическая проницаемость плазмы. Проникновение электромагнитных волн в плазму.}
+\src{\texttt{video\_77.mp4} (00:12--16:45; лектор А.\,В.\,Гавриков).}
+
+\begin{essence}
+Плазма — квазинейтральный ионизованный газ с большим числом частиц и доминированием коллективных эффектов. Поле любого заряда экранируется «шубой» на дебаевском радиусе $\lambda_D$ (причём $T_e$ и $T_i$ могут сильно различаться). Смещение электронов относительно тяжёлых ионов вызывает ленгмюровские колебания с частотой $\omega_p=\sqrt{4\pi ne^2/m}$. Для волн $\varepsilon(\omega)=1-\omega_p^2/\omega^2$: при $\omega<\omega_p$ плазма отражает волны, при $\omega>\omega_p$ — прозрачна.
+\end{essence}
+
+\subsection*{43.1. Дебаевский радиус экранирования $\lambda_D$ \ts{\texttt{video\_77.mp4}, 01:50--07:55}}
+Вокруг пробного заряда $+q$ в плазме собирается «шуба» из электронов (сваливанию на заряд препятствует тепловое движение!). По распределению Больцмана $n_i = n e^{-e\varphi/k_B T_i}$, $n_e = n e^{+e\varphi/k_B T_e}$ (температуры $T_e$ и $T_i$ могут сильно различаться из-за огромной разницы масс: например, $T_e\sim$ несколько эВ, $T_i\sim 1/40\text{ эВ}$ \ts{05:30--06:30}!). Подставляя в уравнение Пуассона и раскладывая при $|e\varphi|\ll k_B T$:
+\[
+  \Delta\varphi = -4\pi e(n_i - n_e) \approx 4\pi ne^2\!\left(\frac{1}{k_B T_i}+\frac{1}{k_B T_e}\right)\varphi = \frac{\varphi}{\lambda_D^2},
+  \qquad \varphi(r) = \frac{q}{r}e^{-r/\lambda_D}\;\;(\text{СГС}),
+\]
+где $\lambda_D^{-2} = \lambda_{De}^{-2} + \lambda_{Di}^{-2}$, $\lambda_{De} = \sqrt{\frac{k_B T_e}{4\pi ne^2}}$ (СГС) $= \sqrt{\frac{\varepsilon_0 k_B T_e}{ne^2}}$ (СИ). Условие идеальной плазмы: $n\lambda_D^3 \gg 1$ (много частиц в сфере Дебая).
+
+\subsection*{43.2. Плазменные колебания (закон сохранения энергии) \ts{08:00--11:45}}
+При смещении лёгких электронов относительно неподвижных ионов на $x$ на границах возникают заряды $\pm enx$, создающие внутри поле плоского конденсатора $E = 4\pi\sigma = 4\pi nex$ (СГС). Закон сохранения энергии в объёме $V$:
+\[
+  \frac{E^2}{8\pi}V + nV\frac{m\dot{x}^2}{2} = \mathrm{const}
+  \implies \ddot{x} + \frac{4\pi ne^2}{m}x = 0,
+  \qquad \omega_p = \sqrt{\frac{4\pi ne^2}{m}}\;\;(\text{СГС}) = \sqrt{\frac{ne^2}{\varepsilon_0 m}}\;\;(\text{СИ}).
+\]
+
+\subsection*{43.3. Диэлектрическая проницаемость и проникновение волн \ts{11:45--16:35}}
+В ВЧ-волне $\vec{E}=\vec{E}_0 e^{i(\omega t-\vec{k}\cdot\vec{r})}$ пренебрегаем магнитной силой Лоренца (порядок $v/c\ll 1$) и изменением фазы $\vec{k}\cdot\vec{r}$ за период колебаний электрона:
+\[
+  m\ddot{\vec{r}} = -e\vec{E} \implies \vec{r} = \frac{e}{m\omega^2}\vec{E}
+  \implies \vec{P} = -en\vec{r} = -\frac{ne^2}{m\omega^2}\vec{E}
+  \implies \vec{D} = \vec{E}+4\pi\vec{P} = \varepsilon(\omega)\vec{E},
+\]
+\[
+  \varepsilon(\omega) = n^2(\omega) = 1 - \frac{4\pi ne^2}{m\omega^2} = 1 - \frac{\omega_p^2}{\omega^2}
+  \qquad (\text{одинаково в СГС и СИ}).
+\]
+\begin{itemize}
+  \item $\omega < \omega_p$: $\varepsilon(\omega)<0$, $n$ чисто мнимый — волна экспоненциально затухает и **полностью отражается**.
+  \item $\omega > \omega_p$: $\varepsilon(\omega)>0$, $n$ вещественный — плазма **прозрачна** ($k^2 = \frac{\omega^2-\omega_p^2}{c^2}$, $v_\phi>c$, $v_{\text{гр}}<c$).
+\end{itemize}
+*(Оценка лектора для $n\sim 10^{11}\text{--}10^{13}\text{ см}^{-3}$: характерная длина волны отражения — сантиметровый диапазон; точнее для $n=10^{11}\text{ см}^{-3}$ получается $\lambda_p = \frac{2\pi c}{\omega_p}\approx 10\text{ см}$, для $n=10^{13}\text{ см}^{-3}$ — $\approx 1\text{ см}$.)*
+
+\begin{cheatsheet}
+\textbf{Формулы (СГС):} $\lambda_{De}=\sqrt{\frac{k_B T_e}{4\pi ne^2}}$, $\omega_p=\sqrt{\frac{4\pi ne^2}{m}}$, $\varepsilon(\omega)=1-\frac{\omega_p^2}{\omega^2}$, $\omega^2=\omega_p^2+c^2 k^2$.
+\begin{enumerate}
+  \item \emph{Почему в плазме $T_e$ часто намного больше $T_i$?} — Из-за большой разницы масс электроны быстрее набирают энергию от внешних полей и плохо обмениваются ею с тяжёлыми ионами при столкновениях.
+  \item \emph{Почему на $\omega<\omega_p$ волна не поглощается, а отражается?} — В бесстолкновительной плазме нет диссипации ($\sigma=0$), средний поток энергии вглубь равен нулю.
+\end{enumerate}
+\end{cheatsheet}
+
+\end{document}

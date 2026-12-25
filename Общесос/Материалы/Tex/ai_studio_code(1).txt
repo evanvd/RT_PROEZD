@@ -1,0 +1,544 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage[a4paper,left=1.8cm,right=1.8cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist{nosep,topsep=3pt,leftmargin=1.6em}
+
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{booktabs,array}
+
+\usepackage{xcolor}
+\definecolor{Eblue}{HTML}{1D4ED8}
+\definecolor{Bred}{HTML}{DC2626}
+\definecolor{Ggreen}{HTML}{15803D}
+\definecolor{Oorange}{HTML}{C2410C}
+\definecolor{Slate}{HTML}{334155}
+\definecolor{SoftBlue}{HTML}{EFF6FF}
+\definecolor{SoftGreen}{HTML}{F0FDF4}
+\definecolor{SoftAmber}{HTML}{FFFBEB}
+\definecolor{SoftGray}{HTML}{F1F5F9}
+
+\usepackage[most]{tcolorbox}
+\newtcolorbox{essence}{
+  colback=SoftBlue, colframe=Eblue, boxrule=0.8pt, arc=3pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  title={\textbf{Физическая суть}}, fonttitle=\small\bfseries,
+  coltitle=white, colbacktitle=Eblue, breakable
+}
+\newtcolorbox{cheatsheet}{
+  colback=SoftAmber, colframe=Oorange, boxrule=0.8pt, arc=3pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  title={\textbf{Шпаргалка-резюме и «коварные вопросы» экзаменатора}},
+  fonttitle=\small\bfseries, coltitle=white, colbacktitle=Oorange, breakable
+}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,calc}
+\tikzset{
+  >=Stealth,
+  Evec/.style={->,thick,Eblue},
+  Bvec/.style={->,thick,Bred},
+  Gline/.style={Ggreen,thick},
+  axis/.style={->,Slate,thin},
+  note/.style={font=\small}
+}
+
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\rot}{\operatorname{rot}}
+\newcommand{\grad}{\operatorname{grad}}
+\newcommand{\tg}{\operatorname{tg}}
+\newcommand{\extra}{\textbf{\footnotesize\color{Slate}[Дополнено вне лекции]}}
+\newcommand{\ts}[1]{{\footnotesize\color{Slate}(#1)}}
+\newcommand{\src}[1]{\noindent{\small\color{Slate}\textit{Видео:} #1}\par\vspace{4pt}}
+
+\title{\textbf{Экзаменационные билеты по курсу\\«Электричество и магнетизм» (2025/26 уч.\,г.)}\\[4pt]
+\large Часть 2: Билеты №5--9 (по реальным видеозаписям и слайдам МФТИ)}
+\author{Лектор: к.\,ф.-м.\,н.\ А.\,В.\,Гавриков (кафедра общей физики МФТИ)}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\clearpage
+
+% ============================================================================
+% БИЛЕТ 5
+% ============================================================================
+\section{Билет №5. Электрическое поле в веществе. Поляризация диэлектриков. Свободные и связанные заряды. Вектор поляризации и вектор электрической индукции. Поляризуемость частиц среды. Диэлектрическая проницаемость среды. Теорема Гаусса в диэлектриках. Граничные условия на границе двух диэлектриков.}
+\src{\texttt{video\_11.mp4} (00:12--11:01); поляризуемость, $\varepsilon$, Клаузиус--Моссотти и преломление линий — \extra.}
+
+\begin{essence}
+В диэлектрике нет свободных носителей заряда, но есть связанные заряды, способные смещаться вблизи положения равновесия. Во внешнем поле диэлектрик поляризуется (упругий, ионный или ориентационный механизм), что описывается вектором поляризации $\vec{P}$ — дипольным моментом единицы объёма. На поверхности выступают поляризационные заряды $\sigma_{\text{поляр}}=P_n$, а в объёме $\rho_{\text{поляр}}=-\diver\vec{P}$. Чтобы исключить их из теоремы Гаусса, вводят вектор индукции $\vec{D}=\vec{E}+4\pi\vec{P}$, поток которого определяется только \emph{свободными} зарядами.
+\end{essence}
+
+\subsection*{5.1. Свободные и связанные заряды. Механизмы поляризации}
+В отличие от проводника, в диэлектрике отсутствуют \textbf{свободные заряды}; имеются лишь \textbf{связанные заряды}, не способные перемещаться на большие расстояния \ts{\texttt{video\_11.mp4}, 00:25--00:50}. При внесении диэлектрика во внешнее поле на его противоположных краях появляются нескомпенсированные заряды «$-$» и «$+$» (\textbf{поляризация}) \ts{00:55--01:10}. Лектор выделяет три механизма \ts{01:15--03:10}:
+\begin{enumerate}
+  \item \textbf{Упругая (электронная) поляризация:} у молекулы без поля центры «$+$» и «$-$» совпадают (дипольного момента нет); поле смещает их, индуцируя диполь \ts{01:20--01:55}.
+  \item \textbf{Поляризация ионных кристаллов:} взаимное смещение подрешёток положительных и отрицательных ионов \ts{02:00--02:25}.
+  \item \textbf{Ориентационная поляризация:} у полярных молекул (пример лектора — $\mathrm{HCl}$) собственный дипольный момент есть и без поля, но тепловое движение ориентирует их хаотически; поле частично выстраивает их вдоль $\vec{E}$ \ts{02:30--03:10}.
+\end{enumerate}
+
+\subsection*{5.2. Вектор поляризации $\vec{P}$ и связь с поляризационными зарядами}
+\textbf{Вектор поляризации} — дипольный момент единицы объёма $\Delta V$ \ts{03:20--04:30}:
+\[
+  \vec{P} = \frac{1}{\Delta V}\sum_{i\in\Delta V} \vec{p}_i.
+\]
+Выделим малый косой цилиндрик диэлектрика длиной $l$ и поперечным сечением $S$ (угол между $\vec{P}$ и нормалью $\vec{n}$ к торцу равен $\alpha$) \ts{04:40--06:30}. Его дипольный момент: $P\cdot V = q_{\text{поляр}}\cdot l = \sigma_{\text{поляр}} S l$. Так как объём $V = Sl\cos\alpha$ (где $\cos\alpha$ учитывает наклон поверхности к вектору $\vec{P}$), получаем \textbf{поверхностную плотность связанных зарядов}:
+\[
+  \sigma_{\text{поляр}} = P\cos\alpha = P_n = \vec{P}\cdot\vec{n} \qquad (\text{СГС и СИ}).
+\]
+Если на внешней замкнутой поверхности $S$ объёма $V$ выступил заряд $Q_{\text{пов}} = \oint_S \vec{P}\cdot d\vec{S}$, то из закона сохранения заряда внутри объёма $V$ остался ровно такой же по модулю, но противоположный по знаку \textbf{объёмный поляризационный заряд} \ts{06:40--08:40}:
+\[
+  Q_{\text{поляр}}^{\text{внутр}} = \iiint_V \rho_{\text{поляр}}\,dV = -\oint_S \vec{P}\cdot d\vec{S}
+  = -\iiint_V \diver\vec{P}\,dV
+  \implies \rho_{\text{поляр}} = -\diver\vec{P}.
+\]
+В однородном диэлектрике при однородной поляризации ($\vec{P}=\mathrm{const}$) объёмного заряда нет ($\rho_{\text{поляр}}=0$) \ts{08:25--08:35}.
+
+\subsection*{5.3. Вектор электрической индукции $\vec{D}$ и теорема Гаусса в диэлектриках}
+Разделим полный заряд внутри замкнутой поверхности $S$ на свободный и поляризационный: $Q = Q_{\text{своб}} + Q_{\text{поляр}}$ \ts{08:45--09:40}. Подставим $Q_{\text{поляр}} = -\oint_S \vec{P}\cdot d\vec{S}$ в вакуумную теорему Гаусса (СГС):
+\[
+  \oint_S \vec{E}\cdot d\vec{S} = 4\pi Q_{\text{своб}} - 4\pi\oint_S \vec{P}\cdot d\vec{S}
+  \implies \oint_S (\vec{E}+4\pi\vec{P})\cdot d\vec{S} = 4\pi Q_{\text{своб}}.
+\]
+Вводя \textbf{вектор электрической индукции} $\vec{D}$:
+\[
+  \vec{D} = \vec{E} + 4\pi\vec{P}\;\;(\text{СГС}), \qquad
+  \extra\;\; \vec{D} = \varepsilon_0\vec{E} + \vec{P}\;\;(\text{СИ}),
+\]
+получаем \textbf{теорему Гаусса в диэлектриках} в интегральной и дифференциальной формах \ts{09:30--09:55}:
+\[
+  \oint_S \vec{D}\cdot d\vec{S} = 4\pi Q_{\text{своб}}, \quad \diver\vec{D} = 4\pi\rho_{\text{своб}}\;\;(\text{СГС});
+  \qquad \extra\;\; \oint_S\vec{D}\cdot d\vec{S} = Q_{\text{своб}}, \quad \diver\vec{D} = \rho_{\text{своб}}\;\;(\text{СИ}).
+\]
+
+\subsection*{5.4. Поляризуемость и диэлектрическая проницаемость \extra}
+Для отдельной молекулы в локальном поле: $\vec{p}=\beta\vec{E}_{\text{лок}}$ (СГС, в \texttt{video\_15.mp4} используется буква $\beta$). В линейном изотропном диэлектрике $\vec{P}=\chi\vec{E}$ (СГС) или $\varepsilon_0\chi_{\text{СИ}}\vec{E}$ (СИ), откуда:
+\[
+  \vec{D} = (1+4\pi\chi)\vec{E} = \varepsilon\vec{E}\;\;(\text{СГС}), \qquad
+  \vec{D} = \varepsilon_0(1+\chi_{\text{СИ}})\vec{E} = \varepsilon_0\varepsilon\vec{E}\;\;(\text{СИ}), \qquad
+  \varepsilon = 1+4\pi\chi_{\text{СГС}} = 1+\chi_{\text{СИ}}.
+\]
+Для неполярного изотропного диэлектрика учёт поля сферы Лоренца ($\vec{E}_{\text{лок}}=\vec{E}+\frac{4\pi}{3}\vec{P}$) даёт формулу Клаузиуса--Моссотти: $\frac{\varepsilon-1}{\varepsilon+2}=\frac{4\pi}{3}n\beta$ (СГС); для газов $\varepsilon-1\approx 4\pi n\beta$.
+
+\subsection*{5.5. Граничные условия на границе двух диэлектриков}
+Так как теорема Гаусса для $\vec{D}$ имеет тот же вид, что и в вакууме для $\vec{E}$ (только с $\sigma_{\text{своб}}$), а теорема о циркуляции $\rot\vec{E}=0$ не изменилась \ts{\texttt{video\_11.mp4}, 09:55--11:01}:
+\[
+  D_{1n} - D_{2n} = 4\pi\sigma_{\text{своб}}\;\;(\text{СГС}), \qquad
+  E_{1n} - E_{2n} = 4\pi(\sigma_{\text{своб}}+\sigma_{\text{поляр}}), \qquad
+  E_{1\tau} = E_{2\tau}\;\;(\text{СГС и СИ}).
+\]
+\extra\ В отсутствие свободных зарядов ($\sigma_{\text{своб}}=0$): $D_{1n}=D_{2n}$ ($\varepsilon_1 E_{1n}=\varepsilon_2 E_{2n}$) и $E_{1\tau}=E_{2\tau}$, откуда закон преломления линий: $\frac{\tg\alpha_1}{\tg\alpha_2}=\frac{\varepsilon_1}{\varepsilon_2}$ (при $\varepsilon_2>\varepsilon_1$ линии отклоняются \emph{от нормали}).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  % Polarized dielectric volume (video_11.mp4, 04:40-06:30)
+  \draw[Eblue,thick,fill=SoftBlue] (0,-0.7) rectangle (3.4,0.8);
+  \foreach \y in {-0.3,0.4}{\foreach \x in {0.45,1.25,2.05,2.85}{\draw[Slate,fill=white] (\x,\y) ellipse (0.28 and 0.13);\node[Eblue,font=\tiny] at (\x-0.13,\y){$-$}.\node[Bred,font=\tiny] at (\x+0.13,\y){$+$};}}
+  \draw[->,Bred,very thick] (0.7,-1.05) -- (2.7,-1.05) node[midway,below,note] {$\vec{P}$};
+  \node[Eblue,font=\footnotesize] at (0.2,1.02) {$-\sigma_{\text{поляр}}$};
+  \node[Bred,font=\footnotesize] at (3.2,1.02) {$+\sigma_{\text{поляр}}$};
+  \node[note,Slate] at (1.7,-1.65) {(а) $\sigma_{\text{поляр}}=P_n$, $\rho_{\text{поляр}}=-\diver\vec{P}$};
+  % Refraction
+  \begin{scope}[shift={(5.4,0)}]
+    \fill[SoftBlue] (0,0) rectangle (3.8,1.2);
+    \draw[Slate,very thick] (0,0) -- (3.8,0);
+    \draw[Ggreen,dashed] (1.9,-1.0) -- (1.9,1.1) node[right,font=\tiny] {$\vec{n}$};
+    \draw[Evec,very thick] (1.15,-0.95) -- (1.9,0);
+    \draw[Evec,very thick] (1.9,0) -- (2.65,0.48);
+    \node[font=\tiny,Eblue] at (0.45,0.9) {$\varepsilon_2>\varepsilon_1$};
+    \node[font=\tiny,Slate] at (0.4,-0.8) {$\varepsilon_1$};
+    \node[font=\tiny] at (1.72,-0.45) {$\alpha_1$};
+    \node[font=\tiny] at (2.15,0.35) {$\alpha_2$};
+    \node[note,Slate] at (1.9,-1.65) {(б) Преломление ($\sigma_{\text{своб}}=0$)};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{cheatsheet}
+\textbf{Формулы (СГС):} $\vec{P}=\frac{1}{\Delta V}\sum\vec{p}_i$, $\sigma_{\text{поляр}}=P_n$, $\rho_{\text{поляр}}=-\diver\vec{P}$, $\vec{D}=\vec{E}+4\pi\vec{P}=\varepsilon\vec{E}$, $\diver\vec{D}=4\pi\rho_{\text{своб}}$, $D_{1n}-D_{2n}=4\pi\sigma_{\text{своб}}$, $E_{1\tau}=E_{2\tau}$.
+\begin{enumerate}
+  \item \emph{Почему в однородном поляризованном диэлектрике $\rho_{\text{поляр}}=0$, а на границе заряды есть?} — Внутри концы соседних диполей компенсируются ($\diver\vec{P}=0$), на границе $\vec{P}$ обрывается скачком ($\sigma_{\text{поляр}}=P_n$).
+  \item \emph{Отличается ли $\vec{E}$ от $\vec{E}_0/\varepsilon$ для диэлектрика произвольной формы?} — Да: в общем случае $\rot\vec{D}=4\pi\rot\vec{P}\ne 0$, и формула $\vec{E}=\vec{E}_0/\varepsilon$ верна лишь при однородном заполнении всего поля (или совпадении границ с эквипотенциалами $\vec{E}_0$).
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 6
+% ============================================================================
+\section{Билет №6. Электрическая ёмкость. Конденсаторы. Вычисление ёмкостей плоского, сферического и цилиндрического конденсаторов. Энергия электрического поля и её локализация в пространстве. Объёмная плотность энергии. Взаимная энергия зарядов. Энергия в системе заряженных проводников.}
+\src{\texttt{video\_13.mp4} (00:13--09:50) и \texttt{video\_15.mp4} (00:13--10:20).}
+
+\begin{essence}
+Ёмкость в СГС измеряется в сантиметрах и является геометрическим фактором проводника ($C=q/\varphi$) или конденсатора ($C=q/\Delta\varphi$). Взаимная энергия системы зарядов выводится симметризацией работы их сборки из бесконечности ($\frac{1}{2}\sum q_i\varphi_i$, а для сплошной среды $\frac{1}{2}\int\rho\varphi\,dV$). Переходя к полевому описанию, энергию считают локализованной в самом поле с плотностью $w_{\text{эл}}=\frac{\vec{E}\cdot\vec{D}}{8\pi}$ (СГС), куда автоматически входят и собственные энергии зарядов.
+\end{essence}
+
+\subsection*{6.1. Ёмкость уединённого проводника и конденсаторы}
+\textbf{Уединённый проводник} \ts{\texttt{video\_13.mp4}, 00:20--01:15}: $C = \frac{q}{\varphi}$. Единицы измерения на слайде \ts{01:23}: в СГС — сантиметры ($\text{см}$), в СИ — фарады ($\text{Ф}$), причём
+\[
+  1\text{ Ф} = 9\cdot 10^{11}\text{ см}.
+\]
+\textbf{Пример — шар радиуса $R$ в среде $\varepsilon$} \ts{01:23--03:10}: по теореме Гаусса $4\pi r^2 D = 4\pi q \implies D = \frac{q}{r^2}$, $E = \frac{q}{\varepsilon r^2}$; потенциал $\varphi = \int_R^\infty \frac{q}{\varepsilon r^2}\,dr = \frac{q}{\varepsilon R} \implies C = \varepsilon R$ (СГС) $= 4\pi\varepsilon_0\varepsilon R$ (СИ). Это наглядно показывает, что ёмкость — характерный геометрический размер.
+
+\textbf{Конденсатор} \ts{03:15--04:20}: два проводника с зарядами $+q$ и $-q$ и разностью потенциалов $\Delta\varphi$; ёмкость $C = \frac{q}{\Delta\varphi}$.
+\begin{enumerate}
+  \item \textbf{Плоский конденсатор} (площадь $S$, зазор $d$, заполнение $\varepsilon$, без краевых эффектов) \ts{04:25--06:15}: $D = 4\pi\sigma$, $E = \frac{4\pi\sigma}{\varepsilon}$, $\Delta\varphi = Ed = \frac{4\pi\sigma d}{\varepsilon}$, $q = S\sigma \implies$
+  \[
+    C = \frac{q}{\Delta\varphi} = \frac{\varepsilon S}{4\pi d}\;\;(\text{СГС}) = \frac{\varepsilon_0\varepsilon S}{d}\;\;(\text{СИ}).
+  \]
+  \item \textbf{Сферический конденсатор} (радиусы $R_1<R_2$, среда $\varepsilon$) \ts{06:15--07:15}: $E = \frac{q}{\varepsilon r^2}$, $\Delta\varphi = \int_{R_1}^{R_2}\frac{q}{\varepsilon r^2}\,dr = \frac{R_2-R_1}{R_1 R_2}\frac{q}{\varepsilon} \implies$
+  \[
+    C = \frac{R_1 R_2}{R_2 - R_1}\cdot\varepsilon\;\;(\text{СГС}) = \frac{4\pi\varepsilon_0\varepsilon R_1 R_2}{R_2 - R_1}\;\;(\text{СИ}).
+  \]
+  \item \textbf{Цилиндрический конденсатор} (радиусы $R_1<R_2$, длина $L\gg R_2$, среда $\varepsilon$ — модель \emph{коаксиального кабеля}, важна ёмкость на единицу длины!) \ts{07:20--08:55}: $E = \frac{2q}{\varepsilon L r}$, $\Delta\varphi = \frac{2q}{\varepsilon L}\ln\frac{R_2}{R_1} \implies$ \extra\ явная запись:
+  \[
+    C = \frac{\varepsilon L}{2\ln(R_2/R_1)}\;\;(\text{СГС}), \qquad
+    C_1 = \frac{C}{L} = \frac{\varepsilon}{2\ln(R_2/R_1)}\;\;(\text{СГС}) = \frac{2\pi\varepsilon_0\varepsilon}{\ln(R_2/R_1)}\;\;(\text{СИ}).
+  \]
+\end{enumerate}
+\textbf{Ёмкостные коэффициенты} \ts{08:55--09:50}: если на системе проводников заряды произвольны ($q_1, q_2,\dots, q_N$ — не обязательно $\pm q$), вводят линейную связь через ёмкостные коэффициенты: $q_i = \sum_k C_{ik}\varphi_k$ (или потенциальные $\varphi_i = \sum_k \alpha_{ik}q_k$).
+
+\subsection*{6.2. Взаимная энергия зарядов и энергия системы проводников}
+Для \textbf{двух зарядов} $q_1$ (точка $A$) и $q_2$ (точка $B$) \ts{\texttt{video\_15.mp4}, 00:20--02:11}: работа по принесению $q_2$ из $\infty$ к неподвижному $q_1$ равна $q_2\varphi_B$, наоборот — $q_1\varphi_A$. Симметризуя: $W_{\text{вз}} = \frac{1}{2}(q_1\varphi_A + q_2\varphi_B)$. (Собственные энергии формирования самих $q_1, q_2$ сюда \emph{не} включены.)
+
+Аналогично для \textbf{трёх зарядов} \ts{02:15--04:20} (каждая пара при суммировании работ попадает дважды — снова возникает $1/2$!) и для \textbf{$N$ зарядов} \ts{04:20--05:45}:
+\[
+  W_{\text{вз}} = \frac{1}{2}\sum_{i=1}^N q_i\varphi_i \quad (\varphi_i \text{ — потенциал \emph{остальных} зарядов в точке } i),
+  \qquad W_{\text{вз}} = \frac{1}{2}\iiint_V \rho\varphi\,dV.
+\]
+\extra\ Для системы заряженных проводников ($\varphi|_{S_i}=\varphi_i=\mathrm{const}$): $W = \frac{1}{2}\sum_i q_i\varphi_i$; для конденсатора: $W = \frac{q\Delta\varphi}{2} = \frac{q^2}{2C} = \frac{C(\Delta\varphi)^2}{2}$ (одинаково в СГС и СИ).
+
+\subsection*{6.3. Локализация энергии и объёмная плотность энергии}
+Энергию можно приписать самому электрическому полю (поле — носитель энергии) \ts{\texttt{video\_15.mp4}, 05:50--08:30}:
+\[
+  W_{\text{эл}} = \iiint_V w_{\text{эл}}\,dV, \qquad
+  w_{\text{эл}} = \frac{\vec{E}\cdot\vec{D}}{8\pi} = \frac{\varepsilon E^2}{8\pi} = \frac{D^2}{8\pi\varepsilon}\;\;(\text{СГС})
+  = \frac{\vec{E}\cdot\vec{D}}{2}\;\;(\text{СИ}).
+\]
+\extra\ \emph{Вывод через теорему Остроградского--Гаусса:} $\frac{1}{2}\int\rho_{\text{своб}}\varphi\,dV = \frac{1}{8\pi}\int\varphi\diver\vec{D}\,dV = \frac{1}{8\pi}\oint_S\varphi\vec{D}\cdot d\vec{S} - \frac{1}{8\pi}\int\vec{D}\cdot\nabla\varphi\,dV \to \int_\infty \frac{\vec{E}\cdot\vec{D}}{8\pi}\,dV$ (на сфере $R\to\infty$ поток $\sim R^{-1}\to 0$).
+
+\textbf{Связь $W_{\text{эл}}$ и $W_{\text{вз}}$} \ts{08:35--10:20}: $W_{\text{вз}}=\frac{1}{2}\int\rho\varphi\,dV$ может быть отрицательной (разноимённые заряды), а $W_{\text{эл}}=\int\frac{E^2}{8\pi}\,dV$ всегда положительна! Подставляя $\vec{E}=\vec{E}_1+\vec{E}_2$ для двух зарядов:
+\[
+  W_{\text{эл}} = \underbrace{\iiint\frac{E_1^2}{8\pi}\,dV}_{W_{\text{соб},1}}
+  + \underbrace{\iiint\frac{E_2^2}{8\pi}\,dV}_{W_{\text{соб},2}}
+  + \underbrace{\iiint\frac{\vec{E}_1\cdot\vec{E}_2}{4\pi}\,dV}_{W_{\text{вз}}}.
+\]
+Перекрёстный член точно воспроизводит взаимную энергию (может иметь любой знак), а собственные энергии всегда положительны.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+  % Capacitor geometries (video_13.mp4, 05:33 & 06:56)
+  \draw[fill=SoftBlue,Slate,thick] (0,0.3) rectangle (1.6,1.1);
+  \draw[Slate,ultra thick] (0,1.1) -- (0,0.3);
+  \draw[Slate,ultra thick] (1.6,1.1) -- (1.6,0.3);
+  \node[font=\footnotesize,Bred] at (-0.18,0.7) {$+$};
+  \node[font=\footnotesize,Eblue] at (1.78,0.7) {$-$};
+  \node[font=\footnotesize] at (0.8,0.7) {$\varepsilon$};
+  \draw[<->,Slate,thin] (0,0.08) -- (1.6,0.08) node[midway,below,font=\tiny] {$d$};
+  \draw[<->,Slate,thin] (1.85,0.3) -- (1.85,1.1) node[midway,right,font=\tiny] {$S$};
+  % Spherical
+  \draw[Slate,very thick,fill=SoftBlue] (3.4,0.65) circle (0.75);
+  \draw[Slate,thick,fill=white] (3.4,0.65) circle (0.3);
+  \node[font=\tiny] at (3.4,0.65) {$R_1$};
+  \node[font=\tiny] at (3.92,1.15) {$R_2$};
+  \node[font=\tiny,Eblue] at (3.4,0.12) {$\varepsilon$};
+  \node[note,Slate] at (2.1,-0.55) {(а) Плоский и сферический (\texttt{video\_13.mp4})};
+
+  % Energy superposition (video_15.mp4, 08:20)
+  \begin{scope}[shift={(6.8,0.65)}]
+    \fill[Bred] (-0.9,0.45) circle (2.2pt) node[left,font=\footnotesize] {$q_1$};
+    \fill[Bred] (0.9,0.45) circle (2.2pt) node[right,font=\footnotesize] {$q_2$};
+    \draw[Bred,dashed] (-0.9,0.45) -- (0,-0.45);
+    \draw[Bred,dashed] (0.9,0.45) -- (0,-0.45);
+    \draw[->,Bred,thick] (0,-0.45) -- (0.55,-0.95) node[right,font=\footnotesize] {$\vec{E}_1$};
+    \draw[->,Bred,thick] (0,-0.45) -- (-0.55,-0.95) node[left,font=\footnotesize] {$\vec{E}_2$};
+    \node[note,Slate] at (0,-1.2) {(б) $\vec{E}^2=E_1^2+E_2^2+2\vec{E}_1\cdot\vec{E}_2$ (\texttt{video\_15.mp4})};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{cheatsheet}
+\textbf{Формулы (СГС):} $C_{\text{пл}}=\frac{\varepsilon S}{4\pi d}$, $C_{\text{сф}}=\frac{\varepsilon R_1R_2}{R_2-R_1}$, $C_{\text{цил}}=\frac{\varepsilon L}{2\ln(R_2/R_1)}$, $W_{\text{вз}}=\frac{1}{2}\sum q_i\varphi_i$, $w_{\text{эл}}=\frac{\vec{E}\cdot\vec{D}}{8\pi}$.
+\begin{enumerate}
+  \item \emph{Почему в $W_{\text{эл}}$ всегда знак «$+$», а $W_{\text{вз}}$ может быть отрицательной?} — $W_{\text{эл}}$ содержит также положительные собственные энергии зарядов $W_{\text{соб},1}+W_{\text{соб},2}$, а $W_{\text{вз}}$ отвечает только перекрёстному члену $\frac{1}{4\pi}\int\vec{E}_1\cdot\vec{E}_2\,dV$.
+  \item \emph{Что показывает размерность ёмкости в СГС (сантиметры)?} — Это чисто геометрический размер: например, для уединённого шара в вакууме $C = R$ (в см).
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 7
+% ============================================================================
+\section{Билет №7. Энергия электрического поля в веществе. Энергия диполя во внешнем поле (жесткий и упругий диполи). Силы, действующие на диполь в неоднородном электрическом поле. Энергетический метод вычисления сил (метод виртуальных перемещений), вычисление сил при постоянных зарядах и при постоянных потенциалах.}
+\src{\texttt{video\_15.mp4} (06:15--21:28).}
+
+\begin{essence}
+В произвольной (в том числе нелинейной) среде энергия поля задаётся интегралом $w_{\text{эл}}=\int_0^D\frac{1}{4\pi}\vec{E}\cdot d\vec{D}$. Для жёсткого диполя энергия во внешнем поле равна $-(\vec{p}\cdot\vec{E})$, а для упругого ($\vec{p}=\beta\vec{E}$) — вдвое меньше по модулю, $-\frac{1}{2}(\vec{p}\cdot\vec{E})$, из-за работы по его деформации. В методе виртуальных перемещений критично учитывать \emph{все} силы: при $q=\mathrm{const}$ работает формула $F_x=-(\partial W/\partial x)_q$, а при подключённой батарейке ($\Delta\varphi=\mathrm{const}$) та же формула с минусом даёт неверный знак, пока не учтена работа батарейки $\delta A_{\text{бат}}=dW+\delta A_{\text{мех}}$.
+\end{essence}
+
+\subsection*{7.1. Энергия электрического поля в веществе}
+При постепенном переносе зарядов $dq$ (накачке поля от $0$ до $\vec{D}$) элементарная работа в единице объёма даёт общую формулу со слайда \ts{\texttt{video\_15.mp4}, 06:15--08:00}:
+\[
+  w_{\text{эл}} = \int_0^D \frac{1}{4\pi}\vec{E}\cdot d\vec{D}\;\;(\text{СГС})
+  = \int_0^D \vec{E}\cdot d\vec{D}\;\;(\text{СИ}).
+\]
+Для линейного изотропного диэлектрика ($\vec{D}=\varepsilon\vec{E}$): $w_{\text{эл}} = \frac{\vec{E}\cdot\vec{D}}{8\pi} = \frac{\varepsilon E^2}{8\pi} = \frac{D^2}{8\pi\varepsilon}$ (СГС).
+
+\subsection*{7.2. Энергия и сила для жёсткого и упругого диполей}
+Пусть диполь с зарядами $-q$ (точка $A$) и $+q$ (точка $B$, вектор $\vec{l}$ от $A$ к $B$) помещён во внешнее поле $\vec{E}$ \ts{10:20--13:50}:
+\begin{enumerate}
+  \item \textbf{Жёсткий диполь} ($l=\mathrm{const}$, нет работы по изменению дипольного момента) \ts{10:25--12:25}:
+  \[
+    W = q\varphi_B - q\varphi_A = q(\varphi_B-\varphi_A) = -q(\vec{E}\cdot\vec{l}) = -(\vec{p}\cdot\vec{E}).
+  \]
+  Сила, действующая на диполь в неоднородном поле:
+  \[
+    \vec{F} = -\nabla W = +\nabla(\vec{p}\cdot\vec{E}) \qquad (\text{в СГС и СИ}).
+  \]
+  \item \textbf{Упругий диполь} (линейный «закон Гука»: $\vec{p}\sim\vec{E}$, т.\,е.\ $\vec{p}=\beta\vec{E}$, где $\beta$ — поляризуемость) \ts{12:30--13:45}: наращиваем поле от $0$ до $\vec{E}$:
+  \[
+    W = -\int_0^{\vec{E}} \vec{p}\cdot d\vec{E} = -\int_0^{\vec{E}} \beta\vec{E}\,d\vec{E}
+    = -\frac{1}{2}\beta E^2 = -\frac{1}{2}(\vec{p}\cdot\vec{E}).
+  \]
+  (Множитель $1/2$ возникает из-за затрат работы на деформацию самого диполя — изменение энергии взаимодействия зарядов внутри него.) \extra\ Сила на упругий диполь: $\vec{F}=-\nabla W = \frac{1}{2}\beta\nabla(E^2) = (\vec{p}\cdot\nabla)\vec{E}$ (всегда втягивает в область сильного поля).
+\end{enumerate}
+
+\subsection*{7.3. Энергетический метод вычисления сил (метод виртуальных перемещений)}
+Рецепт лектора \ts{\texttt{video\_15.mp4}, 13:55--15:25}: (1) зафиксировать параметр ($\varphi$ или $q$); (2) дать малое перемещение $dx$; (3) найти механическую работу $\delta A$ и разделить на $dx$. Формула $\delta A = -dW$ верна \emph{только} если действуют исключительно электростатические силы!
+
+\textbf{Пример 1: диэлектрик втягивается в отключённый конденсатор ($q = \mathrm{const}$)} \ts{15:30--17:45}. Диэлектрик стремится втянуться из области слабого краевого поля в область сильного внутреннего поля (координата $x$ растёт при вдвигании, $dC/dx>0$). Энергия $W_{\text{эл}} = \frac{q^2}{2C(x)}$, сторонних сил нет:
+\[
+  F_x = -\left(\frac{\partial W_{\text{эл}}}{\partial x}\right)_q = +\frac{q^2}{2C^2}\frac{dC}{dx} > 0
+\]
+— действительно, диэлектрик \emph{втягивается}!
+
+\textbf{Пример 2: конденсатор подключён к батарейке ($\Delta\varphi = \mathrm{const}$)} \ts{17:50--21:20}. Лектор специально показывает \textbf{типичную ошибку}: подстановка $W_{\text{эл}}=\frac{C(x)(\Delta\varphi)^2}{2}$ в $F_x=-\left(\frac{\partial W_{\text{эл}}}{\partial x}\right)_{\Delta\varphi}$ даёт $-\frac{(\Delta\varphi)^2}{2}\frac{dC}{dx} < 0$ — \emph{противоречие!} (На слайде `18:45` эта формула перечёркнута красным крестом.) Причина: при движении диэлектрика меняется $C$, через батарейку течёт заряд $dq = \Delta\varphi\,dC$, и нужно учесть работу батарейки:
+\[
+  \delta A_{\text{бат}} = dW_{\text{эл}} + \delta A_{\text{мех}}, \qquad
+  \delta A_{\text{бат}} = \mathcal{E}\,dq = (\Delta\varphi)^2\,dC, \qquad
+  dW_{\text{эл}} = \frac{(\Delta\varphi)^2}{2}\,dC.
+\]
+Отсюда правильный результат:
+\[
+  \delta A_{\text{мех}} = (\Delta\varphi)^2\,dC - \frac{(\Delta\varphi)^2}{2}\,dC = +\frac{(\Delta\varphi)^2}{2}\,dC
+  \implies F_x = +\left(\frac{\partial W_{\text{эл}}}{\partial x}\right)_{\Delta\varphi} = +\frac{(\Delta\varphi)^2}{2}\frac{dC}{dx} > 0.
+\]
+Сила снова положительна и втягивает диэлектрик внутрь (совпадая с формулой при $q=\mathrm{const}$)!
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+  % Left: dipole energy (video_15.mp4, 10:25)
+  \draw[Evec] (-0.3,0.9) -- (3.0,0.4);
+  \draw[Evec] (-0.3,0.2) -- (3.0,0.0);
+  \draw[Evec] (-0.3,-0.5) -- (3.0,-0.4);
+  \fill[Bred] (0.9,-0.15) circle (2.2pt) node[below,font=\tiny] {$A\;(-q)$};
+  \fill[Bred] (2.1,0.55) circle (2.2pt) node[above,font=\tiny] {$B\;(+q)$};
+  \draw[->,Bred,very thick] (0.95,-0.12) -- (2.05,0.52) node[midway,above left,font=\footnotesize] {$\vec{l}$};
+  \node[note,Slate] at (1.4,-1.1) {(а) $W_{\text{ж}}=-\vec{p}\cdot\vec{E}$, $W_{\text{упр}}=-\frac{1}{2}\vec{p}\cdot\vec{E}$};
+
+  % Right: dielectric pulled into capacitor at U=const (video_15.mp4, 18:45)
+  \begin{scope}[shift={(5.4,0)}]
+    \draw[Slate,ultra thick] (0,0.6) -- (2.6,0.6);
+    \draw[Slate,ultra thick] (0,-0.6) -- (2.6,-0.6);
+    \draw[Slate,thick] (0,0.6) -- (-0.45,0.6) -- (-0.45,0.12);
+    \draw[Slate,thick] (0,-0.6) -- (-0.45,-0.6) -- (-0.45,-0.12);
+    \draw[Slate,thick] (-0.65,0.12) -- (-0.25,0.12);
+    \draw[Slate,ultra thick] (-0.55,-0.12) -- (-0.35,-0.12);
+    \node[left,font=\tiny] at (-0.62,0) {$\mathcal{E}$};
+    \draw[Oorange,thick,fill=SoftAmber] (1.35,-0.52) rectangle (3.5,0.52);
+    \draw[->,Bred,very thick] (1.35,0) -- (0.55,0) node[above,font=\footnotesize] {$\vec{F}$};
+    \draw[axis] (3.4,-0.82) -- (0.1,-0.82) node[left,font=\tiny] {$x$};
+    \node[note,Slate] at (1.5,-1.1) {(б) $\Delta\varphi=\mathrm{const}$: $\delta A_{\text{бат}}=dW+\delta A_{\text{мех}}$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{cheatsheet}
+\textbf{Формулы (СГС):} $w_{\text{эл}}=\int_0^D\frac{1}{4\pi}\vec{E}\cdot d\vec{D}$; $W_{\text{ж}}=-(\vec{p}\cdot\vec{E})$; $W_{\text{упр}}=-\frac{1}{2}(\vec{p}\cdot\vec{E})$; $\vec{F}=\nabla(\vec{p}\cdot\vec{E})$; $F_x=-\left(\frac{\partial W}{\partial x}\right)_q=+\left(\frac{\partial W}{\partial x}\right)_{\Delta\varphi}$.
+\begin{enumerate}
+  \item \emph{Почему в примере с батарейкой нельзя просто написать $F_x=-(\partial W/\partial x)_{\Delta\varphi}$?} — Эта формула предполагает отсутствие сторонних сил, но при изменении $C$ через батарейку протекает заряд $dq=\Delta\varphi\,dC$ и совершается работа $\delta A_{\text{бат}}=2\,dW_{\text{эл}}$.
+  \item \emph{Что физически вызывает втягивание диэлектрика в плоский конденсатор?} — Неоднородное краевое поле: диполи втягиваются в область более сильного поля.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 8
+% ============================================================================
+\section{Билет №8. Постоянный ток. Сила тока, объёмная и поверхностная плотности тока. Закон Ома в интегральной и локальной формах. Уравнение непрерывности заряда. Закон Джоуля–Ленца в интегральной и локальной формах. Токи в неограниченных средах.}
+\src{\texttt{video\_17.mp4} (00:12--08:45, 14:45--24:30); поверхностная плотность тока — \extra.}
+
+\begin{essence}
+Плотность тока $\vec{j}=qn\vec{v}$ задаёт локальную связь с полем по закону Ома $\vec{j}=\lambda\vec{E}$ (лектор обозначает проводимость буквой $\lambda$). Уравнение непрерывности $\partial\rho/\partial t + \diver\vec{j}=0$ для постоянного тока даёт $\diver\vec{j}=0$, откуда внутри однородного проводника объёмный заряд равен нулю. Тепловая мощность потерь находится из равенства теряемой и вкачиваемой полем мощностей ($\vec{j}\cdot\vec{E}$ в единице объёма). В однородной неограниченной среде сопротивление между электродами сводится к их взаимной ёмкости: $R=\frac{\varepsilon}{4\pi\lambda C}$ (СГС).
+\end{essence}
+
+\subsection*{8.1. Сила тока, объёмная и поверхностная плотности тока}
+Обозначения лектора \ts{\texttt{video\_17.mp4}, 00:25--02:05, 15:25--16:20}: \textbf{объёмная плотность тока} — вектор в направлении движения заряда,
+\[
+  j = \frac{dq}{dt\cdot dS}, \qquad \vec{j} = qn\vec{v} \quad (\vec{v}\text{ — средняя дрейфовая скорость}).
+\]
+\textbf{Сила тока} через поверхность $S$: $I = \iint_S \vec{j}\cdot d\vec{S} = \frac{dQ}{dt}$. \extra\ \textbf{Поверхностная плотность тока $\vec{i}$}: ток через единицу длины линии, перпендикулярной току на поверхности (для тонкого слоя толщины $h$: $\vec{i}=\vec{j}h$, $I=\int_L i_\perp\,dl$).
+
+\subsection*{8.2. Закон Ома в локальной и интегральной формах}
+В обозначениях слайда \ts{\texttt{video\_17.mp4}, 02:05--03:15} ($\lambda$ — удельная проводимость, $\rho = \lambda^{-1}$ — удельное сопротивление):
+\[
+  \vec{j} = \lambda\cdot\vec{E} \quad (\text{локальная форма}), \qquad
+  U = I\cdot R \quad (\text{интегральная форма}), \qquad
+  R = \frac{\Delta l}{\Delta S}\cdot\lambda^{-1} = \rho\frac{\Delta l}{\Delta S}.
+\]
+(Действительно: $\underbrace{E\Delta l}_{U} = \underbrace{j\Delta S}_{I}\cdot\underbrace{\frac{\Delta l}{\Delta S}\lambda^{-1}}_{R}$. В СГС $[\lambda]=\text{с}^{-1}$, в СИ $[\lambda]=\text{См/м}$.)
+
+\subsection*{8.3. Уравнение непрерывности и свойства постоянного тока}
+Из экспериментального закона сохранения заряда (заряд внутри замкнутой поверхности $S$ меняется только за счёт потока тока через $S$) \ts{03:20--05:00}:
+\[
+  \oint_S \vec{j}\cdot d\vec{S} = -\frac{dQ_{\text{внутр}}}{dt}
+  \implies \frac{\partial\rho}{\partial t} + \diver\vec{j} = 0
+\]
+*(на слайде \texttt{video\_17.mp4} 04:10 лектор записывает плотность заряда буквой $q$ вместо $\rho$, оговаривая её смысл).* Отсюда два свойства постоянного тока \ts{05:05--08:45}:
+\begin{enumerate}
+  \item \textbf{Стационарность:} $\partial\rho/\partial t = 0 \implies \diver\vec{j}=0$; заряды уже распределились, поле постоянно ($\vec{E}=\mathrm{const}$).
+  \item \textbf{В однородном проводнике ($\lambda=\mathrm{const}$) нет объёмного заряда:} $0 = -\diver\vec{j} = -\diver(\lambda\vec{E}) = -\lambda\diver\vec{E} = -4\pi\lambda\rho_{\text{объёмн}} \implies \rho_{\text{объёмн}} = 0$. (На \emph{поверхности} проводника $\lambda$ меняется скачком, поэтому там поверхностные заряды быть \emph{могут}!)
+\end{enumerate}
+
+\subsection*{8.4. Закон Джоуля--Ленца (баланс мощностей)}
+В установившемся режиме ($\vec{v}=\mathrm{const}$) средняя энергия, \emph{приобретаемая} носителем от поля, в точности равна энергии, \emph{теряемой} при столкновениях (переходящей в тепло) \ts{16:25--17:30}. Поэтому мощность тепловых потерь в объёме $V$ ($nV$ носителей) \ts{17:30--19:15}:
+\[
+  P_{\text{потерь}} = nV\,(\vec{v}\cdot\vec{F}) = nVq\,(\vec{v}\cdot\vec{E}) = (\vec{j}\cdot\vec{E})\,V.
+\]
+Отсюда \textbf{локальная} (объёмная плотность потерь) и \textbf{интегральная} формы (подставляя $V=Sl$, $jS=I$, $El=U$):
+\[
+  p_{\text{потерь}} = \vec{j}\cdot\vec{E} = \lambda E^2 = \frac{j^2}{\lambda}, \qquad
+  P_{\text{потерь}} = U\cdot I = I^2 R = \frac{U^2}{R}.
+\]
+
+\subsection*{8.5. Токи в неограниченных средах (пример с опорами ЛЭП)}
+Пусть два хороших проводника (электрода $A$ и $B$, разность потенциалов $U$) помещены в однородную слабопроводящую среду с параметрами $\varepsilon$ и $\lambda$ \ts{\texttt{video\_17.mp4}, 19:15--24:30}. Окружим электрод $A$ замкнутой поверхностью $S$. Поскольку $\lambda$ и $\varepsilon$ постоянны (СГС):
+\[
+  I = \oint_S j_n\,dS = \oint_S \lambda\vec{E}\cdot d\vec{S}
+  = \frac{\lambda}{\varepsilon}\oint_S D_n\,dS
+  = \frac{\lambda}{\varepsilon}\cdot 4\pi q = \frac{4\pi\lambda}{\varepsilon}\cdot CU,
+\]
+где $C=q/U$ — ёмкость системы электродов в среде $\varepsilon$. Сравнивая с $I=U/R$, получаем:
+\[
+  R = \frac{\varepsilon}{4\pi\lambda C}\;\;(\text{СГС}) \qquad
+  \left(\text{СИ: } R = \frac{\varepsilon_0\varepsilon}{\lambda C}\right).
+\]
+\emph{Физический вывод и пример лектора} \ts{22:45--24:30}: если разнести электроды $A$ и $B$ далеко друг от друга (например, две \textbf{опоры ЛЭП}, вкопанные в грунт), ёмкость $C$ определяется только геометрией самих электродов и перестаёт зависеть от расстояния между ними — сопротивление заземления становится постоянным! (Для сферы радиуса $R_0$: $C=\varepsilon R_0 \implies R = \frac{1}{4\pi\lambda R_0}$.)
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  % Left: homogeneous conductor with S & j (video_17.mp4, 02:05)
+  \draw[Slate,thick,fill=SoftGray] (0,-0.48) rectangle (3.6,0.48);
+  \draw[->,Bred,very thick] (0.5,0) -- (1.7,0) node[above,note] {$\vec{j}=\lambda\vec{E}$};
+  \draw[Eblue,dashed] (2.4,-0.48) -- (2.4,0.48);
+  \node[font=\footnotesize] at (2.4,-0.7) {$S$};
+  \node[note,Slate] at (1.8,-1.15) {(а) $\diver\vec{j}=0 \implies \rho_{\text{объёмн}}=0$};
+
+  % Right: two electrodes A & B in unbounded medium (video_17.mp4, 20:50)
+  \begin{scope}[shift={(5.8,0)}]
+    \fill[SoftAmber] (-0.3,-0.85) rectangle (3.8,0.95);
+    \draw[Slate,thick,fill=SoftGray] plot[smooth cycle,tension=0.8] coordinates {(0.4,0.2) (0.9,0.5) (1.2,0.0) (0.7,-0.4)};
+    \draw[Slate,thick,fill=SoftGray] plot[smooth cycle,tension=0.8] coordinates {(2.3,0.15) (2.9,0.45) (3.2,-0.1) (2.6,-0.45)};
+    \draw[Bred,dashed,thick] (0.8,0.05) circle (0.78);
+    \node[font=\footnotesize] at (0.75,0.05) {$A$};
+    \node[font=\footnotesize] at (2.75,0.02) {$B$};
+    \node[Bred,font=\footnotesize] at (0.15,0.68) {$S$};
+    \draw[->,Eblue,thin] (1.22,0.15) -- (2.28,0.12) node[midway,above,font=\tiny] {$I$};
+    \node[font=\footnotesize,Slate] at (1.8,0.75) {$\varepsilon,\,\lambda$};
+    \node[note,Slate] at (1.75,-1.15) {(б) $R=\frac{\varepsilon}{4\pi\lambda C}$ (\texttt{video\_17.mp4}, 20:50)};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{cheatsheet}
+\textbf{Формулы (СГС):} $\vec{j}=qn\vec{v}=\lambda\vec{E}$, $R=\frac{\Delta l}{\lambda\Delta S}$, $\frac{\partial\rho}{\partial t}+\diver\vec{j}=0$, $p_{\text{потерь}}=\vec{j}\cdot\vec{E}$, $P=UI$, $R=\frac{\varepsilon}{4\pi\lambda C}$.
+\begin{enumerate}
+  \item \emph{Почему на поверхности проводника с постоянным током заряд может быть, а внутри — нет?} — Цепочка $\diver(\lambda\vec{E})=\lambda\diver\vec{E}$ законна только при $\lambda=\mathrm{const}$; на границе $\lambda$ испытывает скачок.
+  \item \emph{Почему в формуле $R=\frac{\varepsilon}{4\pi\lambda C}$ сопротивление фактически не зависит от $\varepsilon$?} — Потому что $C\propto\varepsilon$, и диэлектрическая проницаемость $\varepsilon$ сокращается!
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 9
+% ============================================================================
+\section{Билет №9. Постоянный ток в замкнутых электрических цепях. Электродвижущая сила. Закон Ома для участка цепи. Правила Кирхгофа. Работа и мощность постоянного тока.}
+\src{\texttt{video\_17.mp4} (08:45--14:45); КПД и согласование нагрузки — \extra.}
+
+\begin{essence}
+Одно лишь электростатическое поле не может поддерживать постоянный ток в замкнутом контуре, так как его циркуляция равна нулю. Поэтому в цепи обязательно присутствуют неэлектростатические \emph{сторонние силы} (образно — «маленькие человечки» внутри батарейки или вихревая индукция), работа которых на единичный заряд называется ЭДС $\mathcal{E}$. Закон Ома для участка с ЭДС даёт правила Кирхгофа для любых разветвлённых цепей.
+\end{essence}
+
+\subsection*{9.1. Сторонние силы и электродвижущая сила (ЭДС)}
+В цепи постоянного тока полное электрическое поле, входящее в закон Ома $\vec{j}=\lambda\vec{E}^{\text{полн}}$, должно иметь ненулевую циркуляцию: $\oint_L\vec{E}^{\text{полн}}\cdot d\vec{l}\neq 0$ \ts{\texttt{video\_17.mp4}, 08:45--09:55}. Разбиваем его на две части \ts{09:55--11:25}:
+\[
+  \vec{E}^{\text{полн}} = \vec{E}^{\text{эл.стат}} + \vec{E}^{\text{стор}}, \qquad
+  \oint_L \vec{E}^{\text{эл.стат}}\cdot d\vec{l} = 0, \qquad
+  \mathcal{E} = \oint_L \vec{E}^{\text{стор}}\cdot d\vec{l} \neq 0.
+\]
+*(На слайде 10:25 у лектора опечатка `=0` на общей сумме, но устно он прямо подчёркивает, что $\oint\vec{E}^{\text{полн}}\cdot d\vec{l}\ne 0$.)* Сторонние силы могут быть сосредоточены \emph{локально} (химические реакции в батарейке) либо распределены \emph{по всему контуру} (ЭДС индукции) \ts{10:30--11:10}.
+
+\subsection*{9.2. Закон Ома для участка цепи и правила Кирхгофа}
+Выделим произвольный участок $AB$ разветвлённой цепи и проинтегрируем вдоль него $\vec{E}^{\text{полн}}\cdot d\vec{l} = \frac{\vec{j}\cdot d\vec{l}}{\lambda}$ (при постоянном токе $j=I/S$) \ts{12:15--13:35}:
+\[
+  \underbrace{\int_A^B \vec{E}^{\text{эл.стат}}\cdot d\vec{l}}_{\varphi_A - \varphi_B}
+  + \underbrace{\int_A^B \vec{E}^{\text{стор}}\cdot d\vec{l}}_{\mathcal{E}_{AB}}
+  = I\cdot\underbrace{\int_A^B \frac{dl}{\lambda\cdot S}}_{R_{AB}}
+  \implies \varphi_A - \varphi_B + \mathcal{E}_{AB} = I R_{AB}.
+\]
+Отсюда следуют два \textbf{правила Кирхгофа} \ts{13:35--14:45}:
+\begin{enumerate}
+  \item \textbf{Второе правило (для замкнутого контура):} при $A\equiv B$ разность потенциалов $\varphi_A-\varphi_B=0$, и мы получаем:
+  \[
+    \sum_m \mathcal{E}_m = \sum_k I_k R_k
+  \]
+  (с учётом выбранного направления обхода контура). В частности, для простейшей цепи с источником $(\mathcal{E},r)$ и нагрузкой $R$: $I = \frac{\mathcal{E}}{R+r}$.
+  \item \textbf{Первое правило (для узла):} в стационарном режиме заряд в узле не накапливается, поэтому по закону сохранения заряда:
+  \[
+    \sum_k I_k = 0
+  \]
+  (алгебраическая сумма токов, сходящихся в узле, равна нулю).
+\end{enumerate}
+
+\subsection*{9.3. Работа и мощность постоянного тока \extra}
+Для источника $(\mathcal{E},r)$ и нагрузки $R$: полная мощность сторонних сил $P_{\text{ст}} = I\mathcal{E} = \frac{\mathcal{E}^2}{R+r}$, полезная мощность на нагрузке $P_{\text{пол}} = I^2 R = \frac{\mathcal{E}^2 R}{(R+r)^2}$, потери внутри источника $P_{\text{вн}} = I^2 r$, КПД $\eta = \frac{R}{R+r}$. Максимум полезной мощности достигается при согласованной нагрузке $R=r$: $P_{\max}=\frac{\mathcal{E}^2}{4r}$ (при этом $\eta=50\%$).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+  % Branch node / loop (video_17.mp4, 12:30)
+  \draw[Slate,thick] (0,0) -- (0.8,0.8) -- (2.0,0.8) -- (2.8,0) -- (2.0,-0.8) -- (0.8,-0.8) -- cycle;
+  \draw[Slate,thick] (0.8,0.8) -- (0.3,1.35);
+  \draw[Slate,thick] (2.0,0.8) -- (2.5,1.35);
+  \draw[Slate,thick] (0,0) -- (-0.65,0);
+  \draw[Slate,thick] (2.8,0) -- (3.45,0);
+  \draw[Bred,ultra thick] (0.8,0.8) -- (2.0,0.8);
+  \fill[Bred] (0.8,0.8) circle (2pt) node[above left,font=\footnotesize] {$A$};
+  \fill[Bred] (2.0,0.8) circle (2pt) node[above right,font=\footnotesize] {$B$};
+  \draw[->,Bred,thick] (1.1,1.02) -- (1.7,1.02) node[midway,above,font=\tiny] {$I$};
+  \node[note,Slate] at (1.4,-1.25) {(а) Участок $AB$ и замкнутый контур (\texttt{video\_17.mp4})};
+
+  \begin{scope}[shift={(6.2,-0.8)}]
+    \draw[axis] (0,0) -- (3.8,0) node[right,note] {$R/r$};
+    \draw[axis] (0,0) -- (0,2.0) node[above,note] {$P/P_{\max},\,\eta$};
+    \draw[gray,dashed] (1,0) -- (1,1.7);
+    \draw[Bred,very thick,domain=0:3.5,samples=50] plot (\x,{1.7*4*\x/((\x+1)*(\x+1))});
+    \draw[Eblue,thick,dashed,domain=0:3.5,samples=50] plot (\x,{1.7*\x/(\x+1)});
+    \node[below,font=\tiny] at (1,0) {$1$};
+    \node[Bred,font=\tiny] at (2.0,1.55) {$P_{\text{пол}}$};
+    \node[Eblue,font=\tiny] at (3.0,1.1) {$\eta$};
+    \node[note,Slate] at (1.9,-0.45) {(б) Максимум мощности при $R=r$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{cheatsheet}
+\textbf{Формулы:} $\vec{E}^{\text{полн}}=\vec{E}^{\text{эл.стат}}+\vec{E}^{\text{стор}}$, $\mathcal{E}_{AB}=\int_A^B\vec{E}^{\text{стор}}\cdot d\vec{l}$, $\varphi_A-\varphi_B+\mathcal{E}_{AB}=IR_{AB}$, $\sum I_k=0$, $\sum\mathcal{E}_m=\sum I_k R_k$.
+\begin{enumerate}
+  \item \emph{В чём смысл того, что в законе Ома $\vec{j}=\lambda\vec{E}^{\text{полн}}$ стоит именно полное поле?} — Внутри батарейки $\vec{E}^{\text{эл.стат}}$ направлено от «$+$» к «$-$» (против тока!), и лишь более сильное $\vec{E}^{\text{стор}}$ проталкивает заряд от «$-$» к «$+$».
+  \item \emph{Может ли напряжение на клеммах источника превышать $\mathcal{E}$?} — Да, при зарядке источника обратным током: $U = \mathcal{E}+Ir$.
+\end{enumerate}
+\end{cheatsheet}
+
+\end{document}

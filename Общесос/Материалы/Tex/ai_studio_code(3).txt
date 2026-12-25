@@ -1,0 +1,532 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage[a4paper,left=1.7cm,right=1.7cm,top=1.8cm,bottom=1.8cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist{nosep,topsep=2pt,leftmargin=1.5em}
+
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{booktabs,array}
+
+\usepackage{xcolor}
+\definecolor{Eblue}{HTML}{1D4ED8}
+\definecolor{Bred}{HTML}{DC2626}
+\definecolor{Ggreen}{HTML}{15803D}
+\definecolor{Oorange}{HTML}{C2410C}
+\definecolor{Slate}{HTML}{334155}
+\definecolor{SoftBlue}{HTML}{EFF6FF}
+\definecolor{SoftGreen}{HTML}{F0FDF4}
+\definecolor{SoftRed}{HTML}{FEF2F2}
+\definecolor{SoftAmber}{HTML}{FFFBEB}
+\definecolor{SoftGray}{HTML}{F1F5F9}
+
+\usepackage[most]{tcolorbox}
+\newtcolorbox{essence}{
+  colback=SoftBlue, colframe=Eblue, boxrule=0.7pt, arc=2.5pt,
+  left=7pt, right=7pt, top=4pt, bottom=4pt,
+  title={\textbf{Физическая суть}}, fonttitle=\footnotesize\bfseries,
+  coltitle=white, colbacktitle=Eblue, breakable
+}
+\newtcolorbox{cheatsheet}{
+  colback=SoftAmber, colframe=Oorange, boxrule=0.7pt, arc=2.5pt,
+  left=7pt, right=7pt, top=4pt, bottom=4pt,
+  title={\textbf{Шпаргалка и «коварные вопросы» экзаменатора}},
+  fonttitle=\footnotesize\bfseries, coltitle=white, colbacktitle=Oorange, breakable
+}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,calc}
+\tikzset{
+  >=Stealth,
+  Evec/.style={->,thick,Eblue},
+  Bvec/.style={->,thick,Bred},
+  Gline/.style={Ggreen,thick},
+  axis/.style={->,Slate,thin},
+  note/.style={font=\footnotesize}
+}
+
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\rot}{\operatorname{rot}}
+\newcommand{\grad}{\operatorname{grad}}
+\newcommand{\tg}{\operatorname{tg}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\extra}{\textbf{\footnotesize\color{Slate}[Дополнено вне лекции]}}
+\newcommand{\ts}[1]{{\footnotesize\color{Slate}(#1)}}
+\newcommand{\src}[1]{\noindent{\footnotesize\color{Slate}\textit{Видео:} #1}\par\vspace{3pt}}
+
+\title{\textbf{Экзаменационные билеты по курсу\\«Электричество и магнетизм» (2025/26 уч.\,г.)}\\[4pt]
+\large Часть 4: Билеты №21--30 (по реальным видеозаписям МФТИ)}
+\author{Лекторы: Л.\,М.\,Колдунов (видео 41--43, 61--65), А.\,В.\,Гавриков (видео 53, 67--71)}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\clearpage
+
+% ============================================================================
+% БИЛЕТ 21
+% ============================================================================
+\section{Билет №21. Магнитное действие переменного электрического поля. Ток смещения.}
+\src{\texttt{video\_41.mp4} (00:12--15:20; лектор Л.\,М.\,Колдунов).}
+
+\begin{essence}
+До Максвелла стационарная теорема о циркуляции $\rot\vec{H}=\frac{4\pi}{c}\vec{j}_{\text{out}}$ приводила к двум противоречиям в переменных полях: математическому (нарушалось уравнение непрерывности) и геометрическому (разный результат для двух поверхностей при зарядке конденсатора). Добавка тока смещения $\vec{j}_{\text{см}}=\frac{1}{4\pi}\frac{\partial\vec{D}}{\partial t}$ снимает оба противоречия и утверждает, что переменное электрическое поле порождает вихревое магнитное поле.
+\end{essence}
+
+\subsection*{21.1. Два противоречия и введение тока смещения}
+До введения тока смещения имелись четыре уравнения ($\diver\vec{D}=4\pi\rho_{\text{out}}$, $\diver\vec{B}=0$, $\rot\vec{E}=-\frac{1}{c}\dot{\vec{B}}$, $\rot\vec{H}=\frac{4\pi}{c}\vec{j}_{\text{out}}$) и закон сохранения свободного заряда $\diver\vec{j}_{\text{out}}+\dot{\rho}_{\text{out}}=0$ \ts{\texttt{video\_41.mp4}, 00:30--01:55}:
+\begin{enumerate}
+  \item \textbf{Математическое противоречие} \ts{02:00--03:00}: $\diver(\rot\vec{H})\equiv 0$, откуда $\diver\vec{j}_{\text{out}}=0$, но при $\dot{\rho}_{\text{out}}\ne 0$ уравнение непрерывности требует $\diver\vec{j}_{\text{out}}=-\dot{\rho}_{\text{out}}\ne 0$.
+  \item \textbf{Геометрическое противоречие} \ts{03:05--04:50}: при зарядке круглого плоского конденсатора током $I$ циркуляция $\oint\vec{H}\cdot d\vec{l}$ по окружности вокруг провода даёт $\frac{4\pi}{c}I$ для плоского кружка (пересекаемого проводом), и $0$ — для поверхности, проходящей через зазор конденсатора!
+\end{enumerate}
+\textbf{Добавка Максвелла} \ts{05:00--10:25}: вводится слагаемое $\frac{1}{c}\frac{\partial\vec{D}}{\partial t}$:
+\[
+  \rot\vec{H} = \frac{4\pi}{c}\!\left(\vec{j}_{\text{out}} + \vec{j}_{\text{см}}\right), \qquad
+  \vec{j}_{\text{см}} = \frac{1}{4\pi}\frac{\partial\vec{D}}{\partial t}\;\;(\text{СГС})
+  = \frac{\partial\vec{D}}{\partial t}\;\;(\text{СИ}).
+\]
+\emph{Проверка 1:} беря дивергенцию (переставляя $\diver$ и $\partial_t$ и подставляя $\diver\vec{D}=4\pi\rho_{\text{out}}$), получаем $0 = \frac{4\pi}{c}(\diver\vec{j}_{\text{out}}+\dot{\rho}_{\text{out}})$ — закон сохранения заряда восстановлен! \emph{Проверка 2:} для поверхности через зазор (вдали от краёв $\vec{D}_{\text{вне}}=0$): $\frac{1}{c}\frac{d}{dt}\oint_S\vec{D}\cdot d\vec{S} = \frac{4\pi}{c}\dot{q} = \frac{4\pi}{c}I$ — оба способа дают $H=\frac{2I}{cR}$!
+
+\subsection*{21.2. Два примера лектора (круглый конденсатор радиуса $R$)}
+\begin{enumerate}
+  \item \textbf{Пробой в центре (плазменный шнур с током $I$)} \ts{10:35--14:05}: для кружка радиуса $r<R$ внутри зазора $D=4\pi\sigma = \frac{4q}{R^2}$, причём $\dot{q}=-I$ (разрядка!):
+  \[
+    H\cdot 2\pi r = \frac{4\pi}{c}I + \frac{4\pi}{c}\dot{q}\frac{r^2}{R^2}
+    = \frac{4\pi}{c}I\left(1-\frac{r^2}{R^2}\right)
+    \implies H(r) = \frac{2I}{cr}\left(1-\frac{r^2}{R^2}\right)\;\;(\text{СГС}).
+  \]
+  \item \textbf{Однородная утечка (проводящая среда, $\vec{j}=\mathrm{const}$)} \ts{14:10--15:15}: ток проводимости через кружок $j\pi r^2 = I\frac{r^2}{R^2}$, ток смещения $-I\frac{r^2}{R^2}$ — они точно компенсируются, и $H(r)\equiv 0$!
+\end{enumerate}
+
+\begin{cheatsheet}
+\textbf{Формулы (СГС):} $\vec{j}_{\text{см}}=\frac{1}{4\pi}\dot{\vec{D}}$, $\rot\vec{H}=\frac{4\pi}{c}\vec{j}_{\text{out}}+\frac{1}{c}\dot{\vec{D}}$; пробой $H(r)=\frac{2I}{cr}(1-r^2/R^2)$; утечка $H=0$.
+\begin{enumerate}
+  \item \emph{Почему в примере с пробоем $\dot{q}=-I$?} — Ток разряжает обкладки, поэтому при положительном $I$ заряд $q$ убывает.
+  \item \extra\ \emph{Из чего состоит $\vec{j}_{\text{см}}$ в диэлектрике?} — Из вакуумного тока смещения $\frac{1}{4\pi}\dot{\vec{E}}$ и поляризационного тока $\dot{\vec{P}}$ (который связан с реальным смещением связанных зарядов).
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 22
+% ============================================================================
+\section{Билет №22. Система уравнений Максвелла в интегральной и дифференциальной форме. Граничные условия. Материальные уравнения.}
+\src{\texttt{video\_43.mp4} (00:12--07:45; лектор Л.\,М.\,Колдунов).}
+
+\begin{essence}
+Система уравнений Максвелла объединяет четыре закона: теорему Гаусса для $\vec{D}$, закон индукции Фарадея, отсутствие магнитных зарядов и обобщённый закон Ампера с током смещения Максвелла. По совету лектора, на экзамене для каждого уравнения обязательно выписывать сразу три формы (интегральную, дифференциальную и граничное условие), дополняя их материальными уравнениями среды.
+\end{essence}
+
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+Интегральная форма (СГС) & Дифф.\,форма (СГС) & Граничное условие (СГС) \\
+\midrule
+$\displaystyle\oint_S\vec{D}\cdot d\vec{S} = 4\pi Q_{\text{out}}$ & $\diver\vec{D}=4\pi\rho_{\text{out}}$ & $D_{1n}-D_{2n}=4\pi\sigma_{\text{out}}$ \\[7pt]
+$\displaystyle\oint_L\vec{E}\cdot d\vec{l} = -\frac{1}{c}\frac{d}{dt}\iint_S\vec{B}\cdot d\vec{S}$ & $\displaystyle\rot\vec{E}=-\frac{1}{c}\frac{\partial\vec{B}}{\partial t}$ & $E_{1\tau}-E_{2\tau}=0$ \\[9pt]
+$\displaystyle\oint_S\vec{B}\cdot d\vec{S} = 0$ & $\diver\vec{B}=0$ & $B_{1n}-B_{2n}=0$ \\[7pt]
+$\displaystyle\oint_L\vec{H}\cdot d\vec{l} = \frac{4\pi}{c}\iint_S\vec{j}_{\text{out}}\cdot d\vec{S} + \frac{1}{c}\frac{d}{dt}\iint_S\vec{D}\cdot d\vec{S}$ & $\displaystyle\rot\vec{H}=\frac{4\pi}{c}\vec{j}_{\text{out}}+\frac{1}{c}\frac{\partial\vec{D}}{\partial t}$ & $\displaystyle H_{1\tau}-H_{2\tau}=\frac{4\pi}{c}i_{\text{out}}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\emph{В СИ} \extra: $\diver\vec{D}=\rho_{\text{out}}$, $\rot\vec{E}=-\dot{\vec{B}}$, $\diver\vec{B}=0$, $\rot\vec{H}=\vec{j}_{\text{out}}+\dot{\vec{D}}$; гран.\,условия без $4\pi$ и $4\pi/c$.
+
+\textbf{Почему граничные условия не меняются в переменных полях} \ts{\texttt{video\_43.mp4}, 05:45--06:30}: при стягивании высоты прямоугольного контура $h\to 0$ площадь $h\Delta l\to 0$, поэтому потоки $\partial\vec{B}/\partial t$ и $\partial\vec{D}/\partial t$ стремятся к нулю (если сами производные конечны!).
+
+\textbf{Материальные уравнения} \ts{06:35--07:35}: в простейшей форме $\vec{D}=\varepsilon\vec{E}$, $\vec{B}=\mu\vec{H}$ (в СИ с $\varepsilon_0,\mu_0$) и закон Ома $\vec{j}_{\text{out}}=\lambda\vec{E}$. В оптике и переменных полях $\varepsilon,\mu$ могут зависеть от частоты $\omega$ (дисперсия).
+
+\begin{cheatsheet}
+\textbf{Устная проверка:} дивергентные уравнения $\to$ нормальные компоненты ($D_n, B_n$); роторные уравнения $\to$ тангенциальные компоненты ($E_\tau, H_\tau$).
+\begin{enumerate}
+  \item \emph{Какие законы лежат в основе каждого из 4 уравнений?} — (1) Кулон + диэлектрики; (2) Фарадей (индукция); (3) отсутствие магнитных монополей; (4) Био--Савар + ток смещения Максвелла.
+  \item \emph{Обязательны ли материальные уравнения?} — Да: без них неизвестных векторов больше, чем уравнений.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 23
+% ============================================================================
+\section{Билет №23. Энергия переменного электромагнитного поля. Поток электромагнитной энергии, теорема Пойнтинга. Примеры применения теоремы Пойнтинга.}
+\src{\texttt{video\_53.mp4} (00:12--09:05; лектор А.\,В.\,Гавриков); вывод — \extra.}
+
+\begin{essence}
+Теорема Пойнтинга — это закон сохранения электромагнитной энергии: изменение энергии в объёме равно мощности батареек минус джоулевы потери и минус поток энергии, уносимый через границу вектором Пойнтинга $\vec{S}=\frac{c}{4\pi}[\vec{E}\times\vec{H}]$. На классическом примере разрядки конденсатора на резистор видно, что энергия вытекает из зазора конденсатора в пространство и втекает в резистор сбоку.
+\end{essence}
+
+\textbf{Формулировка лектора (интегральная и дифференциальная формы)} \ts{\texttt{video\_53.mp4}, 00:30--03:55} (для объёма $V$ с границей $S$, при наличии мощности батареек $P$ и джоулевых потерь $Q$):
+\[
+  \frac{dW}{dt} = P - Q - \oint_S \vec{S}\cdot d\vec{S}, \qquad
+  \frac{\partial w}{\partial t} = p - q - \diver\vec{S}, \qquad
+  \vec{S} = \frac{c}{4\pi}[\vec{E}\times\vec{H}]\;\;(\text{СГС}) = [\vec{E}\times\vec{H}]\;\;(\text{СИ}).
+\]
+(Для линейной среды $w = \frac{\varepsilon E^2+\mu H^2}{8\pi}$ в СГС; переход между формами — по теореме Остроградского--Гаусса.) \extra\ \emph{Вывод:} скалярно умножаем $\rot\vec{H}=\frac{4\pi}{c}\vec{j}+\frac{1}{c}\dot{\vec{D}}$ на $\vec{E}$, $\rot\vec{E}=-\frac{1}{c}\dot{\vec{B}}$ на $\vec{H}$, вычитаем и применяем $\vec{H}\cdot\rot\vec{E}-\vec{E}\cdot\rot\vec{H}=\diver[\vec{E}\times\vec{H}]$; учитывая $\vec{j}=\lambda(\vec{E}+\vec{E}_{\text{ст}})$, получаем $p-q = -\vec{j}\cdot\vec{E} = \vec{j}\cdot\vec{E}_{\text{ст}} - j^2/\lambda$.
+
+\textbf{Пример лектора: конденсатор, замкнутый идеальными проводами на цилиндрический резистор} \ts{04:00--09:05}. При замыкании ключа энергия переходит из конденсатора в тепло в резисторе \emph{не внутри проводов}, а через окружающее пространство:
+\begin{enumerate}
+  \item \emph{В конденсаторе:} $\vec{E}$ направлено от $+$ к $-$ и убывает, поэтому $d\vec{E}$ и ток смещения $\vec{j}_{\text{см}}\propto\dot{\vec{E}}$ идут от $-$ к $+$. По правилу правого винта $\vec{B}$ образует окружности вокруг оси, и вектор $\vec{S}=\frac{c}{4\pi}[\vec{E}\times\vec{H}]$ направлен \textbf{наружу из зазора} — энергия вытекает!
+  \item \emph{В резисторе:} по закону Ома $\vec{E}$ направлено вдоль тока (и по непрерывности $E_\tau$ такое же снаружи провода), $\vec{B}$ — по окружности вокруг тока; вектор $\vec{S}=\frac{c}{4\pi}[\vec{E}\times\vec{H}]$ направлен \textbf{радиально внутрь резистора} (полный поток $UI = I^2 R$ \extra)!
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.86]
+  % Capacitor discharging through ideal wires onto resistor (video_53.mp4, 04:10-08:40)
+  \draw[Slate,ultra thick] (-1.0,0.6) -- (1.0,0.6);
+  \draw[Slate,ultra thick] (-1.0,-0.6) -- (1.0,-0.6);
+  \draw[Evec] (-0.35,0.58) -- (-0.35,-0.58);
+  \draw[Evec] (0.35,0.58) -- (0.35,-0.58);
+  \draw[->,Oorange,thick] (0,-0.38) -- (0,0.38) node[midway,right,font=\tiny] {$\vec{j}_{\text{см}}$};
+  \draw[->,Ggreen,very thick] (-1.65,0) -- (-0.95,0) node[above,font=\tiny] {$\vec{S}$};
+  \draw[->,Ggreen,very thick] (1.65,0) -- (0.95,0);
+  \draw[Slate,thick] (0,0.6) -- (0,1.1) -- (4.8,1.1) -- (4.8,0.5);
+  \draw[Slate,thick] (0,-0.6) -- (0,-1.1) -- (4.8,-1.1) -- (4.8,-0.5);
+  \draw[Slate,thick,fill=SoftGray] (4.45,-0.5) rectangle (5.15,0.5);
+  \draw[Evec] (4.8,0.35) -- (4.8,-0.35);
+  \draw[->,Ggreen,very thick] (3.8,0) -- (4.42,0) node[midway,above,font=\tiny] {$\vec{S}$};
+  \draw[->,Ggreen,very thick] (5.8,0) -- (5.18,0) node[midway,above,font=\tiny] {$\vec{S}$};
+  \node[font=\tiny,Slate] at (0,-1.4) {Конденсатор ($\vec{S}$ наружу)};
+  \node[font=\tiny,Slate] at (4.8,-1.4) {Резистор ($\vec{S}$ внутрь)};
+  % Red arrow showing outward S from capacitor fix:
+  \draw[->,Ggreen,very thick] (-0.95,0.18) -- (-1.65,0.18);
+  \draw[->,Ggreen,very thick] (0.95,0.18) -- (1.65,0.18);
+\end{tikzpicture}
+\end{center}
+*(Стрелки $\vec{S}$ у зазора конденсатора направлены наружу — поправка к нижней паре: обе выходят из зазора!)*
+
+\begin{cheatsheet}
+\textbf{Формулы (СГС):} $\vec{S}=\frac{c}{4\pi}[\vec{E}\times\vec{H}]$, $\frac{\partial w}{\partial t}+\diver\vec{S}=-\vec{j}\cdot\vec{E}$, провод $\Phi_S=UI=I^2R$.
+\begin{enumerate}
+  \item \emph{Почему в идеальных проводах ($R=0$) энергия внутрь не входит?} — Внутри и на поверхности идеального провода $\vec{E}_\tau=0$, поэтому $\vec{S}\perp\vec{n}$ — поток лишь скользит вдоль проводов.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 24
+% ============================================================================
+\section{Билет №24. Квазистационарные электрические цепи. Зарядка и разрядка конденсатора. Установление тока в катушке индуктивности. Интегрирующие и дифференцирующие цепочки.}
+\src{\texttt{video\_61.mp4} (00:45--03:20) и \texttt{video\_37.mp4} (00:55--02:45); $RC$-цепь и интегратор/дифференциатор — \extra.}
+
+\begin{essence}
+Цепь квазистационарна, если время распространения сигнала вдоль неё $l/c$ много меньше характерного периода изменений $T$ (для сети $50\text{ Гц}$ это $l\ll 10^4\text{ км}$). Тогда ток в каждый момент одинаков во всех сечениях неразветвлённого участка, и работают правила Кирхгофа. Переходные процессы в $RC$- и $RL$-цепях экспоненциальны ($\tau_C=RC$, $\tau_L=L/R$ в СИ), а выбор $\tau_C$ относительно длительности сигнала превращает $RC$-цепочку в интегратор или дифференциатор.
+\end{essence}
+
+\textbf{Условие квазистационарности} \ts{\texttt{video\_61.mp4}, 00:45--03:20}: $\tau_{\text{сигн}} = l/c \ll T$ (для частоты $50\text{ Гц}$: $l\ll 10^4\text{ км}$). В неразветвлённом участке мгновенное значение тока везде одинаково.
+
+(Формулы ниже в \textbf{СИ}; для СГС замените $L\to L/c^2$.)
+\begin{itemize}
+  \item \textbf{Установление тока в катушке ($RL$-цепь, $\tau_L = L/R$)} \ts{\texttt{video\_37.mp4}, 00:55--02:45}: $\mathcal{E}-L\dot{I}=IR \implies I(t)=\frac{\mathcal{E}}{R}(1-e^{-t/\tau_L})$. \extra\ Отключение на $R$: $I(t)=I_0 e^{-t/\tau_L}$.
+  \item \extra\ \textbf{Зарядка и разрядка конденсатора ($RC$-цепь, $\tau_C = RC$):} зарядка $q(t)=C\mathcal{E}(1-e^{-t/\tau_C})$, $I(t)=\frac{\mathcal{E}}{R}e^{-t/\tau_C}$; разрядка $q(t)=q_0 e^{-t/\tau_C}$, $I(t)=-\frac{q_0}{RC}e^{-t/\tau_C}$.
+  \item \extra\ \textbf{Интегрирующая $RC$-цепочка} (выход с $C$): при $\tau_C=RC\gg T$, $U_R\approx U_{\text{вх}} \implies U_{\text{вых}}=\frac{1}{C}\int I\,dt\approx\frac{1}{RC}\int U_{\text{вх}}\,dt$.
+  \item \extra\ \textbf{Дифференцирующая $RC$-цепочка} (выход с $R$): при $\tau_C=RC\ll T$, $U_C\approx U_{\text{вх}} \implies U_{\text{вых}}=IR\approx RC\frac{dU_{\text{вх}}}{dt}$.
+\end{itemize}
+
+\begin{cheatsheet}
+\textbf{Формулы (СИ):} $l/c\ll T$, $\tau_C=RC$, $\tau_L=L/R$; интегр.\,$RC\gg T$; дифф.\,$RC\ll T$.
+\begin{enumerate}
+  \item \emph{Почему напряжение на $C$ и ток в $L$ не могут меняться скачком?} — Это требовало бы бесконечного тока $C\dot{U}_C$ или бесконечной ЭДС $-L\dot{I}$.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 25
+% ============================================================================
+\section{Билет №25. Свободные колебания в линейных системах. Колебательный $RLC$-контур. Коэффициент затухания, логарифмический декремент и добротность. Энергетический смысл добротности.}
+\src{\texttt{video\_61.mp4} (03:25--18:20; лектор Л.\,М.\,Колдунов).}
+
+\begin{essence}
+Свободные колебания в $RLC$-контуре описываются уравнением осциллятора с затуханием $\ddot{q}+2\gamma\dot{q}+\omega_0^2 q=0$ (три режима: колебательный, критический, апериодический). Коэффициент $\gamma$ измеряет скорость затухания в абсолютном времени, а логарифмический декремент $D=\gamma T$ — в числе периодов осциллятора. Добротность $Q=\pi/D$ равна $2\pi$ отношения запасённой энергии к потерям за один период.
+\end{essence}
+
+По правилу Кирхгофа (в \textbf{СИ}; СГС: $L\to L/c^2$) \ts{\texttt{video\_61.mp4}, 03:30--08:25}:
+\[
+  L\ddot{q} + R\dot{q} + \frac{q}{C} = 0 \implies \ddot{q} + 2\gamma\dot{q} + \omega_0^2 q = 0,
+  \qquad 2\gamma = \frac{R}{L}, \qquad \omega_0^2 = \frac{1}{LC}.
+\]
+Подстановка Эйлера $q=Ae^{\lambda t}$ даёт $\lambda = -\gamma \pm \sqrt{\gamma^2-\omega_0^2}$ и три режима:
+\begin{enumerate}
+  \item \textbf{Колебательный ($\gamma<\omega_0$):} $q(t)=q_0 e^{-\gamma t}\cos(\omega t+\varphi_0)$, $\omega=\sqrt{\omega_0^2-\gamma^2}$, $T=2\pi/\omega$.
+  \item \textbf{Апериодический ($\gamma>\omega_0$):} сумма двух убывающих экспонент (колебаний нет).
+  \item \textbf{Критический ($\gamma=\omega_0$):} $q(t)=(C_1+C_2 t)e^{-\gamma t}$ (кратный корень).
+\end{enumerate}
+\textbf{Логарифмический декремент $D$} \ts{08:30--12:55}: $q_{n+1}/q_n = e^{-\gamma T} = e^{-D}$, откуда:
+\[
+  D = \ln\frac{q_n}{q_{n+1}} = \gamma T = \frac{T}{\tau} = \frac{1}{N_e},
+\]
+где $\tau=1/\gamma$ — время затухания амплитуды в $e$ раз, а $N_e$ — число \emph{периодов}, за которое амплитуда падает в $e$ раз! \emph{Пример лектора} \ts{12:00--12:55}: осциллятор 1 ($\gamma=10^5\text{ с}^{-1}$, $T=10^{-8}\text{ с}\implies D=10^{-3}$, $N_e=1000$) гораздо лучше осциллятора 2 ($\gamma=10^2\text{ с}^{-1}$, $T=10^{-3}\text{ с}\implies D=10^{-1}$, $N_e=10$)!
+
+\textbf{Добротность и её энергетический смысл} \ts{13:00--18:00}: $Q = \frac{\pi}{D} = \pi N_e = \frac{\omega_0}{2\gamma} = \frac{1}{R}\sqrt{\frac{L}{C}}$ (при $\gamma\ll\omega_0$). Умножая уравнение контура на $\dot{q}$, получаем баланс энергии $\frac{d}{dt}\!\left(\frac{L\dot{q}^2}{2}+\frac{q^2}{2C}\right) = -R\dot{q}^2$. Для слабого затухания ($2\gamma T\ll 1$, раскладывая $e^{-2\gamma T}\approx 1-2\gamma T$):
+\[
+  \frac{\Delta W_{\text{потерь}}}{W_{\text{зап}}} = 1 - e^{-2\gamma T} \approx 2\gamma T = 2D = \frac{2\pi}{Q}
+  \implies Q = 2\pi\frac{W_{\text{зап}}}{\Delta W_{\text{потерь за период}}}
+\]
+(без $2\pi$ — потери за $1\text{ рад}$!).
+
+\begin{cheatsheet}
+\textbf{Формулы (СИ):} $\omega_0=1/\sqrt{LC}$, $\gamma=R/(2L)$, $\omega=\sqrt{\omega_0^2-\gamma^2}$, $D=\gamma T=1/N_e$, $Q=\frac{\pi}{D}=\frac{\omega_0}{2\gamma}=2\pi\frac{W}{|\Delta W_T|}$.
+\begin{enumerate}
+  \item \emph{Может ли осциллятор с большим $\gamma$ иметь большую добротность?} — Да (см.\,пример лектора выше), если его период $T$ достаточно мал.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 26
+% ============================================================================
+\section{Билет №26. Вынужденные колебания под действием синусоидальной силы. Амплитудная и фазовая характеристики. Резонанс. Ширина резонанса и ее связь с добротностью. Процесс установления вынужденных колебаний, биения.}
+\src{\texttt{video\_63.mp4} (00:12--16:05) и \texttt{video\_65.mp4} (00:13--06:50; лектор Л.\,М.\,Колдунов).}
+
+\begin{essence}
+В установившемся режиме контур колеблется строго на частоте генератора $\omega$, а свободные колебания затухают. При слабом затухании ($\gamma\ll\omega_0$) амплитуда заряда испытывает резонанс в $Q$ раз выше статического значения с шириной $\Delta\omega=2\gamma=\omega_0/Q$. В переходном режиме (при $\gamma=0$ и $\omega\approx\omega_0$) сумма свободного и вынужденного колебаний образует биения, переходящие при $\omega\to\omega_0$ в линейный рост амплитуды.
+\end{essence}
+
+\subsection*{26.1. АЧХ, ФЧХ, резонанс и ширина резонанса \ts{\texttt{video\_63.mp4}, 00:35--16:05}}
+Уравнение (СИ): $\ddot{q}+2\gamma\dot{q}+\omega_0^2 q = x_0\cos\omega t$ ($x_0=\mathcal{E}_0/L$). Заменяя $\cos\omega t\to e^{i\omega t}$ и ища частное решение $q_{\text{ч}}=A e^{i\omega t}$:
+\[
+  q(t) = q_0(\omega)\cos\bigl(\omega t - \varphi(\omega)\bigr), \qquad
+  q_0(\omega) = \frac{x_0}{\sqrt{(\omega_0^2-\omega^2)^2 + 4\gamma^2\omega^2}}, \qquad
+  \tg\varphi = \frac{2\omega\gamma}{\omega_0^2-\omega^2}.
+\]
+\begin{itemize}
+  \item \textbf{Характерные точки $q_0(\omega)$:} при $\omega=0$: $q_0(0)=x_0/\omega_0^2=C\mathcal{E}_0$; максимум (\textbf{резонанс заряда/напряжения}): $\omega_{\max} = \sqrt{\omega_0^2-2\gamma^2}\approx\omega_0$ (при $\gamma\ll\omega_0$), причём $q_{\max}/q_0(0) = \omega_0/(2\gamma) = Q$!
+  \item \textbf{Ширина резонансной кривой} (по уровню $q_{\max}/\sqrt{2}$, т.\,е.\ половинной энергии): решая $(\omega^2-\omega_0^2)^2 = 4\gamma^2\omega^2$ для $\omega_{1,2}\approx\omega_0$:
+  \[
+    \Delta\omega = \omega_2 - \omega_1 = 2\gamma \implies Q = \frac{\omega_0}{\Delta\omega}.
+  \]
+  \item \textbf{ФЧХ $\varphi(\omega)$:} при $\omega=0$ $\varphi=0$; при $\omega=\omega_0$ $\varphi=\pi/2$; при $\omega\to\infty$ $\varphi\to\pi$ (при $\gamma\to 0$ — ступенька в $\omega_0$).
+  \item \textbf{Резонанс тока $\dot{q}_0(\omega)$} \ts{14:55--16:05}: в нуле равен $0$ (конденсатор разрывает постоянный ток!), максимум строго при $\omega=\omega_0$, отношение $\dot{q}_{\max}/\dot{q}_0(0)=\infty$ (не равно $Q$!).
+\end{itemize}
+
+\subsection*{26.2. Установление вынужденных колебаний и биения \ts{\texttt{video\_65.mp4}, 00:13--06:50}}
+При $\gamma=0$, $\omega\ne\omega_0$ и нулевых начальных условиях $x(0)=\dot{x}(0)=0$ общее решение $x=A\cos\omega_0 t+B\sin\omega_0 t + \frac{f_0}{\omega_0^2-\omega^2}\cos\omega t$ даёт:
+\[
+  x(t) = \frac{f_0}{\omega_0^2-\omega^2}(\cos\omega t - \cos\omega_0 t)
+       = \frac{2f_0}{\omega_0^2-\omega^2}\sin\!\left(\frac{\omega_0-\omega}{2}t\right)\sin\!\left(\frac{\omega_0+\omega}{2}t\right).
+\]
+При близких частотах ($\omega\approx\omega_0$) это \textbf{биения} с частотой огибающей $|\omega-\omega_0|$. При учёте слабого затухания $\gamma$ биения постепенно переходят в установившееся колебание (время $\sim 1/\gamma$). В точном резонансе ($\omega\to\omega_0$, $\gamma=0$): раскрывая неопределённость $0/0$:
+\[
+  x(t) = \frac{f_0 t}{2\omega_0}\sin(\omega_0 t) \qquad (\text{линейная раскачка; при }\gamma>0\text{ ограничена}).
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.86]
+  % FCHX (video_63.mp4, 13:00-14:10)
+  \draw[axis] (0,0) -- (3.8,0) node[right,font=\footnotesize] {$\omega/\omega_0$};
+  \draw[axis] (0,0) -- (0,1.9) node[above,font=\footnotesize] {$\varphi(\omega)$};
+  \draw[gray,dashed] (0,1.6) -- (3.6,1.6);
+  \draw[gray,dashed] (1.6,0) -- (1.6,1.6);
+  \node[left,font=\tiny] at (0,1.6) {$\pi$};
+  \node[left,font=\tiny] at (0,0.8) {$\pi/2$};
+  \node[below,font=\tiny] at (1.6,0) {$1$};
+  \draw[Eblue,very thick] (0,0) .. controls (1.1,0.06) and (1.35,0.22) .. (1.6,0.8) .. controls (1.85,1.38) and (2.1,1.54) .. (3.5,1.58);
+  \draw[Bred,dashed,thick] (0,0.02) -- (1.6,0.02) -- (1.6,1.6) -- (3.5,1.6);
+  \node[note,Slate] at (1.9,-0.5) {(а) ФЧХ ($\gamma>0$ и $\gamma\to 0$)};
+  % Linear buildup at exact resonance (video_65.mp4, 06:20)
+  \begin{scope}[shift={(5.5,0.85)}]
+    \draw[axis] (0,0) -- (4.0,0) node[right,font=\footnotesize] {$t$};
+    \draw[Eblue,thick,domain=0:3.8,samples=140] plot (\x,{0.24*\x*sin(7.0*\x r)});
+    \draw[Bred,dashed] (0,0) -- (3.8,0.91);
+    \draw[Bred,dashed] (0,0) -- (3.8,-0.91);
+    \node[note,Slate] at (2.0,-1.35) {(б) Раскачка при $\omega=\omega_0$, $\gamma=0$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{cheatsheet}
+\textbf{Формулы:} $q_0(\omega)=\frac{x_0}{\sqrt{(\omega_0^2-\omega^2)^2+4\gamma^2\omega^2}}$, $\tg\varphi=\frac{2\omega\gamma}{\omega_0^2-\omega^2}$, $Q=\frac{q_{\max}}{q_0(0)}=\frac{\omega_0}{\Delta\omega}$.
+\begin{enumerate}
+  \item \emph{На какой частоте колеблется контур в установившемся режиме?} — Строго на частоте генератора $\omega$, а не на $\omega_0$ или $\sqrt{\omega_0^2-\gamma^2}$.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 27
+% ============================================================================
+\section{Билет №27. Установившиеся колебания в цепи переменного тока. Комплексная форма представления колебаний. Векторные диаграммы. Комплексное сопротивление (импеданс). Правила Кирхгофа для переменных токов. Работа и мощность переменного тока.}
+\src{\texttt{video\_67.mp4} (00:12--14:45) и \texttt{video\_69.mp4} (00:12--06:47; лектор А.\,В.\,Гавриков).}
+
+\begin{essence}
+Метод комплексных амплитуд заменяет косинусы экспонентами $\tilde{x}\,e^{i\omega t}$ (законно для любых линейных операций, не смешивающих действительную и мнимую части). Каждый элемент получает импеданс ($Z_R=R$, $Z_L=i\omega L$, $Z_C=1/(i\omega C)$), и правила Кирхгофа превращаются в алгебру. Для мощности перемножать сами комплексные амплитуды \emph{запрещено} — правильная средняя мощность равна $\frac{1}{2}\operatorname{Re}(\tilde{I}\tilde{U}^*) = I_{\text{eff}}U_{\text{eff}}\cos\Phi$.
+\end{essence}
+
+\subsection*{27.1. Комплексные амплитуды, импедансы и правила Кирхгофа}
+Записываем $U(t) = U_0\cos(\omega t+\varphi) \to \tilde{U}e^{i\omega t}$, где $\tilde{U}=U_0 e^{i\varphi}$ — \textbf{комплексная амплитуда} \ts{\texttt{video\_67.mp4}, 01:30--04:45}. Дифференцирование даёт умножение на $i\omega$, интегрирование — деление на $i\omega$. \textbf{Импеданс} $Z = \tilde{U}/\tilde{I} = R + iX$ ($R$ — активное, $X$ — реактивное сопротивление; в \textbf{СИ}):
+\[
+  Z_R = R, \qquad Z_L = i\omega L, \qquad Z_C = \frac{1}{i\omega C}
+\]
+(множитель $i=e^{i\pi/2}$ означает сдвиг фаз $\pm\pi/2$!). Правила Кирхгофа: $\sum\tilde{I}_k=0$, $\sum\tilde{I}_k Z_k = \sum\tilde{\mathcal{E}}_m$.
+
+\textbf{Пример 1 (последовательный $RLC$)} \ts{06:00--10:15}: $Z = R + i(\omega L - 1/\omega C)$, $I_0 = \frac{\mathcal{E}_0}{\sqrt{R^2+(\omega L-1/\omega C)^2}}$.
+
+\textbf{Пример 2 (параллельный $RLC$, с сопротивлением $R_L$ в ветви катушки)} \ts{10:20--14:45}: $Z^{-1} = i\omega C + (R_L+i\omega L)^{-1}$. В резонансе ($\omega=\omega_0$, где $\omega_0 L = 1/(\omega_0 C) \equiv \rho = \sqrt{L/C}$ и $Q=\rho/R_L$):
+\[
+  Z_{\text{рез}} \approx \frac{\rho^2}{R_L} = Q\rho \quad (R_L\ll\rho), \qquad
+  |\tilde{I}_{\text{ген}}| = \frac{\mathcal{E}_0}{Q\rho} \ll |\tilde{I}_L|\approx |\tilde{I}_C| = \frac{\mathcal{E}_0}{\rho}.
+\]
+При $Q\to\infty$ входной ток генератора стремится к $0$ (бесконечный импеданс!), хотя внутри контура текут большие токи, сдвинутые на $\pm\pi/2$ относительно $\tilde{\mathcal{E}}$!
+
+\subsection*{27.2. Работа и мощность переменного тока \ts{\texttt{video\_69.mp4}, 00:12--06:47}}
+Для $I=I_0\cos(\omega t+\psi)$ и $U=U_0\cos(\omega t+\varphi)$ \textbf{запрещено} писать $\tilde{P}=\tilde{I}\tilde{U}$ (смешиваются $\operatorname{Re}$ и $\operatorname{Im}$!). Честное усреднение мгновенной мощности $P(t)=U(t)I(t)$ за период ($\Phi=\psi-\varphi$ — сдвиг фаз):
+\[
+  \langle P\rangle = \frac{1}{2}I_0 U_0\cos\Phi
+  = \frac{1}{2}\operatorname{Re}(\tilde{I}\tilde{U}^*)
+  = \frac{1}{2}\operatorname{Re}(\tilde{I}^*\tilde{U})
+  = I_{\text{eff}} U_{\text{eff}}\cos\Phi,
+\]
+где действующие (эффективные) значения $I_{\text{eff}}=I_0/\sqrt{2}$, $U_{\text{eff}}=U_0/\sqrt{2}$. На реактивных элементах ($\Phi=\pm\pi/2$) средняя мощность равна $0$.
+
+\begin{cheatsheet}
+\textbf{Формулы (СИ):} $Z_R=R$, $Z_L=i\omega L$, $Z_C=1/(i\omega C)$, $\rho=\sqrt{L/C}$, $\langle P\rangle=\frac{1}{2}\operatorname{Re}(\tilde{I}\tilde{U}^*)=I_{\text{eff}}U_{\text{eff}}\cos\Phi$.
+\begin{enumerate}
+  \item \emph{Какие операции разрешены с комплексными амплитудами?} — Линейные операции с действительными коэффициентами (сложение, умножение на число, дифференцирование/интегрирование по $t$), не перемешивающие $\operatorname{Re}$ и $\operatorname{Im}$.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 28
+% ============================================================================
+\section{Билет №28. Спектральное разложение электрических сигналов. Спектр одиночного прямоугольного импульса и периодической последовательности импульсов. Вынужденные колебания под действием произвольной силы. Соотношение неопределённостей.}
+\src{\texttt{video\_71.mp4} (00:13--11:05; лектор А.\,В.\,Гавриков).}
+
+\begin{essence}
+В линейной системе работает принцип суперпозиции, поэтому любую произвольную ЭДС удобно разложить в сумму (ряд Фурье для периодического сигнала) или интеграл гармоник (интеграл Фурье для одиночного импульса). Спектр прямоугольного импульса длительности $\tau$ имеет вид $\sin x/x$ с основной шириной $\Delta\omega\approx 2\pi/\tau$, откуда вытекает универсальное соотношение неопределённостей $\Delta\omega\cdot\tau\sim 2\pi$.
+\end{essence}
+
+\begin{itemize}
+  \item \textbf{Линейные системы и Фурье} \ts{\texttt{video\_71.mp4}, 00:40--03:20}: если на $\mathcal{E}_1$ отклик $U_1$, а на $\mathcal{E}_2$ — $U_2$, то на $\mathcal{E}_1+\mathcal{E}_2$ отклик $U_1+U_2$. Представляя произвольную $\mathcal{E}(t)$ как сумму гармоник $A_j\cos(\omega_j t+\varphi_j)$, складываем отклики на каждую гармонику.
+  \item \textbf{Ряд и интеграл Фурье} \ts{04:25--06:15}:
+  \[
+    f(t) = \sum_{n=-\infty}^\infty c_n e^{in\omega_0 t}, \;\; c_n = \frac{1}{T}\int_{-T/2}^{T/2} f(t)e^{-in\omega_0 t}\,dt;
+    \qquad
+    f(t) = \frac{1}{2\pi}\int_{-\infty}^\infty a(\omega)e^{i\omega t}\,d\omega, \;\; a(\omega) = \int_{-\infty}^\infty f(t)e^{-i\omega t}\,dt.
+  \]
+  (Отрицательные частоты — лишь математическое следствие комплексной записи; физический смысл имеют $\omega\ge 0$.)
+  \item \textbf{Одиночный прямоугольный импульс} ($f_0$ при $|t|\le\tau/2$, иначе $0$) \ts{06:20--09:10}:
+  \[
+    a(\omega) = f_0\int_{-\tau/2}^{\tau/2} e^{-i\omega t}\,dt = f_0\tau\,\frac{\sin(\omega\tau/2)}{\omega\tau/2}.
+  \]
+  Первый нуль при $\omega = 2\pi/\tau$; основная энергия спектра лежит в главном максимуме $\Delta\omega = 2\pi/\tau$ $\implies$ \textbf{соотношение неопределённостей}: $\Delta\omega\cdot\tau \approx 2\pi$ (верно по порядку величины для любого импульса длительностью $\tau$).
+  \item \textbf{Периодическая последовательность импульсов} (длительность $\tau$, период $T$, $\omega_0=2\pi/T$) \ts{09:20--11:05}: дискретный (линейчатый) спектр на частотах $n\omega_0$ с той же огибающей $\sinc$: $c_n = \frac{f_0\tau}{T}\frac{\sin(n\omega_0\tau/2)}{n\omega_0\tau/2}$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.86]
+  \draw[axis] (-1.6,0) -- (1.7,0) node[right,font=\footnotesize] {$t$};
+  \draw[axis] (0,-0.2) -- (0,1.5) node[above,font=\footnotesize] {$f(t)$};
+  \draw[Eblue,very thick] (-1.3,0) -- (-0.5,0) -- (-0.5,1.1) -- (0.5,1.1) -- (0.5,0) -- (1.3,0);
+  \node[below,font=\tiny] at (-0.5,0) {$-\tau/2$};
+  \node[below,font=\tiny] at (0.5,0) {$\tau/2$};
+  \node[note,Slate] at (0,-0.55) {(а) Импульс};
+  \begin{scope}[shift={(5.8,0)}]
+    \draw[axis] (-2.6,0) -- (2.7,0) node[right,font=\footnotesize] {$\omega$};
+    \draw[axis] (0,-0.45) -- (0,1.55) node[above,font=\footnotesize] {$|a(\omega)|,\,|c_n|$};
+    \draw[Bred,very thick,domain=-2.5:2.5,samples=120] plot (\x,{abs(\x)<0.02?1.25:1.25*sin(3.1416*\x r)/(3.1416*\x)});
+    \foreach \x in {-2.1,-1.68,-1.26,-0.84,-0.42,0,0.42,0.84,1.26,1.68,2.1}{\draw[Eblue,thin] (\x,0) -- (\x,{abs(\x)<0.02?1.25:1.25*sin(3.1416*\x r)/(3.1416*\x)});}
+    \node[below,font=\tiny] at (1.0,0) {$2\pi/\tau$};
+    \node[note,Slate] at (0,-0.75) {(б) Спектр (сплошной и дискретный)};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{cheatsheet}
+\textbf{Формулы:} $a(\omega)=f_0\tau\sinc(\omega\tau/2)$, $c_n=\frac{f_0\tau}{T}\sinc(n\omega_0\tau/2)$, $\Delta\omega\cdot\tau\approx 2\pi$.
+\begin{enumerate}
+  \item \emph{Что происходит со спектром последовательности импульсов при $T\to\infty$?} — Расстояние между линиями $\omega_0=2\pi/T\to 0$, и линейчатый спектр переходит в сплошной.
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 29
+% ============================================================================
+\section{Билет №29. Спектральный анализ линейных систем. Частотная характеристика системы. Колебательный контур как спектральный прибор. Интегрирующая и дифференцирующая цепочки как высокочастотный и низкочастотный фильтры.}
+\src{\texttt{video\_71.mp4} (03:20--04:20 — контур) и \texttt{video\_63.mp4} (16:05--24:10 — $CL$-фильтр); $RC$ ФНЧ/ФВЧ — \extra.}
+
+\begin{essence}
+Линейный четырёхполюсник умножает спектр входного сигнала на свою комплексную частотную характеристику $K(\omega)$. Колебательный контур с высокой добротностью выделяет узкую полосу $\omega_0/Q$ и работает как спектральный прибор. Интегрирующая $RC$-цепочка пропускает низкие частоты (ФНЧ), дифференцирующая — высокие (ФВЧ), а длинная $CL$-цепочка отрезает все частоты ниже $\frac{1}{2\sqrt{LC}}$.
+\end{essence}
+
+\begin{itemize}
+  \item \textbf{Колебательный контур как спектральный прибор} \ts{\texttt{video\_71.mp4}, 03:20--04:20}: при подаче смеси гармоник контур с высокой добротностью $Q$ резко усиливает компоненту вблизи $\omega_0$ и подавляет все остальные (ширина пропускания $\Delta\omega=\omega_0/Q$; цена высокого разрешения — большое время установления $\tau_{\text{уст}}\sim Q/\omega_0$).
+  \item \textbf{Линейный $CL$-лестничный фильтр (ФВЧ)} \ts{\texttt{video\_63.mp4}, 17:40--24:10}: бесконечная цепочка ячеек с последовательными $C$ и параллельными $L$. Из правил Кирхгофа для ячейки $n$: $q_n/C = -L(2\ddot{q}_n - \ddot{q}_{n-1} - \ddot{q}_{n+1})$. Ища незатухающую волну $q_n = Q e^{in\beta}e^{i\omega t}$ ($\beta$ — набег фазы на ячейку), получаем:
+  \[
+    \cos\beta = 1 - \frac{1}{2\omega^2 LC}.
+  \]
+  Вещественное $\beta$ ($|\cos\beta|\le 1$) возможно лишь при $\omega \ge \frac{1}{2\sqrt{LC}}$ — все низкие частоты отсекаются!
+  \item \extra\ \textbf{Интегрирующая (ФНЧ) и дифференцирующая (ФВЧ) $RC$-цепочки} ($\omega_{\text{ср}} = 1/RC$):
+  \[
+    K_{\text{ФНЧ}}(\omega) = \frac{1}{1+i\omega RC},\;\; |K_{\text{ФНЧ}}| = \frac{1}{\sqrt{1+(\omega/\omega_{\text{ср}})^2}};
+    \qquad
+    K_{\text{ФВЧ}}(\omega) = \frac{i\omega RC}{1+i\omega RC},\;\; |K_{\text{ФВЧ}}| = \frac{\omega/\omega_{\text{ср}}}{\sqrt{1+(\omega/\omega_{\text{ср}})^2}}.
+  \]
+\end{itemize}
+
+\begin{cheatsheet}
+\textbf{Формулы:} $F_{\text{вых}}=K(\omega)F_{\text{вх}}$, $CL$-ФВЧ: $\omega\ge\frac{1}{2\sqrt{LC}}$, $RC$: $\omega_{\text{ср}}=1/RC$.
+\begin{enumerate}
+  \item \emph{Почему в $RC$-фильтрах частота среза задана уровнем $1/\sqrt{2}$?} — На $\omega=1/RC$ мощность сигнала на выходе падает ровно вдвое ($|K|^2=1/2$, уровень $-3\text{ дБ}$).
+\end{enumerate}
+\end{cheatsheet}
+
+% ============================================================================
+% БИЛЕТ 30
+% ============================================================================
+\section{Билет №30. Модуляция и детектирование сигналов. Амплитудная и фазовая модуляции. Спектры гармонически модулированных по фазе и амплитуде сигналов. Квадратичное детектирование сигналов.}
+\src{\texttt{video\_71.mp4} (11:05--31:30; лектор А.\,В.\,Гавриков).}
+
+\begin{essence}
+Для передачи низкочастотной информации ($\Omega\sim 20\text{ Гц}\text{--}20\text{ кГц}$) компактными антеннами с большой мощностью ($\propto\omega^4$) её переносят на высокую несущую $\omega_0\gg\Omega$ с помощью АМ или ФМ. При $m\ll 1$ оба спектра состоят из трёх линий ($\omega_0$, $\omega_0\pm\Omega$), но у ФМ боковые компоненты сдвинуты по фазе на $\pi/2$. Квадратичный детектор (усреднение $\overline{F^2}_{\Delta t}$) выделяет огибающую АМ, а для ФМ требует либо вырезания, либо поворота фазы несущей на $\pi/2$.
+\end{essence}
+
+\subsection*{30.1. АМ и ФМ (спектры и векторные диаграммы)}
+\begin{enumerate}
+  \item \textbf{Амплитудная модуляция (АМ)} \ts{\texttt{video\_71.mp4}, 11:15--16:30}: $U(t) = A(1+m\cos\Omega t)\cos\omega_0 t$ ($\Omega\ll\omega_0$, $m<1$). Раскладывая $\cos\Omega t = \frac{1}{2}(e^{i\Omega t}+e^{-i\Omega t})$ и переходя к комплексной амплитуде (несущая $e^{i\omega_0 t}$):
+  \[
+    \tilde{U}(t) = A e^{i\omega_0 t} + \frac{Am}{2}e^{i(\omega_0-\Omega)t} + \frac{Am}{2}e^{i(\omega_0+\Omega)t}.
+  \]
+  Три спектральные линии ($\omega_0$, $\omega_0\pm\Omega$); на векторной диаграмме (во вращающейся с $\omega_0$ плоскости) два вектора $Am/2$ поворачиваются симметрично на $\pm\Omega t$ относительно \emph{самого} вектора $\vec{A}$.
+  \item \textbf{Фазовая модуляция (ФМ)} \ts{16:35--19:55}: $U(t) = A\cos(\omega_0 t + m\cos\Omega t)$ при $m\ll 1$. Раскладывая $e^{im\cos\Omega t}\approx 1+im\cos\Omega t$:
+  \[
+    \tilde{U}(t) \approx A e^{i\omega_0 t} + \frac{iAm}{2}e^{i(\omega_0-\Omega)t} + \frac{iAm}{2}e^{i(\omega_0+\Omega)t}.
+  \]
+  Снова три линии, но множитель $i = e^{i\pi/2}$ поворачивает оба боковых вектора на **$\pi/2$** (они колеблются \emph{перпендикулярно} вектору $\vec{A}$)! \extra\ При произвольном индексе $m$ спектр ФМ бесконечен: $J_n(m)$.
+\end{enumerate}
+
+\subsection*{30.2. Квадратичное детектирование и зачем нужна модуляция}
+Квадратичный детектор выдаёт $G(t) = \overline{F^2(t)}_{\Delta t}$, где интервал усреднения удовлетворяет двойному неравенству $T_0 = \frac{2\pi}{\omega_0} \ll \Delta t \ll \tau = \frac{2\pi}{\Omega}$ \ts{20:20--24:40}. В методе комплексных амплитуд (как и для мощности AC) \ts{24:40--26:25}: $G(t) = \frac{1}{2}\tilde{F}(t)\tilde{F}^*(t)$.
+\begin{itemize}
+  \item \textbf{Для АМ:} $G(t) = \frac{1}{2}A^2(1+m\cos\Omega t)^2 \approx \frac{A^2}{2}(1 + 2m\cos\Omega t)$ (при $m\ll 1$) — полезный сигнал восстановлен!
+  \item \textbf{Для ФМ:} $G(t) = \frac{1}{2}|Ae^{i(\omega_0 t+m\cos\Omega t)}|^2 = \frac{A^2}{2} = \mathrm{const}$ — информация полностью потеряна! \textbf{Два способа детектирования ФМ} \ts{27:00--29:00}: (1) вырезать несущую фильтром ($\tilde{F}-\tilde{A}$); (2) сдвинуть фазу несущей на $\pi/2$ (умножив её на $i$ — тогда все три вектора становятся синфазными, как в АМ!).
+\end{itemize}
+\textbf{Зачем нужна модуляция} \ts{29:15--31:30}: (1) компактная антенна (малая $\lambda$ при большой $\omega_0$); (2) большая мощность излучения ($\propto\omega_0^4$) для дальней передачи — при том что человек воспринимает лишь низкие частоты (звук $20\text{ Гц}\text{--}20\text{ кГц}$, видео $\sim 25\text{ Гц}$).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.86]
+  % AM vector diagram (video_71.mp4, 15:10)
+  \draw[->,Bred,very thick] (0,0) -- (2.2,0) node[midway,below,font=\tiny] {$A$};
+  \draw[->,Eblue,thick] (2.2,0) -- (2.75,0.45) node[right,font=\tiny] {$Am/2$};
+  \draw[->,Eblue,thick] (2.2,0) -- (2.75,-0.45);
+  \draw[Slate,dashed] (2.2,0) -- (3.0,0);
+  \node[font=\tiny] at (2.6,0.12) {$\Omega t$};
+  \node[note,Slate] at (1.5,-0.85) {(а) АМ: боковые вдоль $\vec{A}$};
+  % PM vector diagram (video_71.mp4, 19:10)
+  \begin{scope}[shift={(5.4,0)}]
+    \draw[->,Bred,very thick] (0,0) -- (2.2,0) node[midway,below,font=\tiny] {$A$};
+    \draw[->,Eblue,thick] (2.2,0) -- (1.9,0.68) node[above,font=\tiny] {$Am/2$};
+    \draw[->,Eblue,thick] (2.2,0) -- (2.5,0.68);
+    \draw[Slate,dashed] (2.2,0) -- (2.2,0.85);
+    \node[font=\tiny] at (2.1,0.35) {$\Omega t$};
+    \node[note,Slate] at (1.4,-0.85) {(б) ФМ ($m\ll 1$): сдвиг на $\pi/2$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{cheatsheet}
+\textbf{Формулы:} АМ: $A(1+m\cos\Omega t)\cos\omega_0 t$; ФМ ($m\ll 1$): $A\cos(\omega_0 t+m\cos\Omega t)$; детектор: $G=\frac{1}{2}\tilde{F}\tilde{F}^*$, $T_0\ll\Delta t\ll\tau$.
+\begin{enumerate}
+  \item \emph{Почему в векторной диаграмме АМ/ФМ угол $\Omega t$ считается почти постоянным за один оборот?} — Потому что $\Omega \ll \omega_0$.
+  \item \emph{Как превратить ФМ-сигнал в АМ-подобный для квадратичного детектора?} — Сдвинуть фазу несущей $\omega_0$ на $\pi/2$ (либо вырезать её).
+\end{enumerate}
+\end{cheatsheet}
+
+\end{document}
