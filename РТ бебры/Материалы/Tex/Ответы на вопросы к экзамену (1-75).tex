@@ -1,0 +1,937 @@
+\documentclass[9pt,a4paper]{extarticle}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage[margin=1.15cm,top=1.25cm,bottom=1.25cm]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{parskip}
+\setlength{\parskip}{2.2pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{3.5pt}
+\setlength{\belowdisplayskip}{3.5pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=1.5pt,parsep=0pt,leftmargin=1.4em}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.12}
+
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{accent}{RGB}{24,74,132}
+\definecolor{accent2}{RGB}{176,52,42}
+\definecolor{accent3}{RGB}{28,122,74}
+\definecolor{tipbg}{RGB}{240,249,244}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,unicode=true]{hyperref}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+% --- Макросы вёрстки ---
+\newcommand{\qgrp}[1]{%
+  \par\vspace{8pt}%
+  {\large\bfseries\color{accent}#1}\par\vspace{1pt}{\color{accent}\hrule height 1pt}\vspace{4pt}%
+  \addcontentsline{toc}{section}{#1}%
+}
+\newcommand{\qitem}[2]{%
+  \par\vspace{5pt}\noindent%
+  {\bfseries\color{accent}#1.\ #2}\label{q-#1}\par\vspace{1pt}%
+}
+\newcommand{\bgrp}[1]{%
+  \par\vspace{8pt}%
+  {\large\bfseries\color{accent}#1}\par\vspace{1pt}{\color{accent}\hrule height 1pt}\vspace{4pt}%
+  \addcontentsline{toc}{section}{#1}%
+}
+\newcommand{\bitem}[1]{%
+  \par\vspace{7pt}{\color{gray!55}\hrule height 0.5pt}\vspace{4pt}\noindent%
+  {\bfseries\large\color{accent2}Билет #1}\label{bilet-#1}%
+  \addcontentsline{toc}{subsection}{Билет #1}\par\vspace{2pt}%
+}
+\newcommand{\bq}[3]{%
+  \par\vspace{3pt}\noindent{\bfseries\color{accent}#2.\ #3}\label{bilet-#1-q#2}\par\vspace{1pt}%
+}
+\newcommand{\btask}[2]{%
+  \par\vspace{3pt}\noindent{\bfseries\color{accent3!85!black}Задача.}\ #2\par\vspace{1pt}%
+}
+\newcommand{\refq}[2]{%
+  \begin{tcolorbox}[colback=tipbg,colframe=accent3!75!black,boxrule=0.45pt,arc=1.5pt,left=5pt,right=5pt,top=2pt,bottom=2pt,before skip=1.5pt,after skip=2pt]
+  \small Повтор --- см.\ \hyperref[bilet-#1-q#2]{\textbf{Билет #1, Вопрос #2}}.
+  \end{tcolorbox}%
+}
+\newcommand{\imgsm}[1]{\begin{center}\vspace{-2pt}\includegraphics[max width=0.42\linewidth,max height=3.1cm,keepaspectratio]{figs/#1}\vspace{-2pt}\end{center}}
+\newcommand{\imgwide}[1]{\begin{center}\includegraphics[max width=0.82\linewidth,max height=7.2cm,keepaspectratio]{figs/#1}\end{center}}
+\newcommand{\imgfig}[1]{\begin{center}\vspace{-2pt}\includegraphics[max width=0.62\linewidth,max height=3.6cm,keepaspectratio]{figs/#1}\vspace{-2pt}\end{center}}
+
+\sloppy
+\emergencystretch=1.5em
+
+\begin{document}
+\begin{center}{\Large\bfseries\color{accent}Радиотехнические цепи и сигналы --- вопросы к экзамену (1--75)}\\[2pt]{\small Компактный справочник без выводов (open book) $\cdot$ ФРКТ МФТИ, 2 курс, 3-й семестр}\end{center}\vspace{2pt}
+\tableofcontents\par\vspace{4pt}{\hrule height 0.6pt}\vspace{4pt}
+\qgrp{Основы связи и элементы цепей}
+
+\qitem{1}{Сущность теоремы В. А. Котельникова и ее приложения к передаче радиосигналов.}
+Любой непрерывный сигнал $s(t)$ с финитным спектром, равным нулю выше частоты $f_{\max}$ ($S(\mathrm{j}\omega) = 0$ при $\lvert\omega\rvert > \omega_{\max} = 2\pi f_{\max}$), однозначно определяется и точно восстанавливается по своим дискретным отсчётам $s(nT_{\text{д}})$, взятым с шагом $T_{\text{д}} \le \frac{1}{2f_{\max}}$:
+\[
+f_{\text{д}} = \frac{1}{T_{\text{д}}} \ge 2f_{\max}, \qquad
+s(t) = \sum_{n=-\infty}^{+\infty} s(nT_{\text{д}})\,\frac{\sin\!\bigl[\omega_{\text{с}}(t - nT_{\text{д}})\bigr]}{\omega_{\text{с}}(t - nT_{\text{д}})} = \sum_{n=-\infty}^{+\infty} s(nT_{\text{д}})\,\operatorname{sinc}\!\bigl(f_{\text{д}}(t - nT_{\text{д}})\bigr),
+\]
+где $\omega_{\text{с}} = \pi f_{\text{д}} \ge \omega_{\max}$, $\operatorname{sinc}(x) := \sin(\pi x)/(\pi x)$.
+\begin{itemize}
+  \item Спектр дискретизированного сигнала: $S_{\text{д}}(\mathrm{j}\omega) = \frac{1}{T_{\text{д}}}\sum_{k=-\infty}^{\infty} S\bigl(\mathrm{j}(\omega - k\omega_{\text{д}})\bigr)$.
+  \item При $f_{\text{д}} < 2f_{\max}$ возникает \textbf{алиасинг} (наложение спектров); на практике ставят защитный ФНЧ и выбирают $f_{\text{д}} > 2f_{\max}$ (телефония: $f_{\max}=3{,}4\,\text{кГц}$, $f_{\text{д}}=8\,\text{кГц}$).
+  \item Полосовая дискретизация (полоса $[f_1, f_2]$, $\Delta f = f_2 - f_1$): $\frac{2f_2}{m} \le f_{\text{д}} \le \frac{2f_1}{m-1}$, $m = 1, \dots, \lfloor f_2/\Delta f \rfloor$.
+  \item Приложения: АЦП/ЦАП, цифровая передача (ИКМ), временное уплотнение каналов (TDM), хранение и обработка сигналов (ЦОС), SDR.
+\end{itemize}
+
+\qitem{2}{Принцип импульсно-кодовой модуляции (ИКМ) при передаче сигналов.}
+ИКМ преобразует непрерывный аналоговый сигнал в поток двоичных кодовых слов за три этапа: \textbf{дискретизация} по времени ($f_{\text{д}} \ge 2f_{\max}$), \textbf{квантование} по уровню (на $M = 2^N$ уровней) и \textbf{кодирование} номера уровня $N$-битным двоичным словом.
+\[
+\Delta = \frac{2U_{\max}}{2^N}, \qquad \sigma_q^2 = \frac{\Delta^2}{12}, \qquad B = N f_{\text{д}}\;[\text{бит/с}],
+\]
+\[
+\mathrm{SNR}_q = \frac{P_s}{\sigma_q^2} = \frac{3}{2}\cdot 2^{2N} \quad (\text{для синуса}), \qquad \mathrm{SNR}_q\,[\text{дБ}] \approx 6{,}02\,N + 1{,}76\,\text{дБ}.
+\]
+\begin{itemize}
+  \item $+1$ бит разрядности увеличивает $\mathrm{SNR}_q$ на $\approx 6\,\text{дБ}$ ценой расширения полосы канала.
+  \item Для слабых сигналов применяют \textbf{компандирование} (неравномерное квантование, законы $A$ и $\mu$).
+  \item Главное преимущество: \textbf{регенерация} импульсов на ретрансляторах (шумы не накапливаются при достаточном $\mathrm{SNR}$).
+\end{itemize}
+
+\qitem{3}{Структура канала связи (канала передачи сигналов).}
+Канал связи — совокупность технических средств и физической среды, обеспечивающих передачу сообщения от источника к получателю. Типовая структурная схема:
+\[
+\text{ИС} \;\longrightarrow\; \text{Пер.} \;\longrightarrow\; \text{КС (линия связи)} \;\xleftarrow{\;\text{помехи } n(t)\;}\; \longrightarrow\; \text{Пр.} \;\longrightarrow\; \text{ПС}.
+\]
+\begin{itemize}
+  \item \textbf{Источник сообщения (ИС)} и \textbf{получатель (ПС)}: формируют и принимают первичную информацию (речь, видео, данные).
+  \item \textbf{Передатчик (Пер.)}: преобразование в электрический сигнал, кодирование, модуляция, усиление, фильтрация, согласование со средой.
+  \item \textbf{Среда передачи (КС)}: радиоэфир, коаксиал, витая пара, оптоволокно; вносит затухание, искажения и аддитивный шум: $y(t) = x(t) + n(t)$.
+  \item \textbf{Приёмник (Пр.)}: фильтрация, усиление, преобразование частоты, демодуляция, декодирование и синхронизация.
+\end{itemize}
+
+\qitem{4}{Основные операции над сигналами в каналах радиосвязи.}
+В каналах радиосвязи выполняются линейные (принцип суперпозиции), нелинейные и дискретные операции:
+\begin{itemize}
+  \item \textbf{Усиление} (линейная/активная): $y(t) = K x(t)$, $K > 1$ — увеличение мощности/амплитуды.
+  \item \textbf{Фильтрация / частотная селекция} (линейная): $Y(\mathrm{j}\omega) = K(\mathrm{j}\omega) X(\mathrm{j}\omega)$ — выделение полезного спектра и подавление помех.
+  \item \textbf{Модуляция / демодуляция} (нелинейная или параметрическая): перенос сообщения в параметры несущей (АМ, ЧМ, ФМ) и обратное выделение.
+  \item \textbf{Преобразование частоты (гетеродинирование)}: перемножение сигнала с гетеродином даёт комбинационные частоты $\lvert \omega_{\text{с}} \pm \omega_{\text{г}} \rvert$ (выделение ПЧ).
+  \item \textbf{Детектирование} (нелинейная): восстановление огибающей (амплитудный детектор) или фазы/частоты.
+  \item \textbf{Дискретизация, квантование, кодирование / декодирование}: переход к цифровой форме и защита от ошибок.
+  \item \textbf{Согласованная фильтрация и синхронизация}: максимизация $\mathrm{SNR}$ на выходе и подстройка фазы/частоты/тактов.
+\end{itemize}
+
+\qitem{5}{Виды элементов радиотехнических цепей.}
+Элемент цепи — идеализированная модель реального прибора с конечным числом выводов. Классификация по основным признакам:
+\begin{itemize}
+  \item \textbf{По числу полюсов}: двухполюсники ($R, L, C$, диод, источники), трёхполюсники (транзистор), четырёхполюсники (фильтры, усилители, трансформаторы), многополюсники.
+  \item \textbf{По энергетике}: пассивные ($\int_{-\infty}^{t} u(\tau)i(\tau)\,\mathrm{d}\tau \ge 0$ для всех $t$) и активные (способны отдавать энергию, содержат источники).
+  \item \textbf{По линейности}: линейные (выполнен принцип суперпозиции) и нелинейные (характеристики зависят от амплитуды сигнала).
+  \item \textbf{По зависимости от времени}: стационарные (постоянные параметры) и параметрические ($R(t), C(t), L(t)$).
+  \item \textbf{По инерционности}: резистивные (безынерционные, алгебраическая связь $u$ и $i$) и реактивные (инерционные, $C$ и $L$, накапливают энергию).
+  \item \textbf{По распределению параметров}: с сосредоточенными ($l \ll \lambda$) и с распределёнными ($l \gtrsim \lambda$, длинные линии) параметрами.
+\end{itemize}
+
+\qitem{6}{Что такое независимые и управляемые активные элементы цепей? Их виды.}
+Активные элементы (источники) поддерживают на своих зажимах заданное напряжение или ток, отдавая энергию в цепь.
+\begin{itemize}
+  \item \textbf{Независимые источники}: величина ЭДС $e(t)$ или тока $j(t)$ не зависит от других токов и напряжений схемы (идеальный источник напряжения ИН, идеальный источник тока ИТ).
+  \item \textbf{Управляемые (зависимые) источники (УИ)}: выходное напряжение или ток линейно (или нелинейно) зависят от управляющего тока $i_{\text{у}}$ или напряжения $u_{\text{у}}$ в другой ветви цепи; применяются для моделирования транзисторов, ОУ и активных ЧП.
+\end{itemize}
+Четыре вида линейных управляемых источников:
+\begin{itemize}
+  \item \textbf{ИНУН} (управляемый напряжением): $u_2 = \mu u_1$ ($\mu$ — безразм., модель ОУ).
+  \item \textbf{ИНУТ} (управляемый током): $u_2 = r i_1$ ($r$ — [Ом], трансимпедансный усилитель).
+  \item \textbf{ИТУН} (управляемый напряжением): $i_2 = S u_1$ ($S$ — [См], крутизна; модель полевого/биполярного транзистора).
+  \item \textbf{ИТУТ} (управляемый током): $i_2 = \beta i_1$ ($\beta$ — безразм., модель биполярного транзистора).
+\end{itemize}
+
+\qitem{7}{Вольт-амперные характеристики и параметры идеальных и реальных источников напряжения.}
+Источник напряжения моделируется ЭДС $E$ и внутренним сопротивлением $R_{\text{вн}}$.
+\begin{itemize}
+  \item \textbf{Идеальный ИН}: $U = E = \mathrm{const}$ при любом $I$ (вертикальная прямая на ВАХ $I(U)$); $R_{\text{вн}} = \lvert \mathrm{d}U/\mathrm{d}I \rvert = 0$, $I_{\text{кз}} \to \infty$.
+  \item \textbf{Реальный ИН}: последовательное соединение идеального ИН с $R_{\text{вн}}$; падающая линейная ВАХ:
+  \[
+  U = E - R_{\text{вн}} I, \qquad U_{\text{хх}} = E, \qquad I_{\text{кз}} = \frac{E}{R_{\text{вн}}}, \qquad R_{\text{вн}} = \frac{U_{\text{хх}}}{I_{\text{кз}}} = \left\lvert \frac{\mathrm{d}U}{\mathrm{d}I} \right\rvert.
+  \]
+  \item Режим источника напряжения: $R_{\text{вн}} \ll R_{\text{н}}$ (стабильность $U \approx E$).
+\end{itemize}
+\imgfig{rtcs_fig_06.png}
+
+\qitem{8}{Вольт-амперные характеристики и параметры идеальных и реальных источников тока.}
+Источник тока моделируется током источника $J$ и внутренним сопротивлением $R_{\text{вн}}$ (проводимостью $G_{\text{вн}} = 1/R_{\text{вн}}$).
+\begin{itemize}
+  \item \textbf{Идеальный ИТ}: $I = J = \mathrm{const}$ при любом $U$ (горизонтальная прямая на ВАХ $I(U)$); $G_{\text{вн}} = 0$, $R_{\text{вн}} \to \infty$, $U_{\text{хх}} \to \infty$.
+  \item \textbf{Реальный ИТ}: параллельное соединение идеального ИТ с $R_{\text{вн}}$ (или $G_{\text{вн}}$); падающая линейная ВАХ:
+  \[
+  I = J - G_{\text{вн}} U = J - \frac{U}{R_{\text{вн}}}, \qquad I_{\text{кз}} = J, \qquad U_{\text{хх}} = J R_{\text{вн}}, \qquad R_{\text{вн}} = \frac{U_{\text{хх}}}{I_{\text{кз}}}.
+  \]
+  \item \textbf{Эквивалентность реальных ИН и ИТ}: $J = E/R_{\text{вн}}$ при том же $R_{\text{вн}}$ (см. рис. в вопросе~7).
+  \item Режим источника тока: $R_{\text{вн}} \gg R_{\text{н}}$ (стабильность $I \approx J$).
+\end{itemize}
+
+\qitem{9}{Суть и приложения теоремы Тевенена.}
+Любой линейный активный двухполюсник относительно пары выводов эквивалентен реальному источнику напряжения: последовательному соединению идеального ИН $E^*$ и внутреннего сопротивления $R^*$ (на переменном токе — импеданса $Z^*$).
+\[
+E^* = U_{\text{хх}}, \qquad R^* = R_{\text{экв}} = \frac{U_{\text{хх}}}{I_{\text{кз}}} \quad (\text{или } Z^* = \dot{U}_{\text{хх}}/\dot{I}_{\text{кз}}).
+\]
+\begin{itemize}
+  \item Нахождение $R^*$ ($Z^*$): обнулить все независимые источники (ИН $\to$ КЗ, ИТ $\to$ ХХ), зависимые — \textbf{оставить}; либо найти отношение $U_{\text{хх}}/I_{\text{кз}}$.
+  \item \textbf{Ограничение}: цепь должна быть линейной; нагрузка не должна иметь магнитной связи или управляемой зависимости от элементов внутри двухполюсника.
+  \item \textbf{Приложения}: расчёт тока в одной выделенной ветви, анализ делителей, согласование нагрузки на максимум мощности ($R_{\text{н}} = R^*$, в комплексной форме $Z_{\text{н}} = (Z^*)^*$).
+\end{itemize}
+\imgfig{rtcs_fig_07.png}
+
+\qitem{10}{Суть и приложения теоремы Нортона.}
+Дуальная теорема Тевенена: любой линейный активный двухполюсник относительно пары выводов эквивалентен реальному источнику тока — параллельному соединению идеального ИТ $J^*$ и внутреннего сопротивления $R^*$ (проводимости $G^* = 1/R^*$, или адмиттанса $Y^*$).
+\[
+J^* = I_{\text{кз}} = \frac{E^*}{R^*}, \qquad R^* = R_{\text{экв}} = \frac{U_{\text{хх}}}{I_{\text{кз}}}, \qquad G^* = \frac{1}{R^*}.
+\]
+\begin{itemize}
+  \item $R^*$ находится тем же способом, что и в теореме Тевенена (независимые ИН $\to$ КЗ, ИТ $\to$ ХХ, зависимые остаются).
+  \item Взаимный переход Тевенен $\leftrightarrow$ Нортон: $E^* = J^* R^*$, $J^* = E^*/R^*$ (при $R^* \neq 0, \infty$).
+  \item \textbf{Приложения}: расчёт параллельно соединённых ветвей, метод узловых напряжений, моделирование выходных каскадов транзисторов и фотодиодов, согласование $Y_{\text{н}} = (Y^*)^*$.
+\end{itemize}
+
+\qgrp{Характеристики элементов и энергетика}
+
+\qitem{11}{Вольт-амперные характеристики и параметры линейных и нелинейных резистивных двухполюсников.}
+Резистивный (безынерционный) двухполюсник задаётся алгебраической связью $i = i(u)$ или $u = u(i)$ (ВАХ), без производных и интегралов.
+\begin{itemize}
+  \item \textbf{Линейный стационарный резистор}: прямая через начало координат, $u = R i$, $i = G u$, $G = 1/R$.
+  \item \textbf{Нелинейный резистор}: криволинейная ВАХ (диод, варистор, туннельный диод); характеризуется двумя сопротивлениями (и проводимостями) в рабочей точке $(U_0, I_0)$:
+  \[
+  R_{\text{ст}} = \frac{U_0}{I_0}, \quad G_{\text{ст}} = \frac{I_0}{U_0}, \qquad R_{\text{диф}} = \left.\frac{\mathrm{d}u}{\mathrm{d}i}\right|_{U_0, I_0}, \quad G_{\text{диф}} = \left.\frac{\mathrm{d}i}{\mathrm{d}u}\right|_{U_0, I_0}.
+  \]
+  \item На падающем участке ВАХ $R_{\text{диф}} < 0$ (используется в генераторах и триггерах).
+\end{itemize}
+
+\qitem{12}{Вольт-кулонные характеристики и параметры линейных и нелинейных емкостных двухполюсников.}
+Емкостной двухполюсник накапливает энергию в электрическом поле; задаётся вольт-кулонной характеристикой (ВКУХ) $q = q(u)$, причём $i(t) = \mathrm{d}q/\mathrm{d}t$.
+\begin{itemize}
+  \item \textbf{Линейный конденсатор}: прямая $q = C u$, $C = \mathrm{const}$ [Ф], энергия $W_C = \frac{1}{2}Cu^2 = \frac{q^2}{2C}$.
+  \item \textbf{Нелинейный конденсатор} (варикап, сегнетоэлектрик): криволинейная ВКУХ $q(u)$; в рабочей точке $U_0$:
+  \[
+  C_{\text{ст}} = \frac{q(U_0)}{U_0}, \qquad C_{\text{диф}}(u) = \left.\frac{\mathrm{d}q}{\mathrm{d}u}\right|_{u = U_0}.
+  \]
+  \item Энергия нелинейной ёмкости: $W_C(q) = \int_0^q u(q')\,\mathrm{d}q'$.
+\end{itemize}
+
+\qitem{13}{Вебер-амперные характеристики и параметры линейных и нелинейных индуктивных двухполюсников.}
+Индуктивный двухполюсник накапливает энергию в магнитном поле; задаётся вебер-амперной характеристикой (ВбАХ) $\Psi = \Psi(i)$ (потокосцепление [Вб]), причём $u(t) = \mathrm{d}\Psi/\mathrm{d}t$.
+\begin{itemize}
+  \item \textbf{Линейная катушка}: прямая $\Psi = L i$, $L = \mathrm{const}$ [Гн], энергия $W_L = \frac{1}{2}Li^2 = \frac{\Psi^2}{2L}$.
+  \item \textbf{Нелинейная катушка} (ферромагнитный сердечник, насыщение, гистерезис): криволинейная ВбАХ $\Psi(i)$; в рабочей точке $I_0$:
+  \[
+  L_{\text{ст}} = \frac{\Psi(I_0)}{I_0}, \qquad L_{\text{диф}}(i) = \left.\frac{\mathrm{d}\Psi}{\mathrm{d}i}\right|_{i = I_0}.
+  \]
+  \item Энергия нелинейной индуктивности: $W_L(\Psi) = \int_0^\Psi i(\Psi')\,\mathrm{d}\Psi'$.
+\end{itemize}
+
+\qitem{14}{Связь между индуктивностью катушки и числом ее витков при сильной и слабой связи между витками.}
+Полное потокосцепление катушки из $N$ одинаковых витков складывается из собственных ($L_k$) и взаимных ($M_{km}$) потоков:
+\[
+L = \frac{\Psi}{i} = \sum_{k=1}^{N} L_k + \sum_{k=1}^{N}\sum_{m \ne k} M_{km}.
+\]
+\begin{itemize}
+  \item \textbf{Сильная магнитная связь} ($k \approx 1$, общий магнитный поток $\Phi$ пронизывает все витки, например катушка на замкнутом сердечнике или плотная намотка): $M_{km} \approx L_1$, поэтому
+  \[
+  L = \frac{N^2}{\mathcal{R}_{\text{м}}} = \frac{\mu_0 \mu S}{l}\,N^2 = N^2 L_1 \propto N^2.
+  \]
+  \item \textbf{Слабая магнитная связь} ($k \ll 1$, витки разнесены, $M_{km} \approx 0$):
+  \[
+  L \approx \sum_{k=1}^{N} L_k = N L_1 \propto N.
+  \]
+\end{itemize}
+
+\qitem{15}{Как вычисляется суммарная индуктивность двух последовательно включенных катушек при наличии и отсутствии связи между ними?}
+При последовательном соединении через катушки течёт общий ток $i(t)$, а напряжения складываются: $u = u_1 + u_2$.
+\begin{itemize}
+  \item \textbf{Без магнитной связи} ($M = 0$): $L_\Sigma = L_1 + L_2$.
+  \item \textbf{С магнитной связью} (взаимная индуктивность $M$):
+  \[
+  L_{\text{согл}} = L_1 + L_2 + 2M \;\;(\text{согласное}), \qquad L_{\text{встр}} = L_1 + L_2 - 2M \;\;(\text{встречное}).
+  \]
+  \item Коэффициент магнитной связи: $M = k\sqrt{L_1 L_2}$, $0 \le k \le 1$ (из неотрицательности энергии $W \ge 0 \Leftrightarrow M^2 \le L_1 L_2$).
+\end{itemize}
+
+\qitem{16}{Результирующая вольт-амперная характеристика последовательно и параллельно соединенных линейных и нелинейных резистивных двухполюсников.}
+Для двух резисторов с ВАХ $u_1(i)$, $u_2(i)$ (или $i_1(u)$, $i_2(u)$):
+\begin{itemize}
+  \item \textbf{Последовательное соединение} ($i = i_1 = i_2$, $u = u_1 + u_2$): напряжения складываются \textbf{при одном и том же токе} (графически — по горизонтали): $u_\Sigma(i) = u_1(i) + u_2(i)$. Для линейных: $R_\Sigma = R_1 + R_2$.
+  \item \textbf{Параллельное соединение} ($u = u_1 = u_2$, $i = i_1 + i_2$): токи складываются \textbf{при одном и том же напряжении} (графически — по вертикали): $i_\Sigma(u) = i_1(u) + i_2(u)$. Для линейных: $G_\Sigma = G_1 + G_2$, $R_\Sigma = \frac{R_1 R_2}{R_1 + R_2}$.
+\end{itemize}
+Для нелинейных элементов результирующая ВАХ также может быть построена графически; при наличии $S$- или $N$-образных участков возможна неоднозначность (гистерезис/переключение).
+
+\qitem{17}{Связь между $i(t)$ и $u(t)$ для линейных и параметрических резисторов.}
+Для любого резистивного элемента связь $u(t)$ и $i(t)$ мгновенна (безынерционна):
+\begin{itemize}
+  \item \textbf{Линейный стационарный}: $u(t) = R i(t)$, $i(t) = G u(t)$, $R = 1/G = \mathrm{const}$.
+  \item \textbf{Параметрический}: $u(t) = R(t)\,i(t)$, $i(t) = G(t)\,u(t)$, $G(t) = 1/R(t)$ — сопротивление заданным образом меняется во времени под действием внешнего управляющего сигнала.
+  \item Принцип суперпозиции выполняется для обоих видов; \textbf{инвариантность ко времени} (стационарность) для параметрического резистора нарушается (возникают новые частоты — смешение/модуляция).
+\end{itemize}
+
+\qitem{18}{Связь между $i(t)$ и $u(t)$ для линейных, нелинейных и параметрических емкостных двухполюсников.}
+Общий закон сохранения заряда: $i(t) = \mathrm{d}q/\mathrm{d}t$.
+\begin{itemize}
+  \item \textbf{Линейный стационарный} ($q = Cu$):
+  \[
+  i(t) = C\frac{\mathrm{d}u(t)}{\mathrm{d}t}, \qquad u(t) = u(t_0) + \frac{1}{C}\int_{t_0}^{t} i(\tau)\,\mathrm{d}\tau.
+  \]
+  \item \textbf{Нелинейный} ($q = q(u)$): $i(t) = \frac{\mathrm{d}q}{\mathrm{d}u}\frac{\mathrm{d}u}{\mathrm{d}t} = C_{\text{диф}}(u)\,\frac{\mathrm{d}u(t)}{\mathrm{d}t}$.
+  \item \textbf{Параметрический} ($q = C(t)u(t)$):
+  \[
+  i(t) = \frac{\mathrm{d}}{\mathrm{d}t}\bigl[C(t)\,u(t)\bigr] = C(t)\frac{\mathrm{d}u(t)}{\mathrm{d}t} + u(t)\frac{\mathrm{d}C(t)}{\mathrm{d}t}, \qquad u(t) = \frac{1}{C(t)}\!\left[q(t_0) + \int_{t_0}^{t} i(\tau)\,\mathrm{d}\tau\right].
+  \]
+\end{itemize}
+Член $u\,\mathrm{d}C/\mathrm{d}t$ позволяет осуществлять энергообмен с накачкой (параметрическое усиление).
+
+\qitem{19}{Связь между $i(t)$ и $u(t)$ для линейных, нелинейных и параметрических индуктивных двухполюсников.}
+Общий закон электромагнитной индукции Фарадея: $u(t) = \mathrm{d}\Psi/\mathrm{d}t$.
+\begin{itemize}
+  \item \textbf{Линейный стационарный} ($\Psi = Li$):
+  \[
+  u(t) = L\frac{\mathrm{d}i(t)}{\mathrm{d}t}, \qquad i(t) = i(t_0) + \frac{1}{L}\int_{t_0}^{t} u(\tau)\,\mathrm{d}\tau.
+  \]
+  \item \textbf{Нелинейный} ($\Psi = \Psi(i)$): $u(t) = \frac{\mathrm{d}\Psi}{\mathrm{d}i}\frac{\mathrm{d}i}{\mathrm{d}t} = L_{\text{диф}}(i)\,\frac{\mathrm{d}i(t)}{\mathrm{d}t}$.
+  \item \textbf{Параметрический} ($\Psi = L(t)i(t)$):
+  \[
+  u(t) = \frac{\mathrm{d}}{\mathrm{d}t}\bigl[L(t)\,i(t)\bigr] = L(t)\frac{\mathrm{d}i(t)}{\mathrm{d}t} + i(t)\frac{\mathrm{d}L(t)}{\mathrm{d}t}, \qquad i(t) = \frac{1}{L(t)}\!\left[\Psi(t_0) + \int_{t_0}^{t} u(\tau)\,\mathrm{d}\tau\right].
+  \]
+\end{itemize}
+
+\qitem{20}{Энергетические соотношения для постоянного резистора в случае синусоидального сигнала.}
+При $u(t) = U_m\cos(\omega t + \varphi)$ и $i(t) = I_m\cos(\omega t + \varphi)$ ($I_m = U_m/R$, сдвиг фаз $\Delta\varphi = 0$):
+\[
+p(t) = u(t)i(t) = \frac{U_m I_m}{2}\bigl[1 + \cos(2\omega t + 2\varphi)\bigr] \ge 0,
+\]
+\[
+P = \frac{1}{T}\int_0^T p(t)\,\mathrm{d}t = U_{\text{д}} I_{\text{д}} = \frac{U_{\text{д}}^2}{R} = I_{\text{д}}^2 R = \frac{U_m^2}{2R} = \frac{I_m^2 R}{2}, \qquad Q_R = 0.
+\]
+Здесь действующие значения: $U_{\text{д}} = U_m/\sqrt{2}$, $I_{\text{д}} = I_m/\sqrt{2}$. Энергия за период $W_T = P T$ необратимо рассеивается в тепло.
+
+\qitem{21}{Энергетические соотношения для емкостного элемента в случае синусоидального сигнала.}
+При $u(t) = U_m\cos(\omega t + \varphi)$ ток опережает напряжение на $\pi/2$: $i(t) = \omega C U_m\cos(\omega t + \varphi + \pi/2)$, $I_m = \omega C U_m$.
+\[
+p(t) = u(t)i(t) = -\frac{U_m I_m}{2}\sin(2\omega t + 2\varphi), \qquad P = 0,
+\]
+\[
+Q_C = -U_{\text{д}} I_{\text{д}} = -\frac{U_m I_m}{2} = -\frac{U_m^2 \omega C}{2} = -\frac{I_m^2}{2\omega C} \;\;[\text{вар}],
+\]
+\[
+W_C(t) = \frac{C u^2(t)}{2} = \frac{C U_m^2}{4}\bigl[1 + \cos(2\omega t + 2\varphi)\bigr], \qquad W_{C,\max} = \frac{C U_m^2}{2} = \frac{|Q_C|}{\omega}.
+\]
+Мгновенная мощность знакопеременна с частотой $2\omega$: за период энергия дважды запасается и возвращается в источник без потерь.
+
+\qitem{22}{Энергетические соотношения для индуктивного элемента в случае синусоидального сигнала.}
+При $i(t) = I_m\cos(\omega t + \varphi)$ напряжение опережает ток на $\pi/2$: $u(t) = \omega L I_m\cos(\omega t + \varphi + \pi/2)$, $U_m = \omega L I_m$.
+\[
+p(t) = u(t)i(t) = -\frac{U_m I_m}{2}\sin(2\omega t + 2\varphi), \qquad P = 0,
+\]
+\[
+Q_L = +U_{\text{д}} I_{\text{д}} = +\frac{U_m I_m}{2} = +\frac{I_m^2 \omega L}{2} = +\frac{U_m^2}{2\omega L} \;\;[\text{вар}],
+\]
+\[
+W_L(t) = \frac{L i^2(t)}{2} = \frac{L I_m^2}{4}\bigl[1 + \cos(2\omega t + 2\varphi)\bigr], \qquad W_{L,\max} = \frac{L I_m^2}{2} = \frac{Q_L}{\omega}.
+\]
+В среднем за период активная мощность равна нулю; происходит бездиссипативный обмен энергией с источником на частоте $2\omega$.
+
+\qgrp{Комплексный метод, законы и четырёхполюсники}
+
+\qitem{23}{Комплексное, векторное и спектральное представления синусоидального (гармонического) сигнала.}
+Гармонический сигнал $u(t) = U_m\cos(\omega_0 t + \varphi)$ допускает три эквивалентных описания:
+\begin{itemize}
+  \item \textbf{Комплексное} (формула Эйлера): $u(t) = \operatorname{Re}\bigl[\dot{U}_m \mathrm{e}^{\mathrm{j}\omega_0 t}\bigr]$, где комплексная амплитуда $\dot{U}_m = U_m \mathrm{e}^{\mathrm{j}\varphi} = U_m\cos\varphi + \mathrm{j}U_m\sin\varphi$ (действующее значение: $\dot{U} = \dot{U}_m/\sqrt{2}$).
+  \item \textbf{Векторное}: вращающийся вектор $\vec{U}(t) = \dot{U}_m \mathrm{e}^{\mathrm{j}\omega_0 t}$ длиной $U_m$ и угловой скоростью $\omega_0$ (проекция на ось $\operatorname{Re}$ даёт $u(t)$); при $t = 0$ вектор изображается на \textbf{векторной диаграмме} (удобно для сложения колебаний одной частоты).
+  \item \textbf{Спектральное}:
+  \[
+  u(t) = \frac{U_m}{2}\mathrm{e}^{\mathrm{j}\varphi}\mathrm{e}^{\mathrm{j}\omega_0 t} + \frac{U_m}{2}\mathrm{e}^{-\mathrm{j}\varphi}\mathrm{e}^{-\mathrm{j}\omega_0 t}, \qquad U(\mathrm{j}\omega) = \pi U_m\bigl[\mathrm{e}^{\mathrm{j}\varphi}\delta(\omega - \omega_0) + \mathrm{e}^{-\mathrm{j}\varphi}\delta(\omega + \omega_0)\bigr].
+  \]
+  Двусторонний спектр состоит из двух линий на $\pm\omega_0$ (амплитуды $U_m/2$, фазы $\pm\varphi$).
+\end{itemize}
+
+\qitem{24}{Сущность комплексного (символического) метода исследования цепей.}
+Метод переводит линейные дифференциальные уравнения в \textbf{алгебраические уравнения} над комплексными амплитудами (для установившегося гармонического режима одной частоты $\omega$):
+\[
+\frac{\mathrm{d}}{\mathrm{d}t} \longleftrightarrow \mathrm{j}\omega, \qquad \int (\cdot)\,\mathrm{d}t \longleftrightarrow \frac{1}{\mathrm{j}\omega}.
+\]
+\begin{itemize}
+  \item \textbf{Алгоритм}: (1)~заменить $e(t), j(t)$ на $\dot{E}_m, \dot{J}_m$, а элементы $R, L, C$ на импедансы $R, \mathrm{j}\omega L, 1/(\mathrm{j}\omega C)$; (2)~решить линейную алгебраическую систему (Ом, Кирхгоф, МКТ, МУН); (3)~вернуться к мгновенному сигналу: $i(t) = \operatorname{Re}\bigl[\dot{I}_m \mathrm{e}^{\mathrm{j}\omega t}\bigr] = \lvert\dot{I}_m\rvert\cos(\omega t + \arg\dot{I}_m)$.
+  \item \textbf{Границы применимости}: линейные стационарные цепи, установившийся синусоидальный режим; для несинусоидальных сигналов — через разложение в ряд/интеграл Фурье по принципу суперпозиции.
+\end{itemize}
+
+\qitem{25}{Закон Ома в комплексной форме.}
+Для пассивного участка линейной цепи в установившемся гармоническом режиме:
+\[
+\dot{U}_m = Z(\mathrm{j}\omega)\,\dot{I}_m, \qquad \dot{I}_m = Y(\mathrm{j}\omega)\,\dot{U}_m, \qquad Y(\mathrm{j}\omega) = \frac{1}{Z(\mathrm{j}\omega)}.
+\]
+(То же справедливо для действующих значений $\dot{U}, \dot{I}$.)
+\[
+Z(\mathrm{j}\omega) = R(\omega) + \mathrm{j}X(\omega) = \lvert Z \rvert \mathrm{e}^{\mathrm{j}\varphi}, \qquad Y(\mathrm{j}\omega) = G(\omega) + \mathrm{j}B(\omega) = \lvert Y \rvert \mathrm{e}^{-\mathrm{j}\varphi},
+\]
+где $\lvert Z \rvert = \sqrt{R^2 + X^2}$, $\varphi = \arg Z = \operatorname{arctg}(X/R)$.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{c|ccc}
+Элемент & $Z(\mathrm{j}\omega)$ & $Y(\mathrm{j}\omega)$ & $\varphi = \varphi_u - \varphi_i$ \\ \hline
+$R$ & $R$ & $1/R$ & $0$ \\
+$L$ & $\mathrm{j}\omega L$ & $1/(\mathrm{j}\omega L) = -\mathrm{j}/(\omega L)$ & $+\pi/2$ \\
+$C$ & $1/(\mathrm{j}\omega C) = -\mathrm{j}/(\omega C)$ & $\mathrm{j}\omega C$ & $-\pi/2$
+\end{tabular}
+\end{center}
+Для последовательной $RLC$-цепи: $Z(\mathrm{j}\omega) = R + \mathrm{j}\!\left(\omega L - \frac{1}{\omega C}\right) = R + \mathrm{j}(X_L - X_C)$.
+\imgfig{rtcs_fig_18.png}
+
+\qitem{26}{Топология цепи -- ветви, узлы, контуры. Правила Кирхгофа.}
+\begin{itemize}
+  \item \textbf{Ветвь} — участок цепи с одним и тем же током (число $B$). \textbf{Узел} — точка соединения трёх и более ветвей (число $N$). \textbf{Контур} — любой замкнутый путь по ветвям; число независимых контуров $M = B - (N - 1)$.
+  \item \textbf{1-й закон Кирхгофа (КЗТ)} (сохранение заряда): алгебраическая сумма токов в каждом узле равна нулю (независимых уравнений $N - 1$):
+  \[
+  \sum_{k} i_k(t) = 0, \qquad \sum_{k} \dot{I}_{m,k} = 0.
+  \]
+  \item \textbf{2-й закон Кирхгофа (КЗН)} (потенциальность поля): алгебраическая сумма падений напряжений вдоль любого замкнутого контура равна алгебраической сумме ЭДС в нём (независимых уравнений $M = B - N + 1$):
+  \[
+  \sum_{k \in \text{конт.}} u_k(t) = \sum_{k \in \text{конт.}} e_k(t), \qquad \sum_{k \in \text{конт.}} Z_k \dot{I}_{m,k} = \sum_{k \in \text{конт.}} \dot{E}_{m,k}.
+  \]
+\end{itemize}
+\imgfig{rtcs_fig_02.png}
+
+\qitem{27}{Сущность метода контурных токов при исследовании цепи.}
+Вводятся $M = B - N + 1$ независимых фиктивных \textbf{контурных токов} $\dot{I}_{\text{к}m}$, циркулирующих в независимых контурах (КЗТ выполняется автоматически). По КЗН записывается система из $M$ уравнений:
+\[
+\mathbf{Z}_{\text{к}}\,\dot{\mathbf{I}}_{\text{к}} = \dot{\mathbf{E}}_{\text{к}}, \qquad \text{т. е.} \quad \sum_{n=1}^{M} Z_{mn}\,\dot{I}_{\text{к}n} = \dot{E}_{\text{к}m}.
+\]
+\begin{itemize}
+  \item $Z_{mm}$ — сумма всех сопротивлений $m$-го контура (всегда со знаком «$+$»).
+  \item $Z_{mn}$ ($m \ne n$) — сопротивление общих ветвей $m$-го и $n$-го контуров («$+$», если токи сонаправлены; «$-$», если встречны). В пассивной цепи без УИ матрица симметрична: $Z_{mn} = Z_{nm}$.
+  \item $\dot{E}_{\text{к}m}$ — алгебраическая сумма ЭДС $m$-го контура («$+$», если совпадает с направлением обхода). Идеальные источники тока $\dot{J}$ лучше заранее перевести в ИН или пропустить через отдельный контур (с известным $\dot{I}_{\text{к}} = \dot{J}$).
+  \item Ток любой ветви равен алгебраической сумме проходящих через неё контурных токов.
+\end{itemize}
+
+\qitem{28}{Сущность метода узловых напряжений при исследовании цепи.}
+Один узел выбирают \textbf{опорным} (землёй, $\dot{\varphi}_0 = 0$), а в качестве неизвестных берут $N - 1$ напряжений (потенциалов) остальных узлов $\dot{\varphi}_k$ (КЗН выполняется автоматически). По КЗТ записывается система из $N - 1$ уравнений:
+\[
+\mathbf{Y}_{\text{у}}\,\dot{\boldsymbol{\varphi}} = \dot{\mathbf{J}}_{\text{у}}, \qquad \text{т. е.} \quad \sum_{n=1}^{N-1} Y_{mn}\,\dot{\varphi}_n = \dot{J}_{\text{у}m}.
+\]
+\begin{itemize}
+  \item $Y_{mm}$ — сумма проводимостей всех ветвей, сходящихся в $m$-м узле («$+$»); $Y_{mn}$ ($m \ne n$) — взятая с «$-$» сумма проводимостей ветвей между узлами $m$ и $n$ (в цепи без УИ $Y_{mn} = Y_{nm}$).
+  \item $\dot{J}_{\text{у}m}$ — алгебраическая сумма токов ИТ (и эквивалентных $\dot{E}_k Y_k$), \textbf{втекающих} в $m$-й узел.
+  \item \textbf{Метод двух узлов} ($N = 2$): $\dot{U}_{10} = \dfrac{\sum \dot{E}_k Y_k + \sum \dot{J}_k}{\sum Y_k}$.
+  \item Если к опорному узлу подключён идеальный ИН $\dot{E}$, потенциал второго зажима сразу известен ($\dot{\varphi}_k = \dot{E}$); между двумя неопорными узлами вводят \textbf{суперузел}. Удобнее МКТ при $N - 1 < M$.
+\end{itemize}
+
+\qitem{29}{Методика вывода дифференциального уравнения цепи. Общий вид такого уравнения и его параметры.}
+\textbf{Методика}: (1)~записать уравнения Кирхгофа и компонентные соотношения ($u_R=Ri_R$, $u_L=L\,\mathrm{d}i_L/\mathrm{d}t$, $i_C=C\,\mathrm{d}u_C/\mathrm{d}t$); (2)~ввести оператор $p := \mathrm{d}/\mathrm{d}t$ (интегрированию соответствует $1/p$); (3)~алгебраически исключить промежуточные переменные, оставив только реакцию $y(t)$ и вход $x(t)$; (4)~избавиться от дробей по $p$.
+\[
+a_n\frac{\mathrm{d}^n y}{\mathrm{d}t^n} + \dots + a_1\frac{\mathrm{d}y}{\mathrm{d}t} + a_0 y = b_r\frac{\mathrm{d}^r x}{\mathrm{d}t^r} + \dots + b_1\frac{\mathrm{d}x}{\mathrm{d}t} + b_0 x \iff A(p)\,y(t) = B(p)\,x(t).
+\]
+\begin{itemize}
+  \item \textbf{Порядок цепи} $n = N_L + N_C - n_L - n_C$ — число независимых реактивных элементов ($n_C$ — число независимых контуров только из $C$/ИН, $n_L$ — число узлов/сечений только из $L$/ИТ). Условие реализуемости: $r \le n$.
+  \item \textbf{Корни} характеристического уравнения $A(p) = 0$ (собственные частоты $p_k$) задают свободную составляющую $y_{\text{св}}(t)$; для устойчивой цепи $\operatorname{Re} p_k < 0$.
+  \item \textbf{Постоянная времени}: $\tau_k = 1/\lvert p_k \rvert$; для контура 2-го порядка: $y'' + 2\delta y' + \omega_0^2 y = B(p)x(t)$, добротность $Q = \omega_0/(2\delta)$.
+  \item Общее решение: $y(t) = y_{\text{прин}}(t) + y_{\text{св}}(t)$; статический коэффициент передачи при $\omega = 0$: $K(0) = b_0/a_0$.
+\end{itemize}
+
+\qitem{30}{Системы параметров четырехполюсника, их физический смысл.}
+Линейный четырёхполюсник (ЧП) связывает 4 переменные $(\dot{U}_1, \dot{I}_1, \dot{U}_2, \dot{I}_2)$; число способов выбрать 2 независимые равно $C_4^2 = 6$. (В системах $Z, Y, H, G$ оба тока $\dot{I}_1, \dot{I}_2$ направлены \textbf{внутрь} ЧП; в каскадной $A$ ток $\dot{I}_2$ направлен \textbf{наружу}.)
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\small
+\begin{tabular}{c|c|l|c}
+Сист. & Уравнение & Физический смысл / опыты & Взаимность \\ \hline
+$Z$ ($X$) & $\binom{\dot{U}_1}{\dot{U}_2} = \mathbf{Z}\binom{\dot{I}_1}{\dot{I}_2}$ & ХХ: $Z_{11}, Z_{22}$ — вх./вых., $Z_{12}, Z_{21}$ — перед. сопр. & $Z_{12}=Z_{21}$ \\
+$Y$ & $\binom{\dot{I}_1}{\dot{I}_2} = \mathbf{Y}\binom{\dot{U}_1}{\dot{U}_2}$ & КЗ: $Y_{11}, Y_{22}$ — вх./вых., $Y_{12}, Y_{21}$ — крут. ($\mathbf{Z}^{-1}$) & $Y_{12}=Y_{21}$ \\
+$H$ & $\binom{\dot{U}_1}{\dot{I}_2} = \mathbf{H}\binom{\dot{I}_1}{\dot{U}_2}$ & $h_{11}$ (вх., КЗ), $h_{21}$ ($K_I$, КЗ), $h_{12}$ (ОС, ХХ), $h_{22}$ (вых., ХХ) & $h_{12}=-h_{21}$ \\
+$G$ & $\binom{\dot{I}_1}{\dot{U}_2} = \mathbf{G}\binom{\dot{U}_1}{\dot{I}_2}$ & Дуальна к $H$: $\mathbf{G}=\mathbf{H}^{-1}$ & $g_{12}=-g_{21}$ \\
+$A$ & $\binom{\dot{U}_1}{\dot{I}_1} = \mathbf{A}\binom{\dot{U}_2}{\dot{I}_2}$ & Каскад ($\mathbf{A}_1\mathbf{A}_2$); $A_{11}$ — обр. $K_U$ (ХХ), $A_{22}$ — $K_I$ (КЗ) & $\det\mathbf{A}=1$ \\
+$B$ & $\binom{\dot{U}_2}{\dot{I}_2} = \mathbf{B}\binom{\dot{U}_1}{\dot{I}_1}$ & Обратная передачи ($\mathbf{B}=\mathbf{A}^{-1}$) & $\det\mathbf{B}=1$
+\end{tabular}
+\end{center}
+В $H$-системе: $h_{11}=\dot{U}_1/\dot{I}_1|_{\dot{U}_2=0}$, $h_{21}=\dot{I}_2/\dot{I}_1|_{\dot{U}_2=0}$, $h_{12}=\dot{U}_1/\dot{U}_2|_{\dot{I}_1=0}$, $h_{22}=\dot{I}_2/\dot{U}_2|_{\dot{I}_1=0}$. При соединении ЧП складываются $\mathbf{Z}$ (последоват.), $\mathbf{Y}$ (паралл.), перемножаются $\mathbf{A}$ (каскадно). Симметричный взаимный ЧП ($Z_{11}=Z_{22}$, $Y_{11}=Y_{22}$, $A_{11}=A_{22}$) имеет 2 независимых параметра (взаимный — 3, общий — 4).
+
+\qitem{31}{Простейшие эквивалентные схемы четырехполюсников.}
+\begin{itemize}
+  \item \textbf{Невзаимный ЧП} (2 управляемых источника):
+  \begin{itemize}
+    \item в $H$-параметрах (модель транзистора): вход — последовательно $h_{11}$ и ИНУН $h_{12}\dot{U}_2$; выход — параллельно $h_{22}$ и ИТУТ $h_{21}\dot{I}_1$ ($\beta = h_{21}$);
+    \item в $Z$ ($X$)-параметрах: два контура с $X_{11} + X_{12}\dot{I}_2$ и $X_{22} + X_{21}\dot{I}_1$ (в $Y$-параметрах — дуально с $Y_{11}, Y_{22}$ и двумя ИТУН).
+  \end{itemize}
+  \item \textbf{Взаимный пассивный ЧП} (3 элемента без УИ) — $T$- («звезда») и $\Pi$-образная («треугольник») схемы:
+  \[
+  T\text{-схема: } Z_3 = Z_{12},\; Z_1 = Z_{11}-Z_{12},\; Z_2 = Z_{22}-Z_{12}; \qquad
+  \Pi\text{-схема: } Y_3 = -Y_{12},\; Y_1 = Y_{11}+Y_{12},\; Y_2 = Y_{22}+Y_{12}.
+  \]
+  \item \textbf{Преобразование «треугольник $\leftrightarrow$ звезда»} ($Z_a = 1/Y_1$, $Z_b = 1/Y_2$, $Z_c = 1/Y_3$):
+  \[
+  Z_1 = \frac{Z_a Z_c}{Z_a+Z_b+Z_c}, \quad Z_2 = \frac{Z_b Z_c}{Z_a+Z_b+Z_c}, \quad Z_3 = \frac{Z_a Z_b}{Z_a+Z_b+Z_c}; \qquad
+  Z_a = Z_1 + Z_3 + \frac{Z_1 Z_3}{Z_2} \;\;(\text{и цикл.}).
+  \]
+\end{itemize}
+\imgfig{rtcs_fig_14.png}
+
+\qgrp{Временной и частотный анализ цепей}
+
+\qitem{32}{Понятие и свойства функции включения $1(t)$ и ее использование при исследовании цепей.}
+Функция включения (единичный скачок Хевисайда) описывает мгновенное включение постоянного единичного воздействия в момент $t = 0$:
+\[
+1(t) = \begin{cases} 0, & t < 0, \\ 1, & t > 0 \end{cases} \qquad \bigl(1(0) \text{ — условно } 1/2 \text{ или не определено}\bigr).
+\]
+\begin{itemize}
+  \item \textbf{Свойства}: $1'(t) = \delta(t)$ (в обобщённом смысле); $\int_{-\infty}^{t} 1(\tau)\,\mathrm{d}\tau = t\,1(t)$; сдвиг $1(t - t_0)$ равен 1 при $t > t_0$; прямоугольный импульс длительностью $\tau$: $\Pi(t) = 1(t) - 1(t - \tau)$.
+  \item \textbf{Преобразования}: $\mathcal{L}\{1(t)\} = 1/p$, $\mathcal{F}\{1(t)\} = \pi\delta(\omega) + 1/(\mathrm{j}\omega)$.
+  \item \textbf{Применение}: формализация момента коммутации ($x(t)\cdot 1(t)$), запись кусочно-гладких сигналов и импульсов, определение переходной характеристики $h_0(t)$ цепи.
+\end{itemize}
+
+\qitem{33}{Понятие и свойства дельта-функции $\delta(t)$ и ее использование при исследовании цепей.}
+Дельта-функция Дирака $\delta(t)$ — обобщённая функция, задаваемая как предел узкого импульса единичной площади (прямоугольника или гауссиана) при $\Delta t \to 0$:
+\[
+\delta(t) = 0 \text{ при } t \ne 0, \qquad \int_{-\infty}^{+\infty} \delta(t)\,\mathrm{d}t = 1, \qquad \delta(t) = \frac{\mathrm{d}\,1(t)}{\mathrm{d}t}.
+\]
+\begin{itemize}
+  \item \textbf{Фильтрующее свойство}: $\int_{-\infty}^{+\infty} f(t)\,\delta(t - t_0)\,\mathrm{d}t = f(t_0)$ (для $f$, непрерывной в $t_0$).
+  \item \textbf{Чётность и масштаб}: $\delta(-t) = \delta(t)$, $\delta(at) = \frac{1}{\lvert a \rvert}\delta(t)$, $t\,\delta(t) = 0$.
+  \item \textbf{Преобразования}: $\mathcal{L}\{\delta(t)\} = 1$, $\mathcal{F}\{\delta(t)\} = 1$ (равномерный спектр всех частот).
+  \item \textbf{Применение}: определение импульсной характеристики $h(t)$, представление любого сигнала суммой импульсов (свёртка), описание скачков производных и импульсных спектров гармоник.
+\end{itemize}
+
+\qitem{34}{Понятие переходной характеристики и ее применение при анализе и синтезе цепей.}
+\textbf{Переходная характеристика} $h_0(t)$ — отклик линейной стационарной цепи с нулевыми начальными условиями на единичный скачок $x(t) = 1(t)$ (для причинной цепи $h_0(t) \equiv 0$ при $t < 0$).
+\[
+h_0(t) = \int_{-\infty}^{t} h(\tau)\,\mathrm{d}\tau, \qquad h(t) = \frac{\mathrm{d}h_0(t)}{\mathrm{d}t}, \qquad \mathcal{L}\{h_0(t)\} = \frac{H(p)}{p}.
+\]
+\begin{itemize}
+  \item \textbf{Примеры}: интегрирующая $RC$-цепь: $h_0(t) = (1 - \mathrm{e}^{-t/RC})\,1(t)$; дифференцирующая $RC$-цепь: $h_0(t) = \mathrm{e}^{-t/RC}\,1(t)$.
+  \item \textbf{Диагностика}: $h_0(0^+) = \lim_{p\to\infty} H(p)$ (при $r = n$ скачок проходит мгновенно; при $r < n$ имеем $h_0(0^+) = 0$); $h_0(\infty) = H(0) = K(0)$ (коэффициент передачи на постоянном токе).
+  \item \textbf{Применение}: расчёт реакции на произвольный сигнал (интеграл Дюамеля), оценка времени установления (фронта), выброса и перерегулирования при анализе и синтезе усилителей и фильтров.
+\end{itemize}
+
+\qitem{35}{Понятие импульсной переходной характеристики и ее применение при анализе и синтезе цепей.}
+\textbf{Импульсная переходная характеристика (ИХ)} $h(t)$ — реакция линейной стационарной цепи с нулевыми начальными условиями на дельта-импульс $x(t) = \delta(t)$; полный временной паспорт цепи.
+\[
+y(t) = (x * h)(t) = \int_{-\infty}^{+\infty} x(\tau)\,h(t - \tau)\,\mathrm{d}\tau = \int_{-\infty}^{+\infty} x(t - \tau)\,h(\tau)\,\mathrm{d}\tau.
+\]
+\begin{itemize}
+  \item \textbf{Связь с другими характеристиками}: $h(t) = h_0'(t)$; $K(\mathrm{j}\omega) = \mathcal{F}\{h(t)\}$; $H(p) = \mathcal{L}\{h(t)\}$.
+  \item \textbf{Причинность}: $h(t) = 0$ при $t < 0$ (для причинного входа верхний предел свёртки — $t$, нижний — $0$).
+  \item \textbf{Устойчивость (BIBO)}: $\int_{-\infty}^{+\infty} \lvert h(t) \rvert\,\mathrm{d}t < \infty$.
+  \item \textbf{Применение}: расчёт реакции через свёртку, построение КИХ- и БИХ-фильтров, согласованный фильтр ($h_{\text{согл}}(t) = k\,s(T - t)$).
+\end{itemize}
+
+\qitem{36}{Что такое интеграл Дюамеля? Формы его записи.}
+Интеграл Дюамеля выражает реакцию $y(t)$ линейной стационарной цепи (с нулевыми НУ) на произвольное воздействие $x(t)$, включённое при $t = 0$, через переходную характеристику $h_0(t)$. Четыре эквивалентные формы (для гладкого $x(t)$ при $t > 0$):
+\[
+\begin{aligned}
+\text{1)}\;\; y(t) &= x(0^+)\,h_0(t) + \int_{0}^{t} x'(\tau)\,h_0(t - \tau)\,\mathrm{d}\tau, \\
+\text{2)}\;\; y(t) &= x(0^+)\,h_0(t) + \int_{0}^{t} x'(t - \tau)\,h_0(\tau)\,\mathrm{d}\tau, \\
+\text{3)}\;\; y(t) &= x(t)\,h_0(0^+) + \int_{0}^{t} x(\tau)\,h_0'(t - \tau)\,\mathrm{d}\tau, \\
+\text{4)}\;\; y(t) &= x(t)\,h_0(0^+) + \int_{0}^{t} x(t - \tau)\,h_0'(\tau)\,\mathrm{d}\tau.
+\end{aligned}
+\]
+\begin{itemize}
+  \item При наличии скачков $\Delta x_k = x(t_k^+) - x(t_k^-)$ в точках $0 < t_k < t$ в 1-ю форму добавляется $\sum_k \Delta x_k\,h_0(t - t_k)\,1(t - t_k)$ (используют регулярную производную $x'_{\text{рег}}$).
+  \item Формы 1–2 удобны при простом $x'(t)$; формы 3–4 удобны при простом $h_0'(t) = h(t)$ и разрывном $x(t)$.
+\end{itemize}
+
+\qitem{37}{Понятие и использование комплексного коэффициента передачи цепи и ее АЧХ и ФЧХ.}
+\textbf{Комплексный коэффициент передачи} $K(\mathrm{j}\omega)$ связывает комплексные амплитуды (или спектры) выхода и входа линейной стационарной цепи:
+\[
+K(\mathrm{j}\omega) = \frac{\dot{Y}_m}{\dot{X}_m} = \frac{Y(\mathrm{j}\omega)}{X(\mathrm{j}\omega)} = \mathcal{F}\{h(t)\} = K(\omega)\,\mathrm{e}^{\mathrm{j}\varphi(\omega)}.
+\]
+\begin{itemize}
+  \item \textbf{АЧХ}: $K(\omega) = \lvert K(\mathrm{j}\omega) \rvert$ (в децибелах: $20\lg K(\omega)$); \textbf{ФЧХ}: $\varphi(\omega) = \arg K(\mathrm{j}\omega)$.
+  \item \textbf{Симметрия} (для цепи с вещественным $h(t)$): $K(-\omega) = K(\omega)$ (чётная), $\varphi(-\omega) = -\varphi(\omega)$ (нечётная), $K(-\mathrm{j}\omega) = K^*(\mathrm{j}\omega)$.
+  \item \textbf{Задержки}: фазовая $\tau_{\text{ф}}(\omega) = -\varphi(\omega)/\omega$, групповая $\tau_{\text{г}}(\omega) = -\mathrm{d}\varphi(\omega)/\mathrm{d}\omega$.
+  \item \textbf{Неискажающая передача}: $K(\omega) = K_0 = \mathrm{const}$ и $\varphi(\omega) = -\omega t_0$ ($\tau_{\text{ф}} = \tau_{\text{г}} = t_0 = \mathrm{const}$) в полосе сигнала. Полоса пропускания $\Delta f$ обычно задаётся по уровню $0{,}707\,K_{\max}$ ($-3\,\text{дБ}$).
+\end{itemize}
+\imgfig{rtcs_fig_19.png}
+
+\qitem{38}{Что такое нули и полюсы коэффициента передачи цепи? Какие сведения о цепи заключены в них?}
+Передаточная функция $H(p) = K(\mathrm{j}\omega)\big|_{\mathrm{j}\omega \to p}$ линейной цепи с сосредоточенными параметрами — дробно-рациональная функция комплексной переменной $p = \sigma + \mathrm{j}\omega$:
+\[
+H(p) = \frac{B(p)}{A(p)} = K_0\,\frac{\prod_{k=1}^{r}(p - z_k)}{\prod_{m=1}^{n}(p - p_m)}, \qquad r \le n.
+\]
+\textbf{Нули} $z_k$ ($\circ$) — корни $B(p) = 0$ ($H(z_k)=0$); \textbf{полюсы} $p_m$ ($\times$) — корни $A(p) = 0$ ($\lvert H(p_m)\rvert \to \infty$). Комплексные корни всегда идут сопряжёнными парами.
+\begin{itemize}
+  \item \textbf{Устойчивость} (только по полюсам): все $\operatorname{Re} p_m < 0$ — устойчива; простой полюс на оси $\mathrm{j}\omega$ — граница; $\operatorname{Re} p_m > 0$ или кратный на $\mathrm{j}\omega$ — неустойчива.
+  \item \textbf{Собственные процессы}: $p_m = -\alpha$ $\to$ $\mathrm{e}^{-\alpha t}$ ($\tau = 1/\alpha$); $p = -\alpha \pm \mathrm{j}\omega_{\text{с}}$ $\to$ $\mathrm{e}^{-\alpha t}\cos(\omega_{\text{с}} t + \psi)$, $Q \approx \omega_{\text{с}}/(2\alpha)$.
+  \item \textbf{Тип фильтра}: $z = \pm \mathrm{j}\omega_k$ — провал АЧХ до нуля (режектор); $z = 0$ — ФВЧ/ПФ; спад АЧХ при $\omega \to \infty$ составляет $-20(n-r)\,\text{дБ/дек}$.
+  \item \textbf{Минимально-фазовая цепь}: все нули лежат в левой полуплоскости ($\operatorname{Re} z_k \le 0$).
+  \item \textbf{Геометрический расчёт}: из $\mathrm{j}\omega - z_k = R_k \mathrm{e}^{\mathrm{j}\theta_k}$ и $\mathrm{j}\omega - p_m = r_m \mathrm{e}^{\mathrm{j}\psi_m}$:
+  \[
+  \lvert K(\mathrm{j}\omega) \rvert = \lvert K_0 \rvert\,\frac{\prod_{k=1}^{r} R_k}{\prod_{m=1}^{n} r_m}, \qquad \varphi(\omega) = \arg K_0 + \sum_{k=1}^{r} \theta_k - \sum_{m=1}^{n} \psi_m.
+  \]
+\end{itemize}
+\imgfig{rtcs_fig_20.png}
+
+
+\qitem{39}{Что такое минимально-фазовая цепь? Ее свойства, примеры таких цепей.}
+\textbf{Минимально-фазовая (МФ) цепь} — устойчивая линейная цепь, у которой все полюсы \emph{и все нули} передаточной функции $H(p)$ лежат в замкнутой левой полуплоскости ($\operatorname{Re} p_m < 0$, $\operatorname{Re} z_k \le 0$).
+\[\varphi(\omega) = \frac{1}{\pi}\int_{-\infty}^{\infty}\frac{\ln |K(\mathrm{j}\omega')|}{\omega - \omega'}\,\mathrm{d}\omega' \quad (\text{интеграл Гильберта в смысле гл.\ зн.}).\]
+\begin{itemize}
+  \item Однозначная связь АЧХ и ФЧХ (формулы Боде/Гильберта): при заданной $|K(\mathrm{j}\omega)|$ цепь имеет \emph{минимально возможный} фазовый сдвиг и минимальную ГВЗ $\tau_{\text{г}}(\omega) = -\mathrm{d}\varphi/\mathrm{d}\omega$.
+  \item При отсутствии нулей на оси $\mathrm{j}\omega$ обратная цепь $H^{-1}(p)$ также устойчива и минимально-фазова (возможно полное восстановление сигнала).
+  \item Примеры: лестничные $RC$-, $RL$-, $RLC$-цепи без мостовых перемычек, интегрирующая и дифференцирующая $RC$-цепи, колебательный контур, ФНЧ Баттерворта.
+\end{itemize}
+
+\qitem{40}{Что такое неминимально-фазовая цепь? Ее свойства, примеры таких цепей.}
+\textbf{Неминимально-фазовая (НМФ) цепь} — устойчивая линейная цепь ($\operatorname{Re} p_m < 0$), у которой хотя бы один нуль передаточной функции лежит в открытой правой полуплоскости ($\operatorname{Re} z_k > 0$), либо присутствует звено чистого запаздывания $\mathrm{e}^{-pt_0}$.
+\[H(p) = H_{\text{мф}}(p)\cdot H_{\text{ф}}(p), \qquad |H_{\text{ф}}(\mathrm{j}\omega)| \equiv 1.\]
+\begin{itemize}
+  \item При той же АЧХ обладает большим фазовым сдвигом (дополнительное запаздывание фазы) и большим ГВЗ, чем соответствующая МФ-цепь.
+  \item Нельзя однозначно восстановить ФЧХ по АЧХ; обратная цепь $H^{-1}(p)$ неустойчива (полюсы в правой полуплоскости).
+  \item Примеры: фазовые (всепропускающие) контуры 1-го порядка $H(p) = \frac{1-p\tau}{1+p\tau}$ ($\varphi = -2\arctan(\omega\tau)$) и 2-го порядка $H(p) = \frac{p^2-2\delta p+\omega_0^2}{p^2+2\delta p+\omega_0^2}$, линия задержки $H(p) = \mathrm{e}^{-pt_0}$ ($\varphi = -\omega t_0$), мостовые схемы.
+\end{itemize}
+
+\qitem{41}{Диаграммы Боде.}
+\textbf{Диаграммы Боде} — графики логарифмической АЧХ (ЛАЧХ) $L(\omega)$ и ФЧХ $\varphi(\omega)$ в зависимости от логарифмической оси частот $\lg\omega$ (шаг — \emph{декада}, изменение $\omega$ в $10$ раз, или \emph{октава}, в $2$ раза).
+\[L(\omega) = 20\lg |K(\mathrm{j}\omega)| \;\;[\text{дБ}], \qquad L(\omega) = 20\lg|K_0| + \sum_k 20\lg|\mathrm{j}\omega - z_k| - \sum_m 20\lg|\mathrm{j}\omega - p_m|.\]
+\begin{itemize}
+  \item Произведение передаточных функций превращается в сумму диаграмм; ФЧХ также аддитивна: $\varphi(\omega) = \varphi_0 + \sum \arg(\mathrm{j}\omega - z_k) - \sum \arg(\mathrm{j}\omega - p_m)$.
+  \item Асимптоты типовых звеньев на частоте излома $\omega_0$: простое звено $1/(1+p/\omega_0)$ даёт наклон $-20\text{ дБ/дек}$ и фазу от $0$ до $-90^\circ$ ($-45^\circ$ на $\omega_0$); дифференцирующее $p$ — $+20\text{ дБ/дек}$, $+90^\circ$; колебательное звено $2$-го порядка — $-40\text{ дБ/дек}$, от $0$ до $-180^\circ$ (резонансный горб при $\xi < 1/\sqrt{2}$).
+  \item Замена полюса на симметричный правый нуль не меняет ЛАЧХ, но добавляет отрицательный фазовый сдвиг.
+\end{itemize}
+\imgfig{rtcs_fig_21.png}
+
+\qgrp{Спектральный и корреляционный анализ сигналов и шумов}
+
+\qitem{42}{Сущность спектрального анализа цепи.}
+\textbf{Спектральный анализ} — нахождение реакции линейной стационарной цепи $y(t)$ на известное воздействие $x(t)$ через разложение сигнала на гармонические составляющие (переход в частотную область).
+\[X(\mathrm{j}\omega) = \int_{-\infty}^{\infty} x(t)\,\mathrm{e}^{-\mathrm{j}\omega t}\,\mathrm{d}t, \qquad Y(\mathrm{j}\omega) = K(\mathrm{j}\omega)\,X(\mathrm{j}\omega), \qquad y(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} Y(\mathrm{j}\omega)\,\mathrm{e}^{\mathrm{j}\omega t}\,\mathrm{d}\omega.\]
+\begin{itemize}
+  \item В частотной области свёртка заменяется простым алгебраическим умножением спектров: $|Y(\omega)| = |K(\mathrm{j}\omega)|\,|X(\omega)|$, $\varphi_y(\omega) = \varphi_k(\omega) + \varphi_x(\omega)$.
+  \item Для периодического входа комплексные амплитуды выхода: $C_{n,\text{вых}} = K(\mathrm{j}n\omega_1)\,C_{n,\text{вх}}$.
+\end{itemize}
+
+\qitem{43}{Сущность спектрального синтеза цепи.}
+\textbf{Спектральный (частотный) синтез} — построение линейной цепи (её схемы и номиналов элементов), реализующей заданную частотную характеристику $K(\mathrm{j}\omega)$ (или спектр отклика $Y(\mathrm{j}\omega)$ при заданном $X(\mathrm{j}\omega)$) с допустимой точностью.
+\[H(p) = \frac{B(p)}{A(p)}, \quad \deg B \le \deg A; \qquad \int_{-\infty}^{\infty}\frac{\bigl|\ln|K(\mathrm{j}\omega)|\bigr|}{1+\omega^2}\,\mathrm{d}\omega < \infty \;\;(\text{Пэли--Винера}).\]
+\begin{itemize}
+  \item Основные этапы: (1) аппроксимация требуемой $|K(\mathrm{j}\omega)|$ реализуемой дробно-рациональной функцией $H(p)$ с полюсами в левой полуплоскости (Баттерворта, Чебышёва, Бесселя и др.); (2) реализация $H(p)$ схемой ($LC$-, активные $RC$-цепи, каскады 1--2 порядка).
+  \item Решение задачи синтеза, в отличие от анализа, не единственно.
+\end{itemize}
+
+\qitem{44}{Понятие и вид вещественного спектра периодического сигнала.}
+Периодический сигнал $s(t)$ с периодом $T$ и основной частотой $\omega_1 = 2\pi/T$, удовлетворяющий условиям Дирихле, раскладывается в вещественный тригонометрический ряд Фурье:
+\[s(t) = \frac{a_0}{2} + \sum_{n=1}^{\infty}\bigl(a_n\cos n\omega_1 t + b_n\sin n\omega_1 t\bigr) = A_0 + \sum_{n=1}^{\infty} A_n\cos(n\omega_1 t + \varphi_n),\]
+\[a_n = \frac{2}{T}\int_{-T/2}^{T/2} s(t)\cos(n\omega_1 t)\,\mathrm{d}t, \quad b_n = \frac{2}{T}\int_{-T/2}^{T/2} s(t)\sin(n\omega_1 t)\,\mathrm{d}t, \quad A_0 = \frac{a_0}{2}, \quad A_n = \sqrt{a_n^2+b_n^2}, \quad \varphi_n = -\arctan\frac{b_n}{a_n}.\]
+\begin{itemize}
+  \item \textbf{Вещественный спектр} — односторонний ($\omega \ge 0$), \emph{дискретный (линейчатый)} набор амплитуд $A_n$ (амплитудный спектр) и фаз $\varphi_n$ (фазовый спектр) на кратных частотах $\omega_n = n\omega_1$.
+  \item Равенство Парсеваля (средняя мощность): $P = \frac{1}{T}\int_{-T/2}^{T/2} s^2(t)\,\mathrm{d}t = A_0^2 + \frac{1}{2}\sum_{n=1}^{\infty} A_n^2$.
+\end{itemize}
+
+\qitem{45}{Понятие и вид комплексного спектра периодического сигнала.}
+Экспоненциальная форма ряда Фурье задаёт \textbf{двусторонний дискретный (линейчатый) комплексный спектр} $\{C_n\}$ на частотах $n\omega_1$ ($n = 0, \pm 1, \pm 2, \dots$):
+\[s(t) = \sum_{n=-\infty}^{\infty} C_n\,\mathrm{e}^{\mathrm{j}n\omega_1 t}, \qquad C_n = \frac{1}{T}\int_{-T/2}^{T/2} s(t)\,\mathrm{e}^{-\mathrm{j}n\omega_1 t}\,\mathrm{d}t = |C_n|\,\mathrm{e}^{\mathrm{j}\varphi_n}.\]
+\begin{itemize}
+  \item Связь с вещественным спектром: $C_0 = A_0 = a_0/2$; при $n \ge 1$: $C_n = \frac{a_n - \mathrm{j}b_n}{2} = \frac{A_n}{2}\mathrm{e}^{\mathrm{j}\varphi_n}$, $|C_n| = A_n/2$.
+  \item Для вещественного $s(t)$ выполняется эрмитова симметрия: $C_{-n} = C_n^*$ (т.\,е. $|C_{-n}| = |C_n|$ — чётна, $\varphi_{-n} = -\varphi_n$ — нечётна).
+  \item Мощность: $P = \sum_{n=-\infty}^{\infty} |C_n|^2$.
+\end{itemize}
+
+\qitem{46}{Понятие и вид комплексного спектра одиночного сигнала.}
+Одиночный абсолютно интегрируемый сигнал $s(t)$ получается предельным переходом из периодического при $T \to \infty$ ($\Delta\omega = \omega_1 \to 0$). Его \textbf{комплексный спектр (спектральная плотность)} $S(\mathrm{j}\omega)$ — \emph{сплошная} комплекснозначная функция частоты $\omega \in (-\infty, \infty)$:
+\[S(\mathrm{j}\omega) = \lim_{T\to\infty}(T\cdot C_n) = \int_{-\infty}^{\infty} s(t)\,\mathrm{e}^{-\mathrm{j}\omega t}\,\mathrm{d}t = |S(\omega)|\,\mathrm{e}^{\mathrm{j}\varphi(\omega)}.\]
+\begin{itemize}
+  \item Размерность $S(\mathrm{j}\omega)$: $[\text{В}\cdot\text{с}] = [\text{В}/\text{Гц}]$ (плотность комплексной амплитуды на единицу частоты).
+  \item Для вещественного $s(t)$: $S(-\mathrm{j}\omega) = S^*(\mathrm{j}\omega)$, т.\,е. модуль $|S(\omega)|$ — чётная функция, фаза $\varphi(\omega)$ — нечётная.
+  \item Равенство Парсеваля (энергия сигнала): $E = \int_{-\infty}^{\infty} |s(t)|^2\,\mathrm{d}t = \frac{1}{2\pi}\int_{-\infty}^{\infty} |S(\omega)|^2\,\mathrm{d}\omega$.
+\end{itemize}
+
+\qitem{47}{Прямое и обратное преобразования Фурье для сигналов.}
+Преобразование Фурье устанавливает взаимно однозначное соответствие между сигналом $s(t)$ и его спектральной плотностью $S(\mathrm{j}\omega)$:
+\[S(\mathrm{j}\omega) = \int_{-\infty}^{\infty} s(t)\,\mathrm{e}^{-\mathrm{j}\omega t}\,\mathrm{d}t, \qquad s(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} S(\mathrm{j}\omega)\,\mathrm{e}^{\mathrm{j}\omega t}\,\mathrm{d}\omega.\]
+В циклической частоте $f = \omega/(2\pi)$ (симметричная запись без множителя $1/(2\pi)$):
+\[S(f) = \int_{-\infty}^{\infty} s(t)\,\mathrm{e}^{-\mathrm{j}2\pi f t}\,\mathrm{d}t, \qquad s(t) = \int_{-\infty}^{\infty} S(f)\,\mathrm{e}^{\mathrm{j}2\pi f t}\,\mathrm{d}f.\]
+\begin{itemize}
+  \item Достаточное условие существования (абсолютная интегрируемость): $\int_{-\infty}^{\infty}|s(t)|\,\mathrm{d}t < \infty$ (плюс условия Дирихле).
+  \item Для обобщённых сигналов (константа, $\cos$, $\sin$) используются дельта-функции: $\mathcal{F}\{1\} = 2\pi\delta(\omega)$, $\mathcal{F}\{\delta(t)\} = 1$, $\mathcal{F}\{\cos\omega_0 t\} = \pi[\delta(\omega-\omega_0)+\delta(\omega+\omega_0)]$.
+\end{itemize}
+
+\qitem{48}{Основные свойства преобразования Фурье.}
+Пусть $s(t) \leftrightarrow S(\mathrm{j}\omega)$, $s_1(t) \leftrightarrow S_1(\mathrm{j}\omega)$, $s_2(t) \leftrightarrow S_2(\mathrm{j}\omega)$.
+\begin{itemize}
+  \item \textbf{Линейность:} $\alpha s_1(t) + \beta s_2(t) \leftrightarrow \alpha S_1(\mathrm{j}\omega) + \beta S_2(\mathrm{j}\omega)$.
+  \item \textbf{Масштабирование:} $s(at) \leftrightarrow \frac{1}{|a|}S\!\left(\mathrm{j}\frac{\omega}{a}\right)$ ($a \ne 0$; сжатие во времени $\Leftrightarrow$ расширение спектра).
+  \item \textbf{Сдвиг во времени:} $s(t - t_0) \leftrightarrow S(\mathrm{j}\omega)\,\mathrm{e}^{-\mathrm{j}\omega t_0}$ (АЧХ не меняется, фаза линейно смещается на $-\omega t_0$).
+  \item \textbf{Сдвиг по частоте (модуляция):} $s(t)\,\mathrm{e}^{\mathrm{j}\omega_0 t} \leftrightarrow S\bigl(\mathrm{j}(\omega - \omega_0)\bigr)$.
+  \item \textbf{Дифференцирование / интегрирование:} $s'(t) \leftrightarrow \mathrm{j}\omega\,S(\mathrm{j}\omega)$; $\int_{-\infty}^t s(\tau)\,\mathrm{d}\tau \leftrightarrow \frac{S(\mathrm{j}\omega)}{\mathrm{j}\omega} + \pi S(0)\delta(\omega)$.
+  \item \textbf{Свёртка / произведение:} $(s_1 * s_2)(t) \leftrightarrow S_1(\mathrm{j}\omega)S_2(\mathrm{j}\omega)$; $s_1(t)s_2(t) \leftrightarrow \frac{1}{2\pi}(S_1 * S_2)(\omega)$.
+  \item \textbf{Дуальность и Парсеваль:} $S(\mathrm{j}t) \leftrightarrow 2\pi s(-\omega)$; $\int_{-\infty}^{\infty}|s(t)|^2\,\mathrm{d}t = \frac{1}{2\pi}\int_{-\infty}^{\infty}|S(\omega)|^2\,\mathrm{d}\omega$.
+\end{itemize}
+
+\qitem{49}{Спектр прямоугольного видеоимпульса.}
+Для симметричного импульса $s(t) = A$ при $|t| \le \tau/2$ и $0$ при $|t| > \tau/2$:
+\[S(\mathrm{j}\omega) = A\tau\,\frac{\sin(\omega\tau/2)}{\omega\tau/2} = A\tau\,\operatorname{Sa}\!\left(\frac{\omega\tau}{2}\right) = A\tau\,\operatorname{sinc}\!\left(\frac{\omega\tau}{2\pi}\right).\]
+\begin{itemize}
+  \item Спектр чисто веществен (при сдвиге на $t_0$ домножается на $\mathrm{e}^{-\mathrm{j}\omega t_0}$), максимум $S(0) = A\tau$ (площадь импульса).
+  \item Нули спектра: $\omega_k = \frac{2\pi k}{\tau}$ ($f_k = \frac{k}{\tau}$), $k = \pm 1, \pm 2, \dots$; огибающая убывает как $1/|\omega|$.
+  \item Практическая ширина спектра: по первому нулю $\Delta f = 1/\tau$ ($\Delta\omega = 2\pi/\tau$), в котором сосредоточено $\approx 90{,}3\%$ всей энергии сигнала; произведение $\Delta f \cdot \tau \approx 1$.
+\end{itemize}
+
+\qitem{50}{Спектр прямоугольного радиоимпульса.}
+Для радиоимпульса $s(t) = A\cos(\omega_0 t + \varphi_0)$ при $|t| \le \tau/2$ и $0$ при $|t| > \tau/2$ спектр состоит из двух копий спектра огибающей $S_{\text{в}}(\mathrm{j}\omega) = A\tau\operatorname{Sa}(\omega\tau/2)$, сдвинутых на $\pm\omega_0$:
+\[S(\mathrm{j}\omega) = \frac{A\tau}{2}\left[\mathrm{e}^{\mathrm{j}\varphi_0}\,\frac{\sin\bigl((\omega - \omega_0)\tau/2\bigr)}{(\omega - \omega_0)\tau/2} + \mathrm{e}^{-\mathrm{j}\varphi_0}\,\frac{\sin\bigl((\omega + \omega_0)\tau/2\bigr)}{(\omega + \omega_0)\tau/2}\right].\]
+\begin{itemize}
+  \item При узкополосности ($\omega_0\tau \gg 2\pi$) перекрытие двух лепестков пренебрежимо мало; максимум модуля на $\pm\omega_0$ равен $A\tau/2$.
+  \item Нули основного (положительного) лепестка: $\omega_k = \omega_0 \pm \frac{2\pi k}{\tau}$ ($k = 1, 2, \dots$).
+  \item Ширина главного лепестка (между первыми нулями): $\Delta\omega = 4\pi/\tau$, или $\Delta f = 2/\tau$ (вдвое шире одностороннего спектра видеоимпульса).
+\end{itemize}
+
+\qitem{51}{Понятие свертки двух функций. Спектр свертки.}
+\textbf{Свёрткой} двух функций $x(t)$ и $y(t)$ называется интеграл:
+\[z(t) = (x * y)(t) = \int_{-\infty}^{\infty} x(\tau)\,y(t - \tau)\,\mathrm{d}\tau = \int_{-\infty}^{\infty} x(t - \tau)\,y(\tau)\,\mathrm{d}\tau.\]
+Для причинных сигналов ($x(t)=y(t)=0$ при $t<0$): $z(t) = \int_{0}^{t} x(\tau)\,y(t-\tau)\,\mathrm{d}\tau$.
+\begin{itemize}
+  \item \textbf{Теорема о свёртке:} $\mathcal{F}\{x * y\} = X(\mathrm{j}\omega)\cdot Y(\mathrm{j}\omega)$ (спектр свёртки равен произведению спектров).
+  \item Свойства: коммутативность ($x*y=y*x$), ассоциативность, дистрибутивность, свойство дельта-функции ($x*\delta(t-t_0)=x(t-t_0)$).
+  \item Применение: отклик линейной цепи $y(t) = (x * h)(t)$ (интеграл Дюамеля).
+\end{itemize}
+
+\qitem{52}{Что такое авто-корреляционная функция (АКФ)? Какова АКФ прямоугольного видеосигнала, гармонического сигнала?}
+\textbf{Автокорреляционная функция (АКФ)} характеризует степень подобия сигнала со своей сдвинутой на $\tau$ копией. Для сигнала конечной энергии (детерминированного финитного) и конечной средней мощности (периодического):
+\[R_x(\tau) = \int_{-\infty}^{\infty} x(t)\,x^*(t - \tau)\,\mathrm{d}t, \qquad R_x^{\text{п}}(\tau) = \frac{1}{T_0}\int_{0}^{T_0} x(t)\,x^*(t - \tau)\,\mathrm{d}t.\]
+\begin{itemize}
+  \item \textbf{Прямоугольный видеоимпульс} (амплитуда $A$, длительность $T$): треугольная функция
+  \[R_x(\tau) = \begin{cases} A^2(T - |\tau|), & |\tau| \le T, \\ 0, & |\tau| > T. \end{cases}\]
+  \item \textbf{Гармонический сигнал} $x(t) = A\cos(\omega_0 t + \varphi_0)$: $R_x(\tau) = \frac{A^2}{2}\cos(\omega_0\tau)$ (не зависит от начальной фазы $\varphi_0$, периодична с $T_0 = 2\pi/\omega_0$).
+\end{itemize}
+
+\qitem{53}{Что такое взаимо-корреляционная функция (ВКФ)? Привести пример ВКФ двух финитных видеосигналов.}
+\textbf{Взаимокорреляционная функция (ВКФ)} двух сигналов $x(t)$ и $y(t)$ измеряет их взаимное подобие при относительном временном сдвиге $\tau$:
+\[R_{xy}(\tau) = \int_{-\infty}^{\infty} x(t)\,y^*(t - \tau)\,\mathrm{d}t = \int_{-\infty}^{\infty} x(t + \tau)\,y^*(t)\,\mathrm{d}t, \qquad R_{yx}(\tau) = R_{xy}^*(-\tau).\]
+\textbf{Пример:} два прямоугольных видеоимпульса на $[0, T_1]$ и $[0, T_2]$ с амплитудами $A_1, A_2$ (пусть $T_1 \ge T_2$) дают \emph{трапецию} на интервале $[-T_2, T_1]$ с высотой $A_1 A_2 T_2$:
+\[R_{xy}(\tau) = \begin{cases} A_1 A_2 (T_2 + \tau), & -T_2 \le \tau \le 0, \\ A_1 A_2 T_2, & 0 \le \tau \le T_1 - T_2, \\ A_1 A_2 (T_1 - \tau), & T_1 - T_2 \le \tau \le T_1, \\ 0, & \text{иначе.} \end{cases}\]
+\begin{itemize}
+  \item В отличие от АКФ, ВКФ не обязана быть чётной и достигать максимума при $\tau = 0$; положение максимума определяет задержку между сигналами.
+\end{itemize}
+
+\qitem{54}{Свойства авто-корреляционных функций финитных сигналов.}
+Для финитного сигнала $x(t)$ с длительностью $T$ и энергией $E_x = \int |x(t)|^2\,\mathrm{d}t$:
+\begin{itemize}
+  \item \textbf{Значение в нуле:} $R_x(0) = E_x \ge 0$ (полная энергия сигнала).
+  \item \textbf{Симметрия:} $R_x(-\tau) = R_x^*(\tau)$; для вещественного $x(t)$ АКФ \emph{чётна}: $R_x(-\tau) = R_x(\tau)$.
+  \item \textbf{Максимум в нуле:} $|R_x(\tau)| \le R_x(0)$ (из неравенства Коши--Буняковского).
+  \item \textbf{Финитность и убывание:} $R_x(\tau) = 0$ при $|\tau| \ge T$ (носитель вдвое шире сигнала: $[-T, T]$).
+  \item \textbf{Нечувствительность к сдвигу:} АКФ сигнала $x(t - t_0)$ совпадает с $R_x(\tau)$ (информация о фазе спектра теряется).
+  \item \textbf{Спектр АКФ (энергетический спектр):} $\mathcal{F}\{R_x(\tau)\} = |S_x(\omega)|^2 \ge 0$.
+\end{itemize}
+
+\qitem{55}{Свойства взаимо-корреляционных функций финитных сигналов.}
+Для финитных сигналов $x(t)$ (на $[t_1, t_2]$, энергия $E_x$) и $y(t)$ (на $[t_3, t_4]$, энергия $E_y$):
+\begin{itemize}
+  \item \textbf{Свойство перестановки:} $R_{xy}(-\tau) = R_{yx}^*(\tau)$ (для вещественных $R_{xy}(-\tau) = R_{yx}(\tau)$; в общем случае нечётность/чётность отсутствует).
+  \item \textbf{Оценка максимума (Коши--Буняковского):} $|R_{xy}(\tau)| \le \sqrt{R_x(0) R_y(0)} = \sqrt{E_x E_y}$ (равенство при $y(t) = c\,x(t - \tau_0)$).
+  \item \textbf{Носитель:} $R_{xy}(\tau)$ отлична от нуля только на интервале $[t_1 - t_4,\, t_2 - t_3]$ (ширина равна сумме длительностей).
+  \item \textbf{Сдвиг:} если $x_1(t) = x(t - t_x)$, $y_1(t) = y(t - t_y)$, то $R_{x_1 y_1}(\tau) = R_{xy}\bigl(\tau - (t_x - t_y)\bigr)$.
+  \item \textbf{Взаимный спектр:} $\mathcal{F}\{R_{xy}(\tau)\} = S_x(\mathrm{j}\omega)\,S_y^*(\mathrm{j}\omega)$.
+  \item \textbf{Связь со свёрткой:} $R_{xy}(\tau) = x(\tau) * y^*(-\tau)$.
+\end{itemize}
+
+\qitem{56}{Понятие авто-корреляционной функции случайного сигнала.}
+\textbf{АКФ случайного процесса} $X(t)$ — статистическое среднее (по ансамблю реализаций) произведения значений процесса в моменты $t_1$ и $t_2$:
+\[R_X(t_1, t_2) = \bigl\langle X(t_1)\,X^*(t_2)\bigr\rangle, \qquad B_X(t_1, t_2) = R_X(t_1, t_2) - m_X(t_1)m_X^*(t_2) \;\;(\text{ковариация}).\]
+Для \textbf{стационарного в широком смысле} процесса ($m_X(t) = \mathrm{const}$ и зависимость только от разности $\tau = t_1 - t_2$):
+\[R_X(\tau) = \bigl\langle X(t + \tau)\,X^*(t)\bigr\rangle, \qquad R_X(0) = \langle |X(t)|^2\rangle = P_X = D_X + |m_X|^2.\]
+\begin{itemize}
+  \item Если процесс \textbf{эргодический}, среднее по ансамблю можно заменить средним по времени одной реализации: $R_X(\tau) = \lim_{T\to\infty}\frac{1}{T}\int_{-T/2}^{T/2} x(t+\tau)x^*(t)\,\mathrm{d}t$.
+  \item Свойства (для стационарного): $R_X(-\tau) = R_X^*(\tau)$, $|R_X(\tau)| \le R_X(0)$; при $\tau \to \infty$ для центрированного шума $R_X(\tau) \to 0$ (затухание памяти).
+  \item Интервал корреляции: $\tau_{\text{к}} = \frac{1}{R_X(0)}\int_0^\infty |R_X(\tau)|\,\mathrm{d}\tau$ (или по уровню $1/\mathrm{e}$).
+\end{itemize}
+
+\qitem{57}{Спектр случайного сигнала.}
+Поскольку стационарный случайный процесс $X(t)$ не интегрируем на $(-\infty,\infty)$, его характеризуют \textbf{спектральной плотностью мощности (СПМ)} $S_X(\omega)$ — средней мощностью на единичную полосу частот, определяемой по усечённой реализации $X_T(t) = X(t)\,\mathbf{1}_{|t|\le T/2}$:
+\[S_X(\omega) = \lim_{T\to\infty}\frac{\bigl\langle |S_T(\omega)|^2 \bigr\rangle}{T} \ge 0, \qquad P_X = R_X(0) = \frac{1}{2\pi}\int_{-\infty}^{\infty} S_X(\omega)\,\mathrm{d}\omega = \int_{-\infty}^{\infty} S_X(f)\,\mathrm{d}f.\]
+\begin{itemize}
+  \item $S_X(\omega)$ — вещественная, неотрицательная, чётная (для вещественного $X(t)$) функция; фазовая информация отсутствует.
+  \item Односторонняя СПМ: $G_X(\omega) = 2S_X(\omega)$ при $\omega > 0$ ($G_X(0)=S_X(0)$, $G_X(\omega)=0$ при $\omega<0$).
+  \item Прохождение через линейную цепь: $S_Y(\omega) = |K(\mathrm{j}\omega)|^2\,S_X(\omega)$.
+  \item Белый шум: $S_X(\omega) = N_0/2 = \mathrm{const}$ ($R_X(\tau) = \frac{N_0}{2}\delta(\tau)$).
+\end{itemize}
+\imgfig{rtcs_fig_28.png}
+
+\qitem{58}{Сущность теоремы Винера-Хинчина.}
+\textbf{Теорема Винера--Хинчина:} спектральная плотность мощности $S_X(\omega)$ стационарного в широком смысле случайного процесса и его автокорреляционная функция $R_X(\tau)$ образуют \emph{пару преобразований Фурье}:
+\[S_X(\omega) = \int_{-\infty}^{\infty} R_X(\tau)\,\mathrm{e}^{-\mathrm{j}\omega\tau}\,\mathrm{d}\tau, \qquad R_X(\tau) = \frac{1}{2\pi}\int_{-\infty}^{\infty} S_X(\omega)\,\mathrm{e}^{\mathrm{j}\omega\tau}\,\mathrm{d}\omega.\]
+Для вещественного процесса (косинус-преобразования):
+\[S_X(\omega) = 2\int_{0}^{\infty} R_X(\tau)\cos(\omega\tau)\,\mathrm{d}\tau, \qquad R_X(\tau) = \frac{1}{\pi}\int_{0}^{\infty} S_X(\omega)\cos(\omega\tau)\,\mathrm{d}\omega.\]
+\begin{itemize}
+  \item Позволяет находить СПМ без вычисления пределов усечённых спектров — достаточно измерить/рассчитать $R_X(\tau)$.
+  \item Устанавливает обратную связь масштабов: ширина спектра $\Delta\omega$ и интервал корреляции $\tau_{\text{к}}$ связаны соотношением $\Delta f \cdot \tau_{\text{к}} \sim 1$ (быстро затухающая АКФ $\Leftrightarrow$ широкий спектр; белый шум $\delta(\tau) \Leftrightarrow$ бесконечный равномерный спектр).
+\end{itemize}
+
+\qgrp{Частотно-избирательные цепи, резонансы и фильтры}
+
+\qitem{59}{Интегрирующая цепь 1-го порядка, ее основные свойства, характеристики, применение.}
+Пассивная $RC$-цепь (вход на последовательный $R$, выход с конденсатора $C$); постоянная времени $\tau = RC$, частота среза $\omega_{\text{с}} = 1/\tau$, нормированные переменные $s = p\tau$, $\Omega = \omega\tau$:
+\[H(p) = \frac{1}{p\tau + 1}, \qquad K(\mathrm{j}\Omega) = \frac{1}{1 + \mathrm{j}\Omega}, \qquad |K(\mathrm{j}\Omega)| = \frac{1}{\sqrt{1+\Omega^2}}, \qquad \varphi(\Omega) = -\arctan\Omega.\]
+\begin{itemize}
+  \item \textbf{Характеристики во времени:} $h(t) = \frac{1}{\tau}\mathrm{e}^{-t/\tau}\mathbf{1}(t)$; $h_0(t) = (1 - \mathrm{e}^{-t/\tau})\mathbf{1}(t)$ (время нарастания $t_{0{,}1\text{--}0{,}9} \approx 2{,}2\tau$).
+  \item \textbf{Свойства:} простейший ФНЧ 1-го порядка ($|K(0)|=1$, $|K(\omega_{\text{с}})| = 1/\sqrt{2} \approx -3\text{ дБ}$, спад $-20\text{ дБ/дек}$).
+  \item \textbf{Условие интегрирования:} для длительности импульса $T_{\text{и}} \ll \tau$ (или $\omega\tau \gg 1$) $u_{\text{вых}}(t) \approx \frac{1}{\tau}\int_0^t u_{\text{вх}}(t')\,\mathrm{d}t'$.
+  \item \textbf{Применение:} сглаживающие фильтры, интеграторы, фазосдвигающие цепи ($0\text{--}-90^\circ$), подавление ВЧ-шумов.
+\end{itemize}
+
+\qitem{60}{Дифференцирующая цепь 1-го порядка, ее основные свойства, характеристики, применение.}
+Пассивная $RC$-цепь (вход на $C$, выход с $R$); постоянная времени $\tau = RC$, частота среза $\omega_{\text{с}} = 1/\tau$, $s = p\tau$, $\Omega = \omega\tau$:
+\[H(p) = \frac{p\tau}{p\tau + 1}, \qquad K(\mathrm{j}\Omega) = \frac{\mathrm{j}\Omega}{1 + \mathrm{j}\Omega}, \qquad |K(\mathrm{j}\Omega)| = \frac{\Omega}{\sqrt{1+\Omega^2}}, \qquad \varphi(\Omega) = \frac{\pi}{2} - \arctan\Omega.\]
+\begin{itemize}
+  \item \textbf{Характеристики во времени:} $h(t) = \delta(t) - \frac{1}{\tau}\mathrm{e}^{-t/\tau}\mathbf{1}(t)$; $h_0(t) = \mathrm{e}^{-t/\tau}\mathbf{1}(t)$ (спадает за $\approx 3\tau$).
+  \item \textbf{Свойства:} простейший ФВЧ 1-го порядка ($|K(0)|=0$, $|K(\infty)|=1$, $|K(\omega_{\text{с}})|=1/\sqrt{2}$, подъём $+20\text{ дБ/дек}$).
+  \item \textbf{Условие дифференцирования:} при $T_{\text{и}} \gg \tau$ (или $\omega\tau \ll 1$) $u_{\text{вых}}(t) \approx \tau\,\frac{\mathrm{d}u_{\text{вх}}}{\mathrm{d}t}$.
+  \item \textbf{Применение:} разделительные конденсаторы (отсечение постоянной составляющей), формирование коротких импульсов по фронтам, ВЧ-коррекция.
+\end{itemize}
+
+\qitem{61}{Последовательный $LC$-контур, его основные параметры, последовательный резонанс.}
+Цепь из последовательно включённых $L$, $C$ и сопротивления потерь $r$. Импеданс $Z(\mathrm{j}\omega) = r + \mathrm{j}(\omega L - 1/(\omega C)) = r(1 + \mathrm{j}a)$.
+\[\omega_0 = \frac{1}{\sqrt{LC}}, \qquad \rho = \sqrt{\frac{L}{C}} = \omega_0 L = \frac{1}{\omega_0 C}, \qquad Q = \frac{\rho}{r} = \frac{1}{r}\sqrt{\frac{L}{C}}, \qquad d = \frac{1}{Q},\]
+\[\nu = \frac{\omega}{\omega_0} - \frac{\omega_0}{\omega} \approx \frac{2\Delta\omega}{\omega_0}, \qquad a = Q\nu, \qquad Z(\mathrm{j}\omega) = r\sqrt{1+a^2}\,\mathrm{e}^{\mathrm{j}\arctan a}.\]
+\begin{itemize}
+  \item \textbf{Последовательный резонанс} ($\omega = \omega_0$, $\operatorname{Im} Z = 0$): импеданс минимален и чисто активен $Z(\mathrm{j}\omega_0) = r$, ток максимален $I_0 = U/r$, фаза $\varphi = 0$.
+  \item \textbf{Резонанс напряжений:} $|\dot{U}_L| = |\dot{U}_C| = Q\,U$ (в $Q$ раз больше входного напряжения, противофазны).
+  \item Полоса пропускания по уровню $0{,}707$ ($a = \pm 1$): $\Delta\omega_{\text{п}} = \omega_0/Q = r/L$ ($\Delta f_{\text{п}} = f_0/Q$).
+\end{itemize}
+\imgfig{rtcs_fig_22.png}
+
+\qitem{62}{Параллельный $LC$-контур, его основные параметры, параллельный резонанс.}
+Параллельное соединение $L$, $C$ и проводимости $G = 1/R$ (или катушки $r + \mathrm{j}\omega L$ с $C$). В идеальном случае ($r = 0$, внешнее сопротивление $R$):
+\[Y(\mathrm{j}\omega) = \frac{1}{R} + \mathrm{j}\left(\omega C - \frac{1}{\omega L}\right) = \frac{1}{R}(1 + \mathrm{j}a), \qquad Z(\mathrm{j}\omega) = \frac{R}{1 + \mathrm{j}a}, \qquad Q = \frac{R}{\rho} = \omega_0 C R.\]
+\begin{itemize}
+  \item \textbf{Параллельный резонанс} ($\omega = \omega_0 = 1/\sqrt{LC}$): проводимость минимальна $Y(\mathrm{j}\omega_0) = 1/R$, импеданс максимален и чисто активен $Z_{\max} = R_{\text{оэ}} = Q\rho = \frac{L}{Cr}$ (при $r \ll \rho$).
+  \item \textbf{Резонанс токов:} $|\dot{I}_L| = |\dot{I}_C| = Q\,I$ (противофазные контурные токи в $Q$ раз превышают ток источника).
+  \item Полоса пропускания по уровню $0{,}707$: $\Delta\omega_{\text{п}} = \omega_0/Q = 1/(RC)$; при учёте $r$ в ветви катушки резонансная частота слегка сдвигается: $\omega_p = \omega_0\sqrt{1 - 1/Q^2}$.
+\end{itemize}
+
+\qitem{63}{$LCr$-цепь 2-го порядка как фильтр нижних частот.}
+Последовательный $LCr$-контур с выходом, снимаемым с конденсатора $C$. В нормированных переменных $s = p/\omega_0$, $\Omega = \omega/\omega_0$, $\xi = \frac{1}{2Q} = \frac{r}{2}\sqrt{\frac{C}{L}}$:
+\[H(s) = \frac{1}{s^2 + 2\xi s + 1}, \qquad |K(\mathrm{j}\Omega)| = \frac{1}{\sqrt{(1-\Omega^2)^2 + 4\xi^2\Omega^2}}, \qquad \varphi(\Omega) = -\arctan\frac{2\xi\Omega}{1-\Omega^2}.\]
+\begin{itemize}
+  \item Полюсы: $s_{1,2} = -\xi \pm \sqrt{\xi^2 - 1}$ (устойчива при $\xi > 0$).
+  \item На НЧ $|K(0)| = 1$; на $\Omega = 1$: $|K(\mathrm{j})| = \frac{1}{2\xi} = Q$, $\varphi = -\pi/2$; на ВЧ спад $-40\text{ дБ/дек}$, $\varphi \to -\pi$.
+  \item При $\xi < 1/\sqrt{2}$ ($Q > 1/\sqrt{2}$) на АЧХ возникает \textbf{резонансный подъём} на частоте $\Omega_{\max} = \sqrt{1 - 2\xi^2}$ высотой $K_{\max} = \frac{1}{2\xi\sqrt{1-\xi^2}}$; при $\xi = 1/\sqrt{2}$ реализуется максимально плоская АЧХ (ФНЧ Баттерворта 2-го порядка).
+\end{itemize}
+
+\qitem{64}{$LCr$-цепь 2-го порядка как полосовой фильтр.}
+Последовательный $LCr$-контур с выходом, снимаемым с резистора $r$ ($s = p/\omega_0$, $\Omega = \omega/\omega_0$, $\xi = 1/(2Q)$, $a = Q(\Omega - 1/\Omega)$):
+\[H(s) = \frac{2\xi s}{s^2 + 2\xi s + 1}, \qquad |K(\mathrm{j}\Omega)| = \frac{2\xi\Omega}{\sqrt{(1-\Omega^2)^2 + 4\xi^2\Omega^2}} = \frac{1}{\sqrt{1+a^2}}, \qquad \varphi(\Omega) = -\arctan a.\]
+\begin{itemize}
+  \item Нуль в $s = 0$ (не пропускает постоянный ток), пара полюсов $s_{1,2} = -\xi \pm \sqrt{\xi^2 - 1}$.
+  \item Максимум АЧХ всегда строго на $\Omega = 1$ ($\omega = \omega_0$): $|K(\mathrm{j})| = 1$, $\varphi = 0$ при любом $\xi > 0$.
+  \item Асимптоты: $+20\text{ дБ/дек}$ при $\Omega \ll 1$ ($\varphi \to +\pi/2$), $-20\text{ дБ/дек}$ при $\Omega \gg 1$ ($\varphi \to -\pi/2$).
+  \item Полоса пропускания по уровню $1/\sqrt{2}$: $\Delta\Omega = 2\xi = 1/Q$, т.\,е. $\Delta\omega_{\text{п}} = \omega_0/Q = r/L$; граничные частоты связаны как $\Omega_1\Omega_2 = 1$.
+\end{itemize}
+
+\qitem{65}{Переходная характеристика $LCr$-цепи 2-го порядка с коэффициентом затухания $\xi > 1$.}
+При $\xi > 1$ ($Q < 1/2$, $r > 2\rho$) реализуется \textbf{апериодический (передемпфированный) режим}: полюсы вещественны, различны и отрицательны:
+\[s_{1,2} = -\xi \pm \alpha, \qquad \alpha := \sqrt{\xi^2 - 1} > 0, \qquad \tau = \omega_0 t.\]
+Переходные характеристики ($h_0(\tau) = \mathcal{L}^{-1}\{H(s)/s\}$) при $\tau \ge 0$:
+\[h_{0,\text{ФНЧ}}(\tau) = 1 - \mathrm{e}^{-\xi\tau}\!\left(\operatorname{ch}(\alpha\tau) + \frac{\xi}{\alpha}\operatorname{sh}(\alpha\tau)\right), \qquad h_{0,\text{ПФ}}(\tau) = \frac{2\xi}{\alpha}\mathrm{e}^{-\xi\tau}\operatorname{sh}(\alpha\tau),\]
+\[h_{0,\text{ФВЧ}}(\tau) = \mathrm{e}^{-\xi\tau}\!\left(\operatorname{ch}(\alpha\tau) - \frac{\xi}{\alpha}\operatorname{sh}(\alpha\tau)\right).\]
+\begin{itemize}
+  \item $h_{0,\text{ФНЧ}}(\tau)$ монотонно возрастает от $0$ до $1$ \emph{без перерегулирования}, но медленнее критического режима (доминирует медленная экспонента $\mathrm{e}^{(-\xi+\alpha)\tau}$).
+  \item $h_{0,\text{ПФ}}(\tau)$ — один положительный импульс, спадающий к $0$; $h_{0,\text{ФВЧ}}(\tau)$ спадает от $1$, один раз пересекает ноль и затухает к $0$ снизу.
+\end{itemize}
+
+\qitem{66}{Переходная характеристика $LCr$-цепи 2-го порядка с коэффициентом затухания $\xi = 1$.}
+При $\xi = 1$ ($Q = 1/2$, $r = 2\rho$) наступает \textbf{критический апериодический режим}: характеристический полином имеет двукратный корень $s_{1,2} = -1$ ($(s+1)^2 = 0$), $\tau = \omega_0 t$:
+\[h_{0,\text{ФНЧ}}(\tau) = 1 - (1 + \tau)\,\mathrm{e}^{-\tau}, \qquad h_{0,\text{ПФ}}(\tau) = 2\tau\,\mathrm{e}^{-\tau}, \qquad h_{0,\text{ФВЧ}}(\tau) = (1 - \tau)\,\mathrm{e}^{-\tau}.\]
+\begin{itemize}
+  \item Граница между апериодическим и колебательным режимами.
+  \item $h_{0,\text{ФНЧ}}(\tau)$ обеспечивает \emph{максимальное быстродействие без перерегулирования} (монотонный рост от $0$ к $1$, начальная производная $0$).
+  \item $h_{0,\text{ПФ}}(\tau)$ достигает максимума $2/\mathrm{e} \approx 0{,}736$ при $\tau = 1$; $h_{0,\text{ФВЧ}}(\tau)$ пересекает $0$ при $\tau = 1$ и имеет минимум $-1/\mathrm{e}^2$ при $\tau = 2$.
+\end{itemize}
+
+\qitem{67}{Переходная характеристика $LCr$-цепи 2-го порядка с коэффициентом затухания $\xi < 1$.}
+При $0 < \xi < 1$ ($Q > 1/2$, $r < 2\rho$) реализуется \textbf{колебательный (недодемпфированный) режим}: пара комплексно-сопряжённых полюсов $s_{1,2} = -\xi \pm \mathrm{j}\eta$, где $\eta := \sqrt{1 - \xi^2} > 0$, $\tau = \omega_0 t$, $\cos\psi = \xi$, $\sin\psi = \eta$:
+\[h_{0,\text{ФНЧ}}(\tau) = 1 - \frac{1}{\eta}\,\mathrm{e}^{-\xi\tau}\sin(\eta\tau + \psi), \qquad h_{0,\text{ПФ}}(\tau) = \frac{2\xi}{\eta}\,\mathrm{e}^{-\xi\tau}\sin(\eta\tau),\]
+\[h_{0,\text{ФВЧ}}(\tau) = \mathrm{e}^{-\xi\tau}\!\left(\cos(\eta\tau) - \frac{\xi}{\eta}\sin(\eta\tau)\right).\]
+\begin{itemize}
+  \item Частота свободных затухающих колебаний $\omega_{\text{св}} = \omega_0\sqrt{1 - \xi^2}$, коэффициент затухания $\delta = \xi\omega_0 = r/(2L)$.
+  \item \textbf{Первый максимум и перерегулирование} для ФНЧ: $\tau_{\max} = \pi/\eta$, $h_{0,\max} = 1 + \mathrm{e}^{-\pi\xi/\eta}$, относительный выброс $\sigma = \mathrm{e}^{-\pi\xi/\sqrt{1-\xi^2}}$ (при $\xi = 1/\sqrt{2}$: $\sigma \approx 4{,}3\%$).
+  \item Время установления (в коридор $\pm 5\%$): $\tau_{\text{уст}} \approx 3/\xi$ ($t_{\text{уст}} \approx 3/\delta$).
+\end{itemize}
+
+\qitem{68}{Связь между $i(t)$ и $u(t)$ для системы двух индуктивно связанных катушек.}
+Для двух катушек с собственными индуктивностями $L_1, L_2$ и взаимной индуктивностью $M = k\sqrt{L_1 L_2}$ ($0 \le k \le 1$ — коэффициент связи) при согласном включении (токи втекают в одноимённые клеммы, обозначенные точками):
+\[u_1(t) = L_1\frac{\mathrm{d}i_1}{\mathrm{d}t} + M\frac{\mathrm{d}i_2}{\mathrm{d}t}, \qquad u_2(t) = M\frac{\mathrm{d}i_1}{\mathrm{d}t} + L_2\frac{\mathrm{d}i_2}{\mathrm{d}t}.\]
+В символическом (гармоническом) виде при $X_M = \omega M$:
+\[\dot{U}_1 = \mathrm{j}\omega L_1 \dot{I}_1 + \mathrm{j}\omega M \dot{I}_2, \qquad \dot{U}_2 = \mathrm{j}\omega M \dot{I}_1 + \mathrm{j}\omega L_2 \dot{I}_2.\]
+\begin{itemize}
+  \item При \emph{встречном} включении (один из токов направлен от точки) перед $M$ ставится знак минус ($-M$).
+  \item Полное сопротивление при последовательном соединении: $L_{\text{экв}} = L_1 + L_2 \pm 2M$; условие физической реализуемости: $M^2 \le L_1 L_2$ (неотрицательность магнитной энергии $W = \frac{1}{2}L_1 i_1^2 + \frac{1}{2}L_2 i_2^2 \pm M i_1 i_2 \ge 0$).
+\end{itemize}
+
+\qitem{69}{Особенности АЧХ системы из двух индуктивно связанных колебательных контуров.}
+Два одинаковых контура ($\omega_0 = 1/\sqrt{LC}$, добротность $Q = \omega_0 L/r$) со связью $M = kL$. Ключевой параметр — \textbf{фактор связи} $F := kQ = \omega_0 M/r$; обобщённая расстройка $a = Q(\omega/\omega_0 - \omega_0/\omega)$. Вносимое сопротивление $Z_{\text{вн}} = \frac{(\omega M)^2}{Z_2}$; ток во вторичном контуре:
+\[\dot{I}_2 \approx -\frac{\mathrm{j}F}{r\bigl[(1 + \mathrm{j}a)^2 + F^2\bigr]}\,\dot{E}, \qquad |I_2(a)| = \frac{F\,E/r}{\sqrt{(1 + F^2 - a^2)^2 + 4a^2}}.\]
+\begin{itemize}
+  \item \textbf{Слабая связь ($F < 1$):} одногорбая АЧХ с максимумом в $a = 0$, амплитуда ниже критической: $|I_2(0)| = \frac{F}{1+F^2}\frac{E}{r}$.
+  \item \textbf{Критическая связь ($F = 1$):} максимально плоская (Баттерворта 4-го порядка в узкополосном приближении) одногорбая вершина, максимальный ток $|I_2(0)| = \frac{E}{2r}$ (полная отдача мощности в нагрузку), полоса в $\sqrt{2}$ раза шире одиночного контура: $\Delta\omega = \sqrt{2}\,\omega_0/Q$.
+  \item \textbf{Сильная (сверхкритическая) связь ($F > 1$):} \emph{двугорбая} АЧХ с провалом в $a = 0$; два равных максимума высоты $\frac{E}{2r}$ на частотах расстройки $a_{\max} = \pm\sqrt{F^2 - 1}$ ($\omega_{1,2} \approx \omega_0(1 \pm \frac{1}{2}\sqrt{k^2 - d^2})$); расстояние между горбами $\approx \omega_0 k$.
+\end{itemize}
+\imgfig{rtcs_fig_31.png}
+
+\qitem{70}{Что такое фильтр нижних частот Баттерворта?}
+\textbf{ФНЧ Баттерворта $n$-го порядка} — аналоговый фильтр с \emph{максимально плоской АЧХ} в полосе пропускания (нули производных $|K(\Omega)|^2$ в $\Omega = 0$ вплоть до $(2n-1)$-го порядка включительно):
+\[|K_n(\mathrm{j}\Omega)|^2 = \frac{1}{1 + \Omega^{2n}}, \qquad \Omega = \frac{\omega}{\omega_{\text{с}}}.\]
+\begin{itemize}
+  \item Передаточная функция $H_n(s) = \frac{1}{B_n(s)}$, где $B_n(s) = \prod_{k=1}^{n}(s - s_k)$ — полином Баттерворта; полюсы равномерно расположены на \emph{левой полуокружности единичного радиуса}: $s_k = \mathrm{e}^{\mathrm{j}\frac{\pi}{2}\left(1 + \frac{2k-1}{n}\right)}$ ($k = 1,\dots,n$).
+  \item При $n=1$: $s+1$; $n=2$: $s^2+\sqrt{2}s+1$; $n=3$: $(s+1)(s^2+s+1)$.
+  \item На частоте среза $\Omega = 1$ при любом $n$: $|K_n(\mathrm{j})| = 1/\sqrt{2}$ ($-3\text{ дБ}$).
+  \item Крутизна спада в полосе задерживания ($\Omega \gg 1$): $-20n\text{ дБ/дек}$; монотонная АЧХ без пульсаций, умеренное перерегулирование переходной характеристики (меньше, чем у Чебышёва, больше, чем у Бесселя).
+\end{itemize}
+
+\qitem{71}{Свойства двойного $T$-образного $RC$-моста.}
+Пассивная безындуктивная \textbf{режекторная цепь 2-го порядка} из двух параллельных $T$-звеньев: ФНЧ-звено ($R$--$2C$--$R$) и ФВЧ-звено ($C$--$R/2$--$C$). При нормировке $s = p/\omega_0$, $\omega_0 = 1/(RC)$:
+\[H(s) = \frac{s^2 + 1}{s^2 + 4s + 1}, \qquad K(\mathrm{j}\Omega) = \frac{1 - \Omega^2}{(1 - \Omega^2) + \mathrm{j}4\Omega}.\]
+\begin{itemize}
+  \item Нули на мнимой оси $s_{1,2} = \pm\mathrm{j}$: полное подавление (режекция) на частоте квазирезонанса $\omega_0 = 1/(RC)$ ($K(\mathrm{j}) = 0$, скачок фазы на $\pi$).
+  \item Полюсы вещественны (высокие потери): $2\xi = 4 \implies \xi = 2$, $Q = 1/4 = 0{,}25$ (очень широкая полоса режекции, плавные скаты АЧХ).
+  \item АЧХ симметрична в логарифмическом масштабе: $|K(0)| = |K(\infty)| = 1$.
+  \item При включении в цепь отрицательной обратной связи ОУ добротность резко повышается (активный избирательный или узкополосный режекторный фильтр на НЧ).
+\end{itemize}
+
+\qitem{72}{Свойства идеального трансформатора на индуктивно связанных катушках.}
+Предельная модель двух индуктивно связанных катушек без потерь ($r_1 = r_2 = 0$), без рассеяния ($k = 1$, $M = \sqrt{L_1 L_2}$) и с бесконечно большой индуктивностью ($L_1, L_2 \to \infty$) при конечном коэффициенте трансформации $n := w_2/w_1 = \sqrt{L_2/L_1}$:
+\[\frac{\dot{U}_2}{\dot{U}_1} = n, \qquad \frac{\dot{I}_1}{\dot{I}_2} = -n, \qquad Z_{\text{вх}} = \frac{\dot{U}_1}{\dot{I}_1} = \frac{Z_{\text{н}}}{n^2}.\]
+(Знаки соответствуют токам, втекающим в одноимённые клеммы; при $I_2$, вытекающем из точки, $I_1 = n I_2$.)
+\begin{itemize}
+  \item \textbf{Отсутствие потерь и накопления энергии:} мгновенная мощность на входе равна выходной ($p_1 + p_2 = u_1 i_1 + u_2 i_2 \equiv 0$).
+  \item \textbf{Трансформация сопротивлений:} нагрузка $Z_{\text{н}}$ пересчитывается в первичную обмотку с множителем $1/n^2$ (применяется для согласования сопротивлений).
+  \item \textbf{Гальваническая развязка} обмоток и инверсия фазы при встречном включении; передаёт сигнал в полосе $0 < \omega < \infty$ (кроме постоянного тока).
+\end{itemize}
+
+\qitem{73}{Свойства реального трансформатора на индуктивно связанных катушках.}
+Учитывает конечность $L_1, L_2$, магнитное рассеяние ($k < 1$) и активные потери в обмотках ($r_1, r_2$) и сердечнике ($R_c$). Эквивалентная Т-образная схема содержит: сопротивления обмоток $r_1, r_2$, \textbf{индуктивности рассеяния} $L_{s1} = (1-k)L_1$, $L_{s2} = (1-k)L_2$, шунтирующую \textbf{индуктивность намагничивания} $L_\mu = k L_1$ и идеальный трансформатор $1:n$.
+\begin{itemize}
+  \item \textbf{На НЧ ($\omega \to 0$):} шунтирующее действие $L_\mu$ ограничивает полосу снизу: нижняя частота среза $\omega_{\text{н}} \approx R_{\text{э}}/L_\mu$ ($R_{\text{э}} = R_{\text{г}} \parallel R'_{\text{н}}$), спад $+20\text{ дБ/дек}$ в сторону $\omega = 0$; постоянный ток не проходит.
+  \item \textbf{На ВЧ ($\omega \to \infty$):} последовательное сопротивление индуктивностей рассеяния $L_s = L_{s1} + L'_{s2}$ и межвитковых емкостей заваливает АЧХ сверху ($\omega_{\text{в}} \approx (R_{\text{г}} + R'_{\text{н}})/L_s$, возможен ВЧ-резонанс).
+  \item \textbf{Потери и нелинейность:} активные потери снижают КПД; ферромагнитный сердечник даёт гистерезис, вихревые токи и нелинейные искажения при насыщении.
+\end{itemize}
+
+\qitem{74}{Функции активных элементов в радиотехнических цепях.}
+\textbf{Активный элемент} (транзистор, ОУ, электронная лампа) способен управлять энергией внешнего источника питания под действием слабого входного сигнала (в отличие от пассивных элементов $R, L, C$, которые не могут усиливать мощность).
+\begin{itemize}
+  \item \textbf{Усиление} мощности, напряжения и тока сигнала ($P_{\text{вых}} > P_{\text{вх}}$ за счёт источника питания).
+  \item \textbf{Генерация} незатухающих гармонических и импульсных колебаний (при введении положительной обратной связи, компенсация потерь в контуре).
+  \item \textbf{Буферизация и согласование} импедансов (высокое $R_{\text{вх}}$, низкое $R_{\text{вых}}$ — повторитель).
+  \item \textbf{Нелинейное и частотное преобразование:} детектирование, модуляция, смешение частот, ограничение, умножение частоты.
+  \item \textbf{Реализация активных $RC$-фильтров} (замена громоздких катушек индуктивности на НЧ, задание высокой добротности) и логическая обработка/коммутация сигналов.
+\end{itemize}
+
+\qitem{75}{Виды частотных фильтров. Параметры и характеристики таких фильтров. Привести примеры.}
+\textbf{Частотный фильтр} — линейная цепь, избирательно пропускающая сигналы одних частотных диапазонов и подавляющая сигналы других.
+\begin{itemize}
+  \item \textbf{Виды фильтров:} ФНЧ (пропускает $0 \le \omega \le \omega_{\text{с}}$), ФВЧ ($\omega \ge \omega_{\text{с}}$), полосовой (ПФ, $\omega_{\text{н}} \le \omega \le \omega_{\text{в}}$), режекторный/заградительный (РФ, подавляет полосу $[\omega_{\text{н}}, \omega_{\text{в}}]$), фазовый (всепропускающий, $|K|\equiv 1$).
+  \item \textbf{Основные параметры:} частота(ы) среза $\omega_{\text{с}}$ (обычно по уровню $-3\text{ дБ}$), ширина полосы пропускания $\Delta\omega_{\text{п}}$, неравномерность АЧХ в полосе пропускания $\Delta L_{\text{п}}$, гарантированное затухание в полосе задерживания $L_{\text{з}}$, ширина переходной полосы (коэффициент прямоугольности $K_{\text{п}} = \Delta\omega_{60\text{ дБ}}/\Delta\omega_{3\text{ дБ}}$), порядок $n$ (крутизна спада $20n\text{ дБ/дек}$), линейность ФЧХ / постоянство ГВЗ.
+  \item \textbf{Классы аппроксимаций:} Баттерворта (максимально плоская АЧХ), Чебышёва I/II рода (более крутой спад ценой пульсаций), эллиптические Кауэра (крутейший спад при пульсациях в обеих полосах), Бесселя (максимально линейная ФЧХ).
+  \item \textbf{Примеры:} интегрирующая $RC$-цепь (ФНЧ 1-го порядка), дифференцирующая $RC$-цепь (ФВЧ 1-го порядка), $LCr$-контур (ПФ/ФНЧ 2-го порядка), двойной $T$-мост (РФ 2-го порядка), активные фильтры Саллена--Ки, связанные контуры.
+\end{itemize}
+
+\end{document}

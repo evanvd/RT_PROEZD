@@ -1,0 +1,1186 @@
+\documentclass[9pt,a4paper]{extarticle}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage[margin=1.15cm,top=1.25cm,bottom=1.25cm]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{parskip}
+\setlength{\parskip}{2.2pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{3.5pt}
+\setlength{\belowdisplayskip}{3.5pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=1.5pt,parsep=0pt,leftmargin=1.4em}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.12}
+
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{accent}{RGB}{24,74,132}
+\definecolor{accent2}{RGB}{176,52,42}
+\definecolor{accent3}{RGB}{28,122,74}
+\definecolor{tipbg}{RGB}{240,249,244}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,unicode=true]{hyperref}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+% --- Макросы вёрстки ---
+\newcommand{\qgrp}[1]{%
+  \par\vspace{8pt}%
+  {\large\bfseries\color{accent}#1}\par\vspace{1pt}{\color{accent}\hrule height 1pt}\vspace{4pt}%
+  \addcontentsline{toc}{section}{#1}%
+}
+\newcommand{\qitem}[2]{%
+  \par\vspace{5pt}\noindent%
+  {\bfseries\color{accent}#1.\ #2}\label{q-#1}\par\vspace{1pt}%
+}
+\newcommand{\bgrp}[1]{%
+  \par\vspace{8pt}%
+  {\large\bfseries\color{accent}#1}\par\vspace{1pt}{\color{accent}\hrule height 1pt}\vspace{4pt}%
+  \addcontentsline{toc}{section}{#1}%
+}
+\newcommand{\bitem}[1]{%
+  \par\vspace{7pt}{\color{gray!55}\hrule height 0.5pt}\vspace{4pt}\noindent%
+  {\bfseries\large\color{accent2}Билет #1}\label{bilet-#1}%
+  \addcontentsline{toc}{subsection}{Билет #1}\par\vspace{2pt}%
+}
+\newcommand{\bq}[3]{%
+  \par\vspace{3pt}\noindent{\bfseries\color{accent}#2.\ #3}\label{bilet-#1-q#2}\par\vspace{1pt}%
+}
+\newcommand{\btask}[2]{%
+  \par\vspace{3pt}\noindent{\bfseries\color{accent3!85!black}Задача.}\ #2\par\vspace{1pt}%
+}
+\newcommand{\refq}[2]{%
+  \begin{tcolorbox}[colback=tipbg,colframe=accent3!75!black,boxrule=0.45pt,arc=1.5pt,left=5pt,right=5pt,top=2pt,bottom=2pt,before skip=1.5pt,after skip=2pt]
+  \small Повтор --- см.\ \hyperref[bilet-#1-q#2]{\textbf{Билет #1, Вопрос #2}}.
+  \end{tcolorbox}%
+}
+\newcommand{\imgsm}[1]{\begin{center}\vspace{-2pt}\includegraphics[max width=0.42\linewidth,max height=3.1cm,keepaspectratio]{figs/#1}\vspace{-2pt}\end{center}}
+\newcommand{\imgwide}[1]{\begin{center}\includegraphics[max width=0.82\linewidth,max height=7.2cm,keepaspectratio]{figs/#1}\end{center}}
+\newcommand{\imgfig}[1]{\begin{center}\vspace{-2pt}\includegraphics[max width=0.62\linewidth,max height=3.6cm,keepaspectratio]{figs/#1}\vspace{-2pt}\end{center}}
+
+\sloppy
+\emergencystretch=1.5em
+
+\begin{document}
+\begin{center}{\Large\bfseries\color{accent}Радиотехнические цепи и сигналы --- экзаменационные билеты (1--40)}\\[2pt]{\small Краткая теория без выводов + сжатые решения всех 40 задач со схемами и графиками (open book)}\end{center}\vspace{2pt}
+\tableofcontents\par\vspace{4pt}{\hrule height 0.6pt}\vspace{4pt}
+\bgrp{Задачи на переходные процессы (билеты 1--20)}
+% ================= БИЛЕТ 1 =================
+\bitem{1}
+\bq{1}{1}{Теорема Винера Хинчина. Преобразование спектральной плотности шума при линейной фильтрации}
+Для стационарного в широком смысле случайного процесса с абсолютно интегрируемой АКФ $R(\tau)$ ($\int_{-\infty}^{\infty}|R(\tau)|\,\mathrm{d}\tau<\infty$) двухсторонняя спектральная плотность мощности (СПМ) $S(\omega)$ и АКФ образуют пару преобразований Фурье (теорема Винера--Хинчина):
+\[S(\omega)=\int_{-\infty}^{\infty} R(\tau)\mathrm{e}^{-\mathrm{j}\omega\tau}\,\mathrm{d}\tau, \qquad R(\tau)=\frac{1}{2\pi}\int_{-\infty}^{\infty} S(\omega)\mathrm{e}^{\mathrm{j}\omega\tau}\,\mathrm{d}\omega.\]
+Для односторонней СПМ $G(f)$ ($f\ge 0$): $G(f)=4\int_0^\infty R(\tau)\cos(2\pi f\tau)\,\mathrm{d}\tau$, $R(\tau)=\int_0^\infty G(f)\cos(2\pi f\tau)\,\mathrm{d}f$. При прохождении шума через линейную стационарную цепь с комплексной передаточной функцией $H(\mathrm{j}\omega)$:
+\[S_{\text{вых}}(\omega)=|H(\mathrm{j}\omega)|^2 S_{\text{вх}}(\omega), \qquad G_{\text{вых}}(f)=|H(\mathrm{j}2\pi f)|^2 G_{\text{вх}}(f).\]
+Фазовая характеристика $\arg H(\mathrm{j}\omega)$ на СПМ не влияет.
+
+\bq{1}{2}{Телеграфные уравнения, понятие падающей и отраженной волн. Коэффициент отражения}
+В линии без потерь с погонными индуктивностью $L_1$ и ёмкостью $C_1$ телеграфные уравнения и волновое уравнение имеют вид:
+\[\frac{\partial u}{\partial z}=-L_1\frac{\partial i}{\partial t}, \quad \frac{\partial i}{\partial z}=-C_1\frac{\partial u}{\partial t} \;\Longrightarrow\; \frac{\partial^2 u}{\partial z^2}=\frac{1}{v^2}\frac{\partial^2 u}{\partial t^2},\]
+где скорость распространения $v=1/\sqrt{L_1 C_1}$, волновое сопротивление $\rho=\sqrt{L_1/C_1}$. Общее решение (Даламбера) --- суперпозиция падающей (вдоль $+z$) и отражённой (вдоль $-z$) волн:
+\[u(z,t)=u^+\!\left(t-\frac{z}{v}\right)+u^-\!\left(t+\frac{z}{v}\right), \qquad i(z,t)=\frac{1}{\rho}\left[u^+\!\left(t-\frac{z}{v}\right)-u^-\!\left(t+\frac{z}{v}\right)\right].\]
+Коэффициент отражения по напряжению в сечении $z$: $\Gamma(z):=U^-(z)/U^+(z)$ (по току равен $-\Gamma$). На нагрузке $Z_L$ ($z=l$):
+\[\Gamma_L=\frac{Z_L-\rho}{Z_L+\rho}.\]
+Частные случаи: согласование $Z_L=\rho\Rightarrow\Gamma_L=0$; ХХ $Z_L=\infty\Rightarrow\Gamma_L=+1$; КЗ $Z_L=0\Rightarrow\Gamma_L=-1$; чисто реактивная нагрузка $Z_L=\mathrm{j}X\Rightarrow|\Gamma_L|=1$.
+
+\btask{1}{$RC$-ФНЧ ($\omega_0=1/RC$), входной сигнал $e(t)=\omega_0 t\,\theta(t)$. Найти отклик $u(t)$.}
+\imgsm{exam_task_01.png}
+В безразмерных переменных $s=p/\omega_0$, $\tau=\omega_0 t$: $H(s)=\frac{1}{s+1}$, $E(s)=\frac{1}{s^2}$.
+\[U(s)=\frac{1}{s^2(s+1)}=\frac{1}{s^2}-\frac{1}{s}+\frac{1}{s+1}.\]
+\textbf{Ответ:} $u(t)=(\omega_0 t-1+\mathrm{e}^{-\omega_0 t})\theta(t)$.
+
+% ================= БИЛЕТ 2 =================
+\bitem{2}
+\bq{2}{1}{Белый шум. Спектральная плотность шума Джонсона. Эквивалентная схема шумящего резистора с источником шумового напряжения}
+\textbf{Белый шум} --- стационарный процесс с постоянной СПМ во всём диапазоне частот: $S(\omega)=S_0=\mathrm{const}$, $R(\tau)=S_0\delta(\tau)$ (идеализация процесса с полосой, намного шире полосы цепи).
+
+\textbf{Шум Джонсона--Найквиста} --- тепловой шум резистора $R$ при температуре $T$ ($k=1{,}38\cdot 10^{-23}\,\text{Дж/К}$); в области $hf\ll kT$ является белым с односторонней СПМ напряжения (двухсторонняя равна $2kTR$):
+\[S_u(f)=4kTR, \qquad \overline{e_{\text{ш}}^2}=4kTR\,\Delta f.\]
+\textbf{Эквивалентная схема (Тэвенена):} идеальный (нешумящий) резистор $R$, включённый \emph{последовательно} с источником шумовой ЭДС $e_{\text{ш}}(t)$ со СПМ $S_e(f)=4kTR$ (среднеквадратичное значение в узкой полосе $\Delta f$ равно $\sqrt{4kTR\,\Delta f}$). Максимальная мощность, отдаваемая в согласованную нагрузку $R_L=R$: $P_{\text{макс}}=kT\,\Delta f$.
+
+\bq{2}{2}{Явление стоячей волны, коэффициент стоячей волны}
+Наложение падающей и отражённой гармонических волн в линии без потерь ($\gamma=\mathrm{j}\beta$, $\beta=\omega/v=2\pi/\lambda$, $d=l-z$, $\Gamma_L=|\Gamma_L|\mathrm{e}^{\mathrm{j}\varphi_L}$) образует стоячую волну:
+\[|U(z)|=|U^+|\sqrt{1+|\Gamma_L|^2+2|\Gamma_L|\cos(\varphi_L-2\beta d)}.\]
+Пучности $|U|_{\max}=|U^+|(1+|\Gamma_L|)$ и узлы $|U|_{\min}=|U^+|(1-|\Gamma_L|)$ чередуются с периодом $\lambda/2$; расстояние между соседними узлом и пучностью равно $\lambda/4$. Узлы напряжения совпадают с пучностями тока.
+
+\textbf{Коэффициент стоячей волны (КСВ):}
+\[\text{КСВ}=\frac{|U|_{\max}}{|U|_{\min}}=\frac{|I|_{\max}}{|I|_{\min}}=\frac{1+|\Gamma_L|}{1-|\Gamma_L|}\in[1,\infty), \qquad |\Gamma_L|=\frac{\text{КСВ}-1}{\text{КСВ}+1}.\]
+Согласование: $\text{КСВ}=1$ (чистая бегущая волна). ХХ, КЗ и чисто реактивная нагрузка: $\text{КСВ}=\infty$ (чистая стоячая волна). Вещественная нагрузка $R_L$: $\text{КСВ}=\max(R_L/\rho,\,\rho/R_L)$.
+
+\btask{2}{$CR$-ФВЧ ($\omega_0=1/RC$), входной сигнал $e(t)=\omega_0 t\,\theta(t)$. Найти отклик $u(t)$.}
+\imgsm{exam_task_02.png}
+В безразмерных переменных $s=p/\omega_0$, $\tau=\omega_0 t$: $H(s)=\frac{s}{s+1}$, $E(s)=\frac{1}{s^2}$.
+\[U(s)=\frac{1}{s(s+1)}=\frac{1}{s}-\frac{1}{s+1}.\]
+\textbf{Ответ:} $u(t)=(1-\mathrm{e}^{-\omega_0 t})\theta(t)$.
+
+% ================= БИЛЕТ 3 =================
+\bitem{3}
+\bq{3}{1}{Гармонические волны в длинной линии. Уравнение для комплексной амплитуды волны, постоянная распространения}
+Для $u(z,t)=\operatorname{Re}\{U(z)\mathrm{e}^{\mathrm{j}\omega t}\}$, $i(z,t)=\operatorname{Re}\{I(z)\mathrm{e}^{\mathrm{j}\omega t}\}$ в линии с погонными параметрами $R_1,L_1,G_1,C_1$ комплексные амплитуды удовлетворяют уравнениям:
+\[\frac{\mathrm{d}U}{\mathrm{d}z}=-(R_1+\mathrm{j}\omega L_1)I, \qquad \frac{\mathrm{d}I}{\mathrm{d}z}=-(G_1+\mathrm{j}\omega C_1)U.\]
+Волновое уравнение (Гельмгольца) и его общее решение:
+\[\frac{\mathrm{d}^2 U}{\mathrm{d}z^2}=\gamma^2 U, \qquad U(z)=U^+\mathrm{e}^{-\gamma z}+U^-\mathrm{e}^{\gamma z}, \qquad I(z)=\frac{1}{\rho}\bigl(U^+\mathrm{e}^{-\gamma z}-U^-\mathrm{e}^{\gamma z}\bigr).\]
+\textbf{Постоянная распространения} и волновое сопротивление:
+\[\gamma=\alpha+\mathrm{j}\beta=\sqrt{(R_1+\mathrm{j}\omega L_1)(G_1+\mathrm{j}\omega C_1)}, \qquad \rho=\sqrt{\frac{R_1+\mathrm{j}\omega L_1}{G_1+\mathrm{j}\omega C_1}},\]
+где $\alpha$ --- коэффициент затухания (Нп/м), $\beta$ --- фазовая постоянная (рад/м, $\lambda=2\pi/\beta$, $v_\phi=\omega/\beta$). Без потерь: $\gamma=\mathrm{j}\omega\sqrt{L_1 C_1}$, $\rho=\sqrt{L_1/C_1}$.
+
+\bq{3}{2}{Односторонняя и двухсторонняя спектральные плотности, косинусное преобразование Фурье}
+Для вещественного стационарного шума АКФ чётна ($R(-\tau)=R(\tau)$), поэтому двухсторонняя СПМ $S(\omega)$ вещественна, чётна и неотрицательна ($S(-\omega)=S(\omega)\ge 0$):
+\[S(\omega)=2\int_0^\infty R(\tau)\cos(\omega\tau)\,\mathrm{d}\tau, \qquad R(\tau)=\frac{1}{\pi}\int_0^\infty S(\omega)\cos(\omega\tau)\,\mathrm{d}\omega.\]
+\textbf{Односторонняя СПМ} определена для неотрицательных частот и объединяет вклады $\pm\omega$ ($\pm f$):
+\[G(\omega)=2S(\omega)\;(\omega\ge 0), \qquad G(f)=4\pi S(2\pi f)=4\int_0^\infty R(\tau)\cos(2\pi f\tau)\,\mathrm{d}\tau\; (f\ge 0).\]
+Обратное косинусное преобразование Фурье и нормировка (полная мощность):
+\[R(\tau)=\int_0^\infty G(f)\cos(2\pi f\tau)\,\mathrm{d}f, \qquad R(0)=\langle x^2\rangle=\frac{1}{2\pi}\int_{-\infty}^\infty S(\omega)\,\mathrm{d}\omega=\int_0^\infty G(f)\,\mathrm{d}f.\]
+
+\btask{3}{$LR$-ФНЧ ($\omega_0=R/L$), входной сигнал $e(t)=\omega_0 t\,\theta(t)$. Найти отклик $u(t)$.}
+\imgsm{exam_task_03.png}
+$H(s)=\frac{R}{R+pL}=\frac{1}{s+1}$ ($s=p/\omega_0$), $E(s)=\frac{1}{s^2}$. Совпадает с задачей 1:
+\[U(s)=\frac{1}{s^2(s+1)}=\frac{1}{s^2}-\frac{1}{s}+\frac{1}{s+1}.\]
+\textbf{Ответ:} $u(t)=(\omega_0 t-1+\mathrm{e}^{-\omega_0 t})\theta(t)$.
+
+% ================= БИЛЕТ 4 =================
+\bitem{4}
+\bq{4}{1}{Дробовой шум Шоттки. Зависимость плотности шума напряжения на диоде от режимного тока}
+Дробовой шум обусловлен дискретностью заряда $e$ при независимом пролёте носителей через $p$--$n$-переход при постоянном токе $I_0$. Односторонняя СПМ шумового тока (формула Шоттки; белый шум до частот, обратных времени пролёта):
+\[S_i(f)=2eI_0.\]
+Для прямосмещённого диода ($I_0\gg I_s$) дифференциальное сопротивление равно $r_d=\frac{kT}{eI_0}$, откуда односторонняя СПМ шумового напряжения на диоде:
+\[S_u(f)=S_i(f)r_d^2=2eI_0\left(\frac{kT}{eI_0}\right)^2=\frac{2(kT)^2}{eI_0}=2kTr_d.\]
+Таким образом, $S_i(f)\propto I_0$ растёт линейно с током, а $S_u(f)\propto 1/I_0$ убывает и равна \emph{половине} теплового шума резистора $r_d$ ($T_{\text{ш}}=T/2$).
+
+\bq{4}{2}{Подключение источника к нагрузке через длинную линию. Коэффициент передачи от комплексной амплитуды источника до амплитуды падающей волны на входе линии}
+Источник $(E, Z_g)$ подключён к входу ($z=0$) линии длиной $l$ с параметрами $(\gamma,\rho)$, нагруженной на $Z_L$ ($z=l$). С учётом граничного условия $E=Z_g I(0)+U(0)$ и коэффициентов отражения $\Gamma_g=\frac{Z_g-\rho}{Z_g+\rho}$, $\Gamma_L=\frac{Z_L-\rho}{Z_L+\rho}$:
+\[K^+:=\frac{U_0^+}{E}=\frac{\rho}{\rho+Z_g}\cdot\frac{1}{1-\Gamma_g\Gamma_L\mathrm{e}^{-2\gamma l}}.\]
+Множитель $(1-\Gamma_g\Gamma_L\mathrm{e}^{-2\gamma l})^{-1}=\sum_{n=0}^{\infty}(\Gamma_g\Gamma_L\mathrm{e}^{-2\gamma l})^n$ описывает многократные переотражения. При согласованном источнике ($Z_g=\rho$, $\Gamma_g=0$) $K^+=\frac{1}{2}$ независимо от $Z_L$; при согласованной нагрузке ($Z_L=\rho$, $\Gamma_L=0$) $K^+=\frac{\rho}{\rho+Z_g}$.
+
+\btask{4}{$CR$-ФВЧ ($\omega_0=1/RC$), входной сигнал $e(t)=\sin(\omega_0 t)\theta(t)$. Найти отклик $u(t)$.}
+\imgsm{exam_task_04.png}
+$H(s)=\frac{s}{s+1}$, $E(s)=\frac{1}{s^2+1}$ ($s=p/\omega_0$).
+\[U(s)=\frac{s}{(s+1)(s^2+1)}=\frac{1}{2}\left(\frac{s}{s^2+1}+\frac{1}{s^2+1}-\frac{1}{s+1}\right).\]
+\textbf{Ответ:} $u(t)=\frac{1}{2}\bigl(\cos\omega_0 t+\sin\omega_0 t-\mathrm{e}^{-\omega_0 t}\bigr)\theta(t)$.
+
+% ================= БИЛЕТ 5 =================
+\bitem{5}
+\bq{5}{1}{Нагруженная длинная линия. Формула для коэффициента отражения от входа}
+Для линии длиной $l$ с параметрами $\gamma$ и $\rho$, нагруженной на импеданс $Z_L$ при $z=l$, коэффициент отражения на расстоянии $d=l-z$ от нагрузки равен $\Gamma(d)=\Gamma_L\mathrm{e}^{-2\gamma d}$, где $\Gamma_L=\frac{Z_L-\rho}{Z_L+\rho}$. На входе линии ($z=0$, $d=l$):
+\[\Gamma_{\text{вх}}=\Gamma_L\mathrm{e}^{-2\gamma l}=\frac{Z_L-\rho}{Z_L+\rho}\mathrm{e}^{-2\gamma l}.\]
+Без потерь ($\gamma=\mathrm{j}\beta$): $\Gamma_{\text{вх}}=\Gamma_L\mathrm{e}^{-2\mathrm{j}\beta l}$ --- модуль неизменен ($|\Gamma_{\text{вх}}|=|\Gamma_L|$), фаза убывает на $2\beta l=4\pi l/\lambda$ (поворот вектора по часовой стрелке). Период повторения равен $\lambda/2$ ($\Gamma_{\text{вх}}=\Gamma_L$); при $l=\lambda/4$ имеем $\Gamma_{\text{вх}}=-\Gamma_L$.
+
+\bq{5}{2}{Отношение сигнал/шум. Его измерение}
+\textbf{Отношение сигнал/шум (SNR)} --- отношение средней мощности полезного сигнала $P_s$ к средней мощности шума $P_n$ в одной точке и полосе частот:
+\[\mathrm{SNR}=\frac{P_s}{P_n}=\frac{\overline{s^2}}{\sigma_n^2}, \qquad \mathrm{SNR}_{\text{дБ}}=10\lg\frac{P_s}{P_n}=20\lg\frac{U_{s,\text{скз}}}{U_{n,\text{скз}}}.\]
+\textbf{Измерение:} (1) \emph{по мощности} (для некоррелированных сигнала и шума): измеряют $P_n$ без сигнала и $P_{s+n}=P_s+P_n$ с сигналом, откуда $\mathrm{SNR}=\frac{P_{s+n}}{P_n}-1$; (2) \emph{анализатором спектра}: отношение уровня пика сигнала к уровню шумовой полки (с пересчётом на эквивалентную шумовую полосу); (3) при $\mathrm{SNR}\ll 1$ используют синхронное детектирование или длительное накопление ($T\gg 1/\Delta f$).
+
+\btask{5}{$CR$-ФВЧ ($\omega_0=1/RC$), входной сигнал $e(t)=\sin(\omega_0 t)\theta(t)$. Найти отклик $u(t)$.}
+\imgsm{exam_task_05.png}
+Идентично задаче 4: $U(s)=\frac{s}{(s+1)(s^2+1)}=\frac{1}{2}\left(\frac{s}{s^2+1}+\frac{1}{s^2+1}-\frac{1}{s+1}\right)$.
+
+\textbf{Ответ:} $u(t)=\frac{1}{2}\bigl(\cos\omega_0 t+\sin\omega_0 t-\mathrm{e}^{-\omega_0 t}\bigr)\theta(t)$.
+
+% ================= БИЛЕТ 6 =================
+\bitem{6}
+\bq{6}{1}{Корреляционное описание шума. Корреляционная функция и спектральная плотность}
+Для стационарного в широком смысле процесса $x(t)$: среднее $m_x=\langle x(t)\rangle=\mathrm{const}$, автокорреляционная (АКФ) и ковариационная функции зависят только от $\tau=t_2-t_1$:
+\[R_x(\tau)=\langle x(t)x(t+\tau)\rangle, \qquad K_x(\tau)=R_x(\tau)-m_x^2.\]
+Свойства АКФ: $R_x(0)=\langle x^2\rangle=m_x^2+\sigma_x^2$ (полная мощность); чётность $R_x(-\tau)=R_x(\tau)$; ограниченность $|R_x(\tau)|\le R_x(0)$; время корреляции $\tau_k=\frac{1}{K_x(0)}\int_0^\infty K_x(\tau)\,\mathrm{d}\tau$. Взаимная АКФ: $R_{xy}(\tau)=\langle x(t)y(t+\tau)\rangle=R_{yx}(-\tau)$.
+
+СПМ $S_x(\omega)$ и взаимная СПМ $S_{xy}(\omega)$ --- преобразования Фурье от $R_x(\tau)$ и $R_{xy}(\tau)$ (Винера--Хинчина); $S_x(\omega)\ge 0$ вещественна и чётна, а $S_{xy}(\omega)=S_{yx}^*(\omega)$ в общем случае комплексна.
+
+\bq{6}{2}{Связь коэффициента отражения с импедансом --- диаграмма Смита. Представление реактивных (мнимых) нагрузок на диаграмме Смита}
+Нормированный импеданс $z=Z/\rho=r+\mathrm{j}x$ отображается в комплексную плоскость коэффициента отражения $\Gamma=u+\mathrm{j}v$ конформным преобразованием:
+\[\Gamma=\frac{z-1}{z+1}, \qquad z=\frac{1+\Gamma}{1-\Gamma}.\]
+Пассивные нагрузки ($r\ge 0$) занимают круг $|\Gamma|\le 1$: окружности $r=\mathrm{const}$ имеют центр $\bigl(\frac{r}{r+1},0\bigr)$ и радиус $\frac{1}{r+1}$; дуги $x=\mathrm{const}$ --- центр $\bigl(1,\frac{1}{x}\bigr)$ и радиус $\frac{1}{|x|}$ (все касаются точки $(1,0)$).
+
+\textbf{Чисто реактивные (мнимые) нагрузки} ($r=0$, $z=\mathrm{j}x$) лежат на \textbf{единичной окружности} $|\Gamma|=1$ ($\text{КСВ}=\infty$): точка $(-1,0)$ --- КЗ ($x=0$); верхняя полуокружность ($v>0$) --- индуктивные ($x>0$); точка $(1,0)$ --- ХХ ($x=\pm\infty$); нижняя полуокружность ($v<0$) --- ёмкостные ($x<0$). Вдоль линии без потерь точка движется по $|\Gamma|=1$ по часовой стрелке на угол $2\beta d$.
+
+\btask{6}{Двойной $T$-мост ($\omega_0=1/RC$), входной сигнал $e(t)=\theta(t)$. Найти отклик $u(t)$.}
+\imgsm{exam_task_06.png}
+$H(s)=\frac{s^2+1}{s^2+4s+1}$, $E(s)=\frac{1}{s}$; корни знаменателя $-\mu_\pm=-(2\pm\sqrt{3})$, $\mu_+-\mu_-=2\sqrt{3}$.
+\[U(s)=\frac{s^2+1}{s(s^2+4s+1)}=\frac{1}{s}-\frac{4}{s^2+4s+1}=\frac{1}{s}-\frac{2}{\sqrt{3}}\left(\frac{1}{s+2-\sqrt{3}}-\frac{1}{s+2+\sqrt{3}}\right).\]
+\textbf{Ответ:} $u(t)=\left[1-\frac{2}{\sqrt{3}}\bigl(\mathrm{e}^{-(2-\sqrt{3})\omega_0 t}-\mathrm{e}^{-(2+\sqrt{3})\omega_0 t}\bigr)\right]\theta(t)$.
+
+% ================= БИЛЕТ 7 =================
+\bitem{7}
+\bq{7}{1}{Четверть-волновые отрезки как конверторы импедансов. Их применение для согласования источника с нагрузкой}
+Отрезок линии без потерь длиной $l=\lambda/4$ ($\beta l=\pi/2$) с волновым сопротивлением $\rho_T$ работает как инвертор (конвертор) импеданса:
+\[Z_{\text{вх}}=\frac{\rho_T^2}{Z_L} \qquad (z_{\text{вх}}=1/z_L).\]
+Он переводит КЗ$\leftrightarrow$ХХ и индуктивность$\leftrightarrow$ёмкость. Для согласования чисто активной нагрузки $R_L$ с линией/источником сопротивлением $R_0$ ($\rho$) выбирают:
+\[\rho_T=\sqrt{R_0 R_L} \;\Longrightarrow\; Z_{\text{вх}}=R_0, \quad \Gamma_{\text{вх}}=0.\]
+Согласование узкополосное (точное на $f_0$ и $(2n+1)f_0$). При комплексном $Z_L$ сначала отходят по линии к точке с чисто активным импедансом $R'$ (или компенсируют реактивность шлейфом), затем ставят $\lambda/4$-трансформатор с $\rho_T=\sqrt{R_0 R'}$.
+
+\bq{7}{2}{Белый шум. Спектральная плотность шума Джонсона. Эквивалентная схема шумящего резистора с источником шумового тока}
+Белый шум имеет постоянную СПМ ($S(\omega)=S_0=\mathrm{const}$, $R(\tau)=S_0\delta(\tau)$). Для теплового шума Джонсона--Найквиста резистора $R$ (проводимость $G=1/R$) при температуре $T$ ($hf\ll kT$) односторонняя СПМ шумового тока равна (двухсторонняя $2kT/R$):
+\[S_i(f)=\frac{4kT}{R}=4kTG, \qquad \overline{i_{\text{ш}}^2}=\frac{4kT}{R}\,\Delta f.\]
+\textbf{Эквивалентная схема (Нортона):} идеальный (нешумящий) резистор $R$, включённый \emph{параллельно} с источником шумового тока $i_{\text{ш}}(t)$ со СПМ $S_i(f)=4kT/R$ (эквивалентна схеме Тэвенена: $S_i=S_u/R^2$).
+
+\btask{7}{Цепь Вина ($\omega_0=1/RC$), входной сигнал $e(t)=\theta(t)$. Найти отклик $u(t)$.}
+\imgsm{exam_task_07.png}
+$H(s)=\frac{s}{s^2+3s+1}$, $E(s)=\frac{1}{s}$; $\mu_\pm=\frac{3\pm\sqrt{5}}{2}$ ($\mu_+-\mu_-=\sqrt{5}$, $\mu_+\mu_-=1$).
+\[U(s)=\frac{1}{s^2+3s+1}=\frac{1}{\sqrt{5}}\left(\frac{1}{s+\mu_-}-\frac{1}{s+\mu_+}\right).\]
+\textbf{Ответ:} $u(t)=\frac{1}{\sqrt{5}}\bigl(\mathrm{e}^{-\mu_-\omega_0 t}-\mathrm{e}^{-\mu_+\omega_0 t}\bigr)\theta(t)$, где $\mu_\pm=\frac{3\pm\sqrt{5}}{2}$.
+
+% ================= БИЛЕТ 8 =================
+\bitem{8}
+\bq{8}{1}{Теорема Винера Хинчина. Преобразование функции корреляции шума при линейной фильтрации}
+Теорема Винера--Хинчина связывает АКФ и двухстороннюю СПМ преобразованием Фурье: $R(\tau)\xleftrightarrow{\mathcal{F}}S(\omega)$. При прохождении стационарного шума через линейную цепь с импульсной характеристикой $h(t)$ и АФЧХ $H(\mathrm{j}\omega)$:
+\[R_{\text{вых}}(\tau)=R_{\text{вх}}(\tau)*R_h(\tau)=\frac{1}{2\pi}\int_{-\infty}^{\infty}|H(\mathrm{j}\omega)|^2 S_{\text{вх}}(\omega)\mathrm{e}^{\mathrm{j}\omega\tau}\,\mathrm{d}\omega,\]
+где $R_h(\tau)=\int_{-\infty}^\infty h(t)h(t+\tau)\,\mathrm{d}t=\mathcal{F}^{-1}\{|H(\mathrm{j}\omega)|^2\}$ --- АКФ импульсной характеристики. Для белого шума на входе ($S_{\text{вх}}(\omega)=S_0$): $R_{\text{вых}}(\tau)=S_0 R_h(\tau)$, а выходная дисперсия $\sigma_{\text{вых}}^2=S_0\int_0^\infty h^2(t)\,\mathrm{d}t=\frac{S_0}{2\pi}\int_{-\infty}^\infty|H(\mathrm{j}\omega)|^2\,\mathrm{d}\omega$. Взаимная АКФ входа и выхода: $R_{xy}(\tau)=R_x(\tau)*h(\tau)$.
+
+\bq{8}{2}{Связь коэффициента отражения с импедансом --- диаграмма Смита. Представление нагрузок с вещественными импедансами на диаграмме Смита}
+При отображении $\Gamma=\frac{z-1}{z+1}$ ($z=Z/\rho=r+\mathrm{j}x$) \textbf{нагрузки с вещественными импедансами} ($x=0$, $z=r\ge 0$) лежат на \textbf{горизонтальной (вещественной) оси} диаграммы Смита ($v=0$, $u\in[-1,1]$):
+\[\Gamma=\frac{r-1}{r+1}.\]
+Ключевые точки и отрезки: $r=0$ (КЗ) $\to(-1,0)$, $\Gamma=-1$; $0<r<1$ ($R_L<\rho$) $\to$ отрезок $(-1,0)$, $\Gamma<0$, $\text{КСВ}=1/r$; $r=1$ ($R_L=\rho$, согласование) $\to$ центр $(0,0)$, $\Gamma=0$, $\text{КСВ}=1$; $r>1$ ($R_L>\rho$) $\to$ отрезок $(0,1)$, $\Gamma>0$, $\text{КСВ}=r$; $r=\infty$ (ХХ) $\to(1,0)$, $\Gamma=+1$. Окружность $|\Gamma|=\mathrm{const}$ пересекает правую полуось в точке $r=\text{КСВ}$, левую --- в $r=1/\text{КСВ}$.
+
+\btask{8}{Цепь Вина ($\omega_0=1/RC$), входной сигнал $e(t)=\omega_0 t\,\theta(t)$. Найти отклик $u(t)$.}
+\imgsm{exam_task_08.png}
+$H(s)=\frac{s}{s^2+3s+1}$, $E(s)=\frac{1}{s^2}$; $\mu_\pm=\frac{3\pm\sqrt{5}}{2}$ ($\mu_++\mu_-=3$, $\mu_+-\mu_-=\sqrt{5}$).
+\[U(s)=\frac{1}{s(s^2+3s+1)}=\frac{1}{s}-\frac{s+3}{s^2+3s+1}=\frac{1}{s}-\frac{1}{\sqrt{5}}\left(\frac{\mu_+}{s+\mu_-}-\frac{\mu_-}{s+\mu_+}\right).\]
+\textbf{Ответ:} $u(t)=\left[1-\frac{1}{\sqrt{5}}\bigl(\mu_+\mathrm{e}^{-\mu_-\omega_0 t}-\mu_-\mathrm{e}^{-\mu_+\omega_0 t}\bigr)\right]\theta(t)$, $\mu_\pm=\frac{3\pm\sqrt{5}}{2}$.
+
+% ================= БИЛЕТ 9 =================
+\bitem{9}
+\bq{9}{1}{Переходный процесс в длинной линии при согласованной нагрузке. Максимизация коэффициента передачи мощности}
+В линии без потерь ($l,\rho,v,T=l/v$) с источником $(e(t), R_g)$ и согласованной нагрузкой $R_L=\rho$ ($\Gamma_L=0$) отражённой волны нет ($u^-=0$). Волна без искажений доходит до нагрузки за время $T$:
+\[u(z,t)=\frac{\rho}{\rho+R_g}e\!\left(t-\frac{z}{v}\right)\theta\!\left(t-\frac{z}{v}\right), \qquad u_L(t)=\frac{\rho}{\rho+R_g}e(t-T)\theta(t-T).\]
+Мощность в нагрузке $P_L=\frac{\rho E^2}{(\rho+R_g)^2}$; коэффициент передачи относительно располагаемой мощности источника $P_{\text{макс}}=\frac{E^2}{4R_g}$:
+\[K_P=\frac{P_L}{P_{\text{макс}}}=\frac{4\rho R_g}{(\rho+R_g)^2}=1-\Gamma_g^2.\]
+Максимум $K_P=1$ ($P_L=P_{\text{макс}}$) достигается при согласовании источника с линией: $R_g=\rho$ (двойное согласование $R_g=\rho=R_L$, при этом $u_L(t)=\frac{1}{2}e(t-T)$).
+
+\bq{9}{2}{Функция корреляции шума, ее измерение усреднением по времени. Эргодическая гипотеза}
+\textbf{Эргодическая гипотеза:} для эргодического стационарного процесса средние по ансамблю с вероятностью $1$ равны средним по времени вдоль одной достаточно длинной реализации. Для АКФ:
+\[R_x(\tau)=\langle x(t)x(t+\tau)\rangle=\lim_{T\to\infty}\frac{1}{T}\int_0^T x(t)x(t+\tau)\,\mathrm{d}t.\]
+Условие эргодичности по корреляции (для гауссова процесса) --- убывание $K_x(\tau)\to 0$ при $|\tau|\to\infty$. Измерение реализуется оценкой $\hat{R}_x(\tau)=\frac{1}{T}\int_0^T x(t)x(t+\tau)\,\mathrm{d}t$ (линия задержки $\tau$, перемножитель, интегратор/ФНЧ). Для малой статистической погрешности требуется $T\gg\tau_k$, где $\tau_k$ --- время корреляции шума.
+
+\btask{9}{Последовательный $C$--$L$--$r$ полосовой фильтр ($\omega_0=1/\sqrt{LC}$, $\rho=\sqrt{L/C}$, $2\xi=r/\rho$), $e(t)=\theta(t)$. Найти $u(t)$ во всех режимах.}
+\imgsm{exam_task_09.png}
+$H(s)=\frac{2\xi s}{s^2+2\xi s+1}$, $E(s)=\frac{1}{s}\Rightarrow U(s)=\frac{2\xi}{s^2+2\xi s+1}$. Обозначим $\omega_1=\sqrt{1-\xi^2}$, $\gamma=\sqrt{\xi^2-1}$.
+
+\textbf{Ответ:}
+\[u(t)=\theta(t)\cdot\begin{cases}
+\dfrac{2\xi}{\omega_1}\mathrm{e}^{-\xi\omega_0 t}\sin(\omega_1\omega_0 t), & \xi<1,\\[4pt]
+2\omega_0 t\,\mathrm{e}^{-\omega_0 t}, & \xi=1,\\[4pt]
+\dfrac{2\xi}{\gamma}\mathrm{e}^{-\xi\omega_0 t}\operatorname{sh}(\gamma\omega_0 t), & \xi>1.
+\end{cases}\]
+
+% ================= БИЛЕТ 10 =================
+\bitem{10}
+\bq{10}{1}{Корреляционное описание шума. Шумовые токи и напряжения. Закон Ома для шумовых напряжений и токов}
+Для стационарных шумовых напряжения $u(t)$ и тока $i(t)$ на линейном двухполюснике с импедансом $Z(\mathrm{j}\omega)=1/Y(\mathrm{j}\omega)$ справедлив спектральный закон Ома (для СПМ одного типа --- обеих двухсторонних или обеих односторонних):
+\[S_u(\omega)=|Z(\mathrm{j}\omega)|^2 S_i(\omega), \qquad S_i(\omega)=|Y(\mathrm{j}\omega)|^2 S_u(\omega).\]
+Взаимные СПМ: $S_{ui}(\omega)=Z(\mathrm{j}\omega)S_i(\omega)$, $S_{iu}(\omega)=Y(\mathrm{j}\omega)S_u(\omega)=Z^*(\mathrm{j}\omega)S_i(\omega)$. Активная мощность шума:
+\[P=\langle u(t)i(t)\rangle=R_{ui}(0)=\frac{1}{2\pi}\int_{-\infty}^{\infty}\operatorname{Re}Z(\mathrm{j}\omega)\,S_i(\omega)\,\mathrm{d}\omega=\frac{1}{2\pi}\int_{-\infty}^{\infty}\operatorname{Re}Y(\mathrm{j}\omega)\,S_u(\omega)\,\mathrm{d}\omega.\]
+Чисто реактивные элементы ($\operatorname{Re}Z=0$) активную мощность не рассеивают и собственных тепловых шумов не создают.
+
+\bq{10}{2}{Нагруженная длинная линия. Формула для входного импеданса}
+Входной импеданс линии длиной $l$ с волновым сопротивлением $\rho$ и постоянной распространения $\gamma$, нагруженной на $Z_L$:
+\[Z_{\text{вх}}=\rho\frac{1+\Gamma_{\text{вх}}}{1-\Gamma_{\text{вх}}}=\rho\frac{Z_L+\rho\operatorname{th}(\gamma l)}{\rho+Z_L\operatorname{th}(\gamma l)}, \qquad \Gamma_{\text{вх}}=\frac{Z_L-\rho}{Z_L+\rho}\mathrm{e}^{-2\gamma l}.\]
+Без потерь ($\gamma=\mathrm{j}\beta$):
+\[Z_{\text{вх}}=\rho\frac{Z_L+\mathrm{j}\rho\operatorname{tg}(\beta l)}{\rho+\mathrm{j}Z_L\operatorname{tg}(\beta l)}.\]
+Частные случаи (без потерь): $Z_L=\rho\Rightarrow Z_{\text{вх}}=\rho$; $l=\lambda/2\Rightarrow Z_{\text{вх}}=Z_L$; $l=\lambda/4\Rightarrow Z_{\text{вх}}=\rho^2/Z_L$; ХХ $\Rightarrow Z_{\text{вх}}=-\mathrm{j}\rho\operatorname{ctg}(\beta l)$; КЗ $\Rightarrow Z_{\text{вх}}=\mathrm{j}\rho\operatorname{tg}(\beta l)$.
+
+\btask{10}{Последовательный $C$--$L$--$r$ ПФ ($\omega_0=1/\sqrt{LC}$, $2\xi=r/\rho$), $e(t)=\omega_0 t\,\theta(t)$. Найти $u(t)$.}
+\imgsm{exam_task_10.png}
+$U(s)=\frac{2\xi}{s(s^2+2\xi s+1)}=2\xi\left(\frac{1}{s}-\frac{s+2\xi}{s^2+2\xi s+1}\right)$, $\omega_1=\sqrt{1-\xi^2}$, $\gamma=\sqrt{\xi^2-1}$.
+
+\textbf{Ответ:}
+\[u(t)=2\xi\,\theta(t)\cdot\begin{cases}
+1-\mathrm{e}^{-\xi\omega_0 t}\!\left(\cos(\omega_1\omega_0 t)+\dfrac{\xi}{\omega_1}\sin(\omega_1\omega_0 t)\right), & \xi<1,\\[4pt]
+1-(1+\omega_0 t)\mathrm{e}^{-\omega_0 t}, & \xi=1,\\[4pt]
+1-\mathrm{e}^{-\xi\omega_0 t}\!\left(\operatorname{ch}(\gamma\omega_0 t)+\dfrac{\xi}{\gamma}\operatorname{sh}(\gamma\omega_0 t)\right), & \xi>1.
+\end{cases}\]
+
+% ================= БИЛЕТ 11 =================
+\bitem{11}
+\bq{11}{1}{Переходный процесс в длинной линии при рассогласованной нагрузке, но согласованном источнике. Режимы холостого хода и короткого замыкания на выходе}
+При $R_g=\rho$ ($\Gamma_g=0$) и произвольной активной нагрузке $R_L\ne\rho$ ($\Gamma_L=\frac{R_L-\rho}{R_L+\rho}$) волна $u^+(0,t)=\frac{1}{2}e(t)$ отражается от нагрузки лишь \emph{один раз} (при $t=T=l/v$), а при $t=2T$ полностью поглощается источником:
+\[u(z,t)=\frac{1}{2}\left[e\!\left(t-\frac{z}{v}\right)\theta\!\left(t-\frac{z}{v}\right)+\Gamma_L e\!\left(t-\frac{2l-z}{v}\right)\theta\!\left(t-\frac{2l-z}{v}\right)\right].\]
+На нагрузке: $u_L(t)=\frac{R_L}{R_L+\rho}e(t-T)\theta(t-T)$. Для ступеньки $e(t)=E_0\theta(t)$:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \textbf{ХХ} ($R_L=\infty$, $\Gamma_L=+1$): на входе $E_0/2$ при $0<t<2T$, затем $E_0$ при $t\ge 2T$; на выходе $E_0\theta(t-T)$.
+\item \textbf{КЗ} ($R_L=0$, $\Gamma_L=-1$): на входе прямоугольный импульс $E_0/2$ длительностью $2T$ (затем $0$); на выходе $u_L(t)\equiv 0$, ток $i_L(t)=\frac{E_0}{\rho}\theta(t-T)$.
+\end{itemize}
+
+\bq{11}{2}{Переходный процесс в длинной линии при рассогласованной нагрузке, но согласованном источнике. Режимы холостого хода и короткого замыкания на выходе}
+\refq{11}{1} \textit{(в исходном билете дословно продублирован вопрос 1 --- опечатка составителя).}
+
+\btask{11}{Последовательный $C$--$L$--$r$ ПФ ($\omega_0=1/\sqrt{LC}$, $2\xi=r/\rho$), $e(t)=\sin(\omega_0 t)\theta(t)$. Найти $u(t)$.}
+\imgsm{exam_task_11.png}
+$U(s)=\frac{2\xi s}{(s^2+1)(s^2+2\xi s+1)}=\frac{1}{s^2+1}-\frac{1}{s^2+2\xi s+1}$, $\omega_1=\sqrt{1-\xi^2}$, $\gamma=\sqrt{\xi^2-1}$.
+
+\textbf{Ответ:}
+\[u(t)=\theta(t)\cdot\begin{cases}
+\sin\omega_0 t-\dfrac{1}{\omega_1}\mathrm{e}^{-\xi\omega_0 t}\sin(\omega_1\omega_0 t), & \xi<1,\\[4pt]
+\sin\omega_0 t-\omega_0 t\,\mathrm{e}^{-\omega_0 t}, & \xi=1,\\[4pt]
+\sin\omega_0 t-\dfrac{1}{\gamma}\mathrm{e}^{-\xi\omega_0 t}\operatorname{sh}(\gamma\omega_0 t), & \xi>1.
+\end{cases}\]
+
+% ================= БИЛЕТ 12 =================
+\bitem{12}
+\bq{12}{1}{Сложение шумов, закон суммирования спектральных плотностей некоррелированных источников}
+Для суммы двух стационарных шумов $z(t)=x(t)+y(t)$:
+\[R_z(\tau)=R_x(\tau)+R_y(\tau)+R_{xy}(\tau)+R_{yx}(\tau), \qquad S_z(\omega)=S_x(\omega)+S_y(\omega)+2\operatorname{Re}S_{xy}(\omega).\]
+Для \textbf{некоррелированных} центрированных источников ($R_{xy}(\tau)=0$, $S_{xy}(\omega)=0$) складываются дисперсии (мощности) и спектральные плотности:
+\[\sigma_z^2=\sigma_x^2+\sigma_y^2 \quad \bigl(U_z=\sqrt{U_x^2+U_y^2}\bigr), \qquad S_z(\omega)=\sum_{k=1}^N S_k(\omega).\]
+При наличии корреляции $r_{xy}=K_{xy}(0)/(\sigma_x\sigma_y)\in[-1,1]$: $\sigma_z^2=\sigma_x^2+\sigma_y^2+2r_{xy}\sigma_x\sigma_y$.
+
+\bq{12}{2}{Явление стоячей волны, коэффициент стоячей волны}
+\refq{2}{2}
+
+\btask{12}{Режекторный фильтр $(L\parallel C)$--$R$ ($\omega_0=1/\sqrt{LC}$, $2\xi=\rho/R$), $e(t)=\omega_0 t\,\theta(t)$. Найти $u(t)$.}
+\imgsm{exam_task_12.png}
+$H(s)=\frac{s^2+1}{s^2+2\xi s+1}=1-\frac{2\xi s}{s^2+2\xi s+1}$, $U(s)=\frac{1}{s^2}-\frac{2\xi}{s(s^2+2\xi s+1)}$; поэтому $u(t)=\omega_0 t\,\theta(t)-u_{\text{Б10}}(t)$ ($\omega_1=\sqrt{1-\xi^2}$, $\gamma=\sqrt{\xi^2-1}$).
+
+\textbf{Ответ:}
+\[u(t)=\theta(t)\cdot\begin{cases}
+\omega_0 t-2\xi+2\xi\mathrm{e}^{-\xi\omega_0 t}\!\left(\cos(\omega_1\omega_0 t)+\dfrac{\xi}{\omega_1}\sin(\omega_1\omega_0 t)\right), & \xi<1,\\[4pt]
+\omega_0 t-2+2(1+\omega_0 t)\mathrm{e}^{-\omega_0 t}, & \xi=1,\\[4pt]
+\omega_0 t-2\xi+2\xi\mathrm{e}^{-\xi\omega_0 t}\!\left(\operatorname{ch}(\gamma\omega_0 t)+\dfrac{\xi}{\gamma}\operatorname{sh}(\gamma\omega_0 t)\right), & \xi>1.
+\end{cases}\]
+
+% ================= БИЛЕТ 13 =================
+\bitem{13}
+\bq{13}{1}{Нагруженная длинная линия. Выражение волнового сопротивления через входные импедансы в режимах холостого хода и короткого замыкания на выходе}
+Входной импеданс линии длиной $l$ с параметрами $(\gamma,\rho)$ в режимах ХХ ($Z_L=\infty$) и КЗ ($Z_L=0$) равен $Z_{\text{хх}}=\rho\operatorname{cth}(\gamma l)$ и $Z_{\text{кз}}=\rho\operatorname{th}(\gamma l)$. Перемножая и деля (справедливо и для линии с потерями):
+\[\rho=\sqrt{Z_{\text{хх}}Z_{\text{кз}}}, \qquad \operatorname{th}(\gamma l)=\sqrt{\frac{Z_{\text{кз}}}{Z_{\text{хх}}}}.\]
+Без потерь: $Z_{\text{хх}}=-\mathrm{j}\rho\operatorname{ctg}(\beta l)$, $Z_{\text{кз}}=\mathrm{j}\rho\operatorname{tg}(\beta l)$ --- чисто мнимые противоположных знаков, их произведение положительно ($\rho=\sqrt{|Z_{\text{хх}}|\,|Z_{\text{кз}}|}$). Неприменимо при $l=n\lambda/4$.
+
+\bq{13}{2}{Основные характеристики шума. Среднее значение шума, его мощность (дисперсия). Измерение мощности усреднением по времени. Эргодическая гипотеза}
+Для стационарного процесса $x(t)$:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item среднее значение (постоянная составляющая): $m_x=\langle x(t)\rangle=\mathrm{const}$;
+\item дисперсия (мощность флуктуаций): $\sigma_x^2=\langle(x-m_x)^2\rangle=\langle x^2\rangle-m_x^2$ (СКЗ: $\sigma_x$);
+\item полная средняя мощность (на $1\,\text{Ом}$): $P_x=\langle x^2(t)\rangle=m_x^2+\sigma_x^2=R_x(0)=\int_0^\infty G_x(f)\,\mathrm{d}f$.
+\end{itemize}
+По \textbf{эргодической гипотезе} для эргодического шума $m_x=\lim_{T\to\infty}\frac{1}{T}\int_0^T x(t)\,\mathrm{d}t$ и $P_x=\lim_{T\to\infty}\frac{1}{T}\int_0^T x^2(t)\,\mathrm{d}t$. Измеряется квадратором и интегратором/ФНЧ ($\hat{P}_x=\frac{1}{T}\int_0^T x^2\,\mathrm{d}t$; для $\sigma_x^2$ отфильтровывают $m_x$). Относительная погрешность для гауссова шума с шумовой полосой $\Delta f_{\text{ш}}$ порядка $1/\sqrt{\Delta f_{\text{ш}} T}$ (требуется $T\gg 1/\Delta f_{\text{ш}}$).
+
+\btask{13}{Режекторный фильтр $(L\parallel C)$--$R$ ($\omega_0=1/\sqrt{LC}$, $2\xi=\rho/R$), $e(t)=\sin(\omega_0 t)\theta(t)$. Найти $u(t)$.}
+\imgsm{exam_task_13.png}
+$H(s)=\frac{s^2+1}{s^2+2\xi s+1}$, $E(s)=\frac{1}{s^2+1}\Rightarrow U(s)=\frac{1}{s^2+2\xi s+1}$, $\omega_1=\sqrt{1-\xi^2}$, $\gamma=\sqrt{\xi^2-1}$.
+
+\textbf{Ответ:}
+\[u(t)=\theta(t)\cdot\begin{cases}
+\dfrac{1}{\omega_1}\mathrm{e}^{-\xi\omega_0 t}\sin(\omega_1\omega_0 t), & \xi<1,\\[4pt]
+\omega_0 t\,\mathrm{e}^{-\omega_0 t}, & \xi=1,\\[4pt]
+\dfrac{1}{\gamma}\mathrm{e}^{-\xi\omega_0 t}\operatorname{sh}(\gamma\omega_0 t), & \xi>1.
+\end{cases}\]
+
+% ================= БИЛЕТ 14 =================
+\bitem{14}
+\bq{14}{1}{Длинная линия как система с распределенными параметрами, волновое сопротивление, скорость распространения, постоянные затухания волн во времени и пространстве, условия Хэвисайда}
+Линия описывается погонными параметрами $R_1$ (Ом/м), $L_1$ (Гн/м), $G_1$ (См/м), $C_1$ (Ф/м):
+\[\frac{\partial u}{\partial z}=-R_1 i-L_1\frac{\partial i}{\partial t}, \qquad \frac{\partial i}{\partial z}=-G_1 u-C_1\frac{\partial u}{\partial t}.\]
+При малых потерях ($R_1\ll\omega L_1$, $G_1\ll\omega C_1$): волновое сопротивление $\rho\approx\sqrt{L_1/C_1}$, скорость $v=1/\sqrt{L_1 C_1}$, пространственное и временное затухания:
+\[\alpha=\operatorname{Re}\gamma\approx\frac{1}{2}\left(\frac{R_1}{\rho}+G_1\rho\right)\;\text{(Нп/м)}, \qquad \delta=\alpha v\approx\frac{1}{2}\left(\frac{R_1}{L_1}+\frac{G_1}{C_1}\right)\;\text{(с}^{-1}\text{)}.\]
+\textbf{Условие Хэвисайда} (распространение без искажений формы):
+\[\frac{R_1}{L_1}=\frac{G_1}{C_1} \quad\Longleftrightarrow\quad R_1 C_1=G_1 L_1.\]
+При этом $\rho=\sqrt{L_1/C_1}$ вещественно и не зависит от $\omega$, $\gamma=\sqrt{R_1 G_1}+\mathrm{j}\omega\sqrt{L_1 C_1}$ ($\alpha=\sqrt{R_1 G_1}=\mathrm{const}$, дисперсии нет).
+
+\bq{14}{2}{Активная и реактивная мощности, комплексная мощность. Ее выражение через импеданс и комплексную амплитуду тока}
+Для гармонического режима с пиковыми комплексными амплитудами $U,I$ и импедансом $Z=R+\mathrm{j}X=|Z|\mathrm{e}^{\mathrm{j}\varphi}$ ($U=ZI$, $\varphi=\varphi_u-\varphi_i$):
+\[\tilde{S}=\frac{1}{2}UI^*=\frac{1}{2}Z|I|^2=\frac{1}{2}(R+\mathrm{j}X)|I|^2=P+\mathrm{j}Q\]
+(в действующих значениях $I_{\text{скз}}=|I|/\sqrt{2}$ множитель $\frac{1}{2}$ опускается). \textbf{Активная мощность} $P=\operatorname{Re}\tilde{S}=\frac{1}{2}R|I|^2$ (Вт) --- необратимые потери; \textbf{реактивная} $Q=\operatorname{Im}\tilde{S}=\frac{1}{2}X|I|^2$ (вар; $Q>0$ для $L$, $Q<0$ для $C$) --- обмен энергией с источником; полная мощность $|\tilde{S}|=\sqrt{P^2+Q^2}=\frac{1}{2}|Z|\,|I|^2$ ($\text{В}\cdot\text{А}$).
+
+\btask{14}{Каскад $C$--$R$--$R$--$C$ ($\omega_0=1/RC$), входной сигнал $e(t)=\omega_0 t\,\theta(t)$. Найти отклик $u(t)$.}
+\imgsm{exam_task_14.png}
+$H(s)=\frac{s}{s^2+3s+1}$ (тождественна задаче 8); $U(s)=\frac{1}{s}-\frac{s+3}{s^2+3s+1}$, $\mu_\pm=\frac{3\pm\sqrt{5}}{2}$.
+
+\textbf{Ответ:} $u(t)=\left[1-\frac{1}{\sqrt{5}}\bigl(\mu_+\mathrm{e}^{-\mu_-\omega_0 t}-\mu_-\mathrm{e}^{-\mu_+\omega_0 t}\bigr)\right]\theta(t)$, $\mu_\pm=\frac{3\pm\sqrt{5}}{2}$.
+
+% ================= БИЛЕТ 15 =================
+\bitem{15}
+\bq{15}{1}{Короткозамкнутый четвертьволновой отрезок как резонатор. Резонансное сопротивление, добротность}
+Входной импеданс КЗ-отрезка длиной $l$ с малыми потерями ($\alpha l\ll 1$): $Z_{\text{вх}}=\rho\operatorname{th}\bigl[(\alpha+\mathrm{j}\beta)l\bigr]$. При $l=(2n+1)\lambda_0/4$ ($f_0=\frac{v}{4l}(2n+1)$, основная мода $l=\lambda_0/4$) наступает \emph{параллельный} резонанс. Вблизи $\omega_0$ ($\Delta\omega=\omega-\omega_0$, $|\Delta\omega|\ll\omega_0$):
+\[Z_{\text{вх}}\approx\frac{R_{\text{рез}}}{1+\mathrm{j}2Q\,\Delta\omega/\omega_0}, \qquad R_{\text{рез}}=\rho\operatorname{cth}(\alpha l)\approx\frac{\rho}{\alpha l}, \qquad Q=\frac{\beta_0}{2\alpha}=\frac{\omega_0}{2\delta}.\]
+Для основной моды ($n=0$, $\beta_0 l=\pi/2$): $R_{\text{рез}}=\frac{4\rho}{\alpha\lambda_0}$, $Q=\frac{\pi}{4\alpha l}$. Полоса по уровню $-3\,\text{дБ}$: $\Delta f=f_0/Q$.
+
+\bq{15}{2}{Оценка дисперсии шума на выходе интегрирующей цепи. Шумовая полоса}
+\textbf{Эквивалентная шумовая полоса} $\Delta f_{\text{ш}}$ --- ширина идеального прямоугольного фильтра с тем же $|H|_{\max}^2$, пропускающего ту же мощность белого шума:
+\[\Delta f_{\text{ш}}=\frac{1}{|H|_{\max}^2}\int_0^\infty |H(\mathrm{j}2\pi f)|^2\,\mathrm{d}f.\]
+Для интегрирующей $RC$-цепи ($H(\mathrm{j}\omega)=\frac{1}{1+\mathrm{j}\omega RC}$, $f_{\text{гр}}=\frac{1}{2\pi RC}$, $|H|_{\max}=1$):
+\[\Delta f_{\text{ш}}=\int_0^\infty\frac{\mathrm{d}f}{1+(2\pi fRC)^2}=\frac{1}{4RC}=\frac{\pi}{2}f_{\text{гр}}\approx 1{,}57\,f_{\text{гр}}.\]
+Дисперсия на выходе при белом шуме $G_0$: $\sigma_{\text{вых}}^2=G_0\Delta f_{\text{ш}}=\frac{G_0}{4RC}$. Для теплового шума резистора $R$ ($G_0=4kTR$): $\sigma_u^2=\frac{kT}{C}$ (от $R$ не зависит).
+
+\btask{15}{Параллельный полосовой фильтр $R$--$(L\parallel C)$ ($\omega_0=1/\sqrt{LC}$, $2\xi=\rho/R$), $e(t)=\theta(t)$. Найти $u(t)$.}
+\imgsm{exam_task_15.png}
+$H(s)=\frac{2\xi s}{s^2+2\xi s+1}$, $U(s)=\frac{2\xi}{s^2+2\xi s+1}$ (аналог задачи 9 с $2\xi=\rho/R$); $\omega_1=\sqrt{1-\xi^2}$, $\gamma=\sqrt{\xi^2-1}$.
+
+\textbf{Ответ:}
+\[u(t)=\theta(t)\cdot\begin{cases}
+\dfrac{2\xi}{\omega_1}\mathrm{e}^{-\xi\omega_0 t}\sin(\omega_1\omega_0 t), & \xi<1,\\[4pt]
+2\omega_0 t\,\mathrm{e}^{-\omega_0 t}, & \xi=1,\\[4pt]
+\dfrac{2\xi}{\gamma}\mathrm{e}^{-\xi\omega_0 t}\operatorname{sh}(\gamma\omega_0 t), & \xi>1.
+\end{cases}\]
+
+% ================= БИЛЕТ 16 =================
+\bitem{16}
+\bq{16}{1}{Дробовой шум Шоттки. Эквивалентная схема шумящего диода с источником шумового тока}
+При постоянном токе $I_0\gg I_s$ через $p$--$n$-переход односторонняя СПМ дробового шумового тока равна $S_i(f)=2eI_0$ (белый шум до частот порядка обратной длительности пролёта носителей; в полосе $\Delta f$: $\overline{i_{\text{ш}}^2}=2eI_0\,\Delta f$). Дифференциальное сопротивление диода: $r_d=\frac{kT}{eI_0}$.
+
+\textbf{Эквивалентная схема (Нортона):} идеальный (нешумящий) резистор $r_d$, включённый \emph{параллельно} с источником шумового тока $i_{\text{ш}}(t)$ со СПМ $S_i(f)=2eI_0=\frac{2kT}{r_d}$ (при необходимости параллельно добавляют барьерную ёмкость $C_d$). Эквивалентная схема Тэвенена: $r_d$ последовательно с $e_{\text{ш}}$, $S_e(f)=2kTr_d=\frac{2(kT)^2}{eI_0}$.
+
+\bq{16}{2}{Переходный процесс в длинной линии при рассогласованных источнике и нагрузке. Установившиеся амплитуды волн}
+При $R_g\ne\rho$ и $R_L\ne\rho$ ($\Gamma_g=\frac{R_g-\rho}{R_g+\rho}$, $\Gamma_L=\frac{R_L-\rho}{R_L+\rho}$, $|\Gamma_g\Gamma_L|<1$) ступенька $e(t)=E_0\theta(t)$ порождает волну $U_0^+=\frac{\rho}{\rho+R_g}E_0$ и бесконечную серию переотражений с шагом $2T=2l/v$ и множителем $\Gamma_g\Gamma_L$. Суммирование геометрической прогрессии даёт установившиеся амплитуды волн ($t\to\infty$):
+\[U^+_{\text{уст}}=\frac{U_0^+}{1-\Gamma_g\Gamma_L}=\frac{E_0}{2}\frac{R_L+\rho}{R_L+R_g}, \qquad U^-_{\text{уст}}=\Gamma_L U^+_{\text{уст}}=\frac{E_0}{2}\frac{R_L-\rho}{R_L+R_g}.\]
+Установившиеся напряжение и ток в любом сечении совпадают с режимом постоянного тока: $U_{\text{уст}}=U^+_{\text{уст}}+U^-_{\text{уст}}=E_0\frac{R_L}{R_L+R_g}$, $I_{\text{уст}}=\frac{E_0}{R_L+R_g}$.
+
+\btask{16}{Параллельный ПФ $R$--$(L\parallel C)$ ($\omega_0=1/\sqrt{LC}$, $2\xi=\rho/R$), $e(t)=\omega_0 t\,\theta(t)$. Найти $u(t)$.}
+\imgsm{exam_task_16.png}
+$U(s)=\frac{2\xi}{s(s^2+2\xi s+1)}=2\xi\left(\frac{1}{s}-\frac{s+2\xi}{s^2+2\xi s+1}\right)$ (аналог задачи 10 с $2\xi=\rho/R$); $\omega_1=\sqrt{1-\xi^2}$, $\gamma=\sqrt{\xi^2-1}$.
+
+\textbf{Ответ:}
+\[u(t)=2\xi\,\theta(t)\cdot\begin{cases}
+1-\mathrm{e}^{-\xi\omega_0 t}\!\left(\cos(\omega_1\omega_0 t)+\dfrac{\xi}{\omega_1}\sin(\omega_1\omega_0 t)\right), & \xi<1,\\[4pt]
+1-(1+\omega_0 t)\mathrm{e}^{-\omega_0 t}, & \xi=1,\\[4pt]
+1-\mathrm{e}^{-\xi\omega_0 t}\!\left(\operatorname{ch}(\gamma\omega_0 t)+\dfrac{\xi}{\gamma}\operatorname{sh}(\gamma\omega_0 t)\right), & \xi>1.
+\end{cases}\]
+
+% ================= БИЛЕТ 17 =================
+\bitem{17}
+\bq{17}{1}{Телеграфные уравнения, понятие падающей и отраженной волн. Коэффициент отражения}
+\refq{1}{2}
+
+\bq{17}{2}{Оценка дисперсии шума на выходе интегрирующей цепи. Шумовая полоса}
+\refq{15}{2}
+
+\btask{17}{Параллельный ПФ $R$--$(L\parallel C)$ ($\omega_0=1/\sqrt{LC}$, $2\xi=\rho/R$), $e(t)=\cos(\omega_0 t)\theta(t)$. Найти $u(t)$.}
+\imgsm{exam_task_17.png}
+$U(s)=\frac{2\xi s^2}{(s^2+1)(s^2+2\xi s+1)}=\frac{s}{s^2+1}-\frac{s}{s^2+2\xi s+1}$, $\omega_1=\sqrt{1-\xi^2}$, $\gamma=\sqrt{\xi^2-1}$.
+
+\textbf{Ответ:}
+\[u(t)=\theta(t)\cdot\begin{cases}
+\cos\omega_0 t-\mathrm{e}^{-\xi\omega_0 t}\!\left(\cos(\omega_1\omega_0 t)-\dfrac{\xi}{\omega_1}\sin(\omega_1\omega_0 t)\right), & \xi<1,\\[4pt]
+\cos\omega_0 t-(1-\omega_0 t)\mathrm{e}^{-\omega_0 t}, & \xi=1,\\[4pt]
+\cos\omega_0 t-\mathrm{e}^{-\xi\omega_0 t}\!\left(\operatorname{ch}(\gamma\omega_0 t)-\dfrac{\xi}{\gamma}\operatorname{sh}(\gamma\omega_0 t)\right), & \xi>1.
+\end{cases}\]
+
+% ================= БИЛЕТ 18 =================
+\bitem{18}
+\bq{18}{1}{Оценка дисперсии шума на выходе параллельного контура с потерями. Шумовая полоса}
+Для параллельного $RLC$-контура ($\omega_0=1/\sqrt{LC}$, $\rho=\sqrt{L/C}$, $Q=R/\rho=\omega_0 RC$, полоса по $-3\,\text{дБ}$: $\Delta f=f_0/Q=\frac{1}{2\pi RC}$) импеданс $Z(\mathrm{j}\omega)=\frac{R}{1+\mathrm{j}Q(\omega/\omega_0-\omega_0/\omega)}$, $|Z|_{\max}=R$. \textbf{Эквивалентная шумовая полоса} (точна при любых $Q>0$):
+\[\Delta f_{\text{ш}}=\frac{1}{R^2}\int_0^\infty|Z(\mathrm{j}2\pi f)|^2\,\mathrm{d}f=\frac{1}{4RC}=\frac{\pi}{2}\frac{f_0}{Q}=\frac{\pi}{2}\Delta f\approx 1{,}57\,\Delta f.\]
+При внешнем белом шумовом токе $G_i(f)=G_0$: $\sigma_u^2=G_0 R^2\Delta f_{\text{ш}}=\frac{G_0 R}{4C}$. Для собственного теплового шума потерь $R$ ($G_0=4kT/R$):
+\[\sigma_u^2=\frac{kT}{C}\]
+(не зависит от $R$ и $L$ --- теорема о равнораспределении $\frac{1}{2}C\sigma_u^2=\frac{1}{2}kT$).
+
+\bq{18}{2}{Гармонические волны в длинной линии. Уравнение для комплексной амплитуды волны, постоянная распространения}
+\refq{3}{1}
+
+\btask{18}{Фазовращатель ($\omega_0=1/RC$), входной сигнал $e(t)=\theta(t)$. Найти отклик $u(t)$.}
+\imgsm{exam_task_18.png}
+$H(s)=\frac{1-s}{1+s}$, $E(s)=\frac{1}{s}$.
+\[U(s)=\frac{1-s}{s(s+1)}=\frac{1}{s}-\frac{2}{s+1}.\]
+\textbf{Ответ:} $u(t)=\bigl(1-2\mathrm{e}^{-\omega_0 t}\bigr)\theta(t)$.
+
+% ================= БИЛЕТ 19 =================
+\bitem{19}
+\bq{19}{1}{Подключение источника к нагрузке через длинную линию. Коэффициент передачи от комплексной амплитуды источника до амплитуды падающей волны на входе линии}
+\refq{4}{2}
+
+\bq{19}{2}{Активная и реактивная мощности, комплексная мощность. Ее выражение через комплексные амплитуды напряжения и тока}
+Для гармонических колебаний с пиковыми комплексными амплитудами $U=|U|\mathrm{e}^{\mathrm{j}\varphi_u}$, $I=|I|\mathrm{e}^{\mathrm{j}\varphi_i}$ ($\varphi=\varphi_u-\varphi_i$):
+\[\tilde{S}=\frac{1}{2}UI^*=\frac{1}{2}|U|\,|I|\mathrm{e}^{\mathrm{j}\varphi}=P+\mathrm{j}Q\]
+(в действующих значениях $U_{\text{скз}},I_{\text{скз}}$ --- без множителя $\frac{1}{2}$). \textbf{Активная (средняя) мощность:} $P=\operatorname{Re}\tilde{S}=\frac{1}{2}|U|\,|I|\cos\varphi$ (Вт); \textbf{реактивная мощность:} $Q=\operatorname{Im}\tilde{S}=\frac{1}{2}|U|\,|I|\sin\varphi$ (вар; $Q>0$ --- индуктивная, $Q<0$ --- ёмкостная); полная мощность: $|\tilde{S}|=\sqrt{P^2+Q^2}=\frac{1}{2}|U|\,|I|$ ($\text{В}\cdot\text{А}$).
+
+\btask{19}{Фазовращатель ($\omega_0=1/RC$), входной сигнал $e(t)=\omega_0 t\,\theta(t)$. Найти отклик $u(t)$.}
+\imgsm{exam_task_19.png}
+$H(s)=\frac{1-s}{1+s}$, $E(s)=\frac{1}{s^2}$.
+\[U(s)=\frac{1-s}{s^2(s+1)}=\frac{1}{s^2}-\frac{2}{s}+\frac{2}{s+1}.\]
+\textbf{Ответ:} $u(t)=\bigl(\omega_0 t-2+2\mathrm{e}^{-\omega_0 t}\bigr)\theta(t)$.
+
+% ================= БИЛЕТ 20 =================
+\bitem{20}
+\bq{20}{1}{Схема параллельного сумматора напряжений. Определение его параметров по заданной паре коэффициентов передачи. Выходное сопротивление}
+Два источника $e_1,e_2$ через резисторы $R_1,R_2$ сходятся в выходной узел, шунтированный резистором $R_0$ на землю ($G_k=1/R_k$, $G_\Sigma=G_0+G_1+G_2$). Выходное напряжение и выходное сопротивление:
+\[u_{\text{вых}}=\frac{G_1 e_1+G_2 e_2}{G_0+G_1+G_2}=K_1 e_1+K_2 e_2, \qquad R_{\text{вых}}=\frac{1}{G_\Sigma}=R_0\parallel R_1\parallel R_2.\]
+По заданной паре коэффициентов передачи $K_1,K_2$ (условие пассивной реализуемости: $K_1,K_2>0$, $K_1+K_2\le 1$) и заданному $R_{\text{вых}}$:
+\[R_1=\frac{R_{\text{вых}}}{K_1}, \qquad R_2=\frac{R_{\text{вых}}}{K_2}, \qquad R_0=\frac{R_{\text{вых}}}{1-K_1-K_2}\]
+(при $K_1+K_2=1$ резистор $R_0$ отсутствует, $R_0=\infty$). Недостаток схемы --- взаимное влияние входов ($R_{\text{вх},1}=R_1+R_0\parallel R_2$).
+
+\bq{20}{2}{Телеграфные уравнения, понятие падающей и отраженной волн. Коэффициент отражения}
+\refq{1}{2}
+
+\btask{20}{Фазовращатель ($\omega_0=1/RC$), входной сигнал $e(t)=\sin(\omega_0 t)\theta(t)$. Найти отклик $u(t)$.}
+\imgsm{exam_task_20.png}
+$H(s)=\frac{1-s}{1+s}$, $E(s)=\frac{1}{s^2+1}$.
+\[U(s)=\frac{1-s}{(s+1)(s^2+1)}=\frac{1}{s+1}-\frac{s}{s^2+1}.\]
+\textbf{Ответ:} $u(t)=\bigl(\mathrm{e}^{-\omega_0 t}-\cos\omega_0 t\bigr)\theta(t)$.
+
+
+% === БИЛЕТЫ 21–40 (СВЕРХКОМПАКТНЫЙ СПРАВОЧНИК) ===
+
+\bitem{21}
+\bq{21}{1}{Свойства преобразования Лапласа. Линейность, теорема подобия, дифференцирование оригинала, дифференцирование изображения, интегрирование оригинала, интегрирование изображения, теорема запаздывания, теорема смещения}
+Одностороннее преобразование Лапласа: $F(p)=\mathcal{L}\{f(t)\}:=\int_{0^-}^{\infty} f(t)\mathrm{e}^{-pt}\,\mathrm{d}t$, $p=\sigma+\mathrm{j}\omega$ ($\operatorname{Re} p>\sigma_0$, $\sigma_0$ --- абсцисса сходимости).
+\par\smallskip
+{\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}l X X@{}}
+\hline
+\textbf{Свойство} & \textbf{Оригинал ($t\ge 0$)} & \textbf{Изображение ($p$)} \\ \hline
+Линейность & $a f(t)+b g(t)$ & $a F(p)+b G(p)$ \\
+Подобие ($a>0$) & $f(at)$ & $\dfrac{1}{a}F\!\left(\dfrac{p}{a}\right)$ \\
+Дифф. оригинала & $f'(t)$ & $pF(p)-f(0^-)$ \\
+$n$-я производная & $f^{(n)}(t)$ & $p^n F(p)-\sum_{k=0}^{n-1}p^{n-1-k}f^{(k)}(0^-)$ \\
+Дифф. изображения & $t^n f(t)$ & $(-1)^n F^{(n)}(p)$ \\
+Интегр. оригинала & $\int_{0^-}^{t} f(\tau)\,\mathrm{d}\tau$ & $\dfrac{F(p)}{p}$ \\
+Интегр. изображения & $\dfrac{f(t)}{t}$ & $\int_{p}^{\infty} F(s)\,\mathrm{d}s$ \\
+Запаздывание ($\tau>0$) & $f(t-\tau)\theta(t-\tau)$ & $\mathrm{e}^{-p\tau}F(p)$ \\
+Смещение ($a\in\mathbb{C}$) & $\mathrm{e}^{at}f(t)$ & $F(p-a)$ \\ \hline
+\end{tabularx}}
+\par\smallskip
+Дополнительно: $f(0^+)=\lim_{p\to\infty}pF(p)$ и $f(\infty)=\lim_{p\to 0}pF(p)$ (если полюсы $pF(p)$ лежат в $\operatorname{Re} p<0$).
+
+\bq{21}{2}{Матричные описания трехполюсника. Система $H$-параметров. Принцип их измерения}
+Независимые переменные --- входной ток $I_1$ и выходное напряжение $U_2$ (токи $I_1,I_2$ направлены внутрь):
+\[
+\begin{cases}U_1=H_{11}I_1+H_{12}U_2,\\ I_2=H_{21}I_1+H_{22}U_2,\end{cases}
+\qquad
+\begin{pmatrix}U_1\\I_2\end{pmatrix}=\mathbf{H}\begin{pmatrix}I_1\\U_2\end{pmatrix}.
+\]
+\textbf{Смысл и измерение:}
+$H_{11}=\left.\dfrac{U_1}{I_1}\right|_{U_2=0}$ --- входное сопротивление при КЗ выхода (Ом);
+$H_{21}=\left.\dfrac{I_2}{I_1}\right|_{U_2=0}$ --- прямой коэффициент передачи тока при КЗ выхода (б/р);
+$H_{12}=\left.\dfrac{U_1}{U_2}\right|_{I_1=0}$ --- обратный коэффициент передачи напряжения при ХХ входа (б/р);
+$H_{22}=\left.\dfrac{I_2}{U_2}\right|_{I_1=0}$ --- выходная проводимость при ХХ входа (См).
+Удобна для описания транзисторов ($H_{11}=h_{11}$, $H_{21}=\beta$).
+
+\btask{21}{Найти одностороннюю СПМ $S_n(f)$, АКФ $B_n(\tau)$ и дисперсию $\sigma_n^2$ теплового шума напряжения $n(t)$ на параллельной цепи $R\parallel C$ при температуре $T$.}
+\imgsm{exam_task_21.png}
+По теореме Найквиста: $S_n(f)=4kT\operatorname{Re}Z(\mathrm{j}\omega)$ (или источник тока $S_{i_n}(f)=4kT/R$ через $|Z|^2$).
+\[
+Z(\mathrm{j}\omega)=\frac{R}{1+\mathrm{j}\omega RC}
+\;\Longrightarrow\;
+\operatorname{Re}Z(\mathrm{j}\omega)=\frac{R}{1+(\omega RC)^2}.
+\]
+АКФ по теореме Винера--Хинчина (двусторонняя СПМ $S_{\text{дв}}(\omega)=S_n(f)/2$):
+\[
+B_n(\tau)=\int_0^\infty S_n(f)\cos(2\pi f\tau)\,\mathrm{d}f=\frac{kT}{C}\mathrm{e}^{-|\tau|/(RC)},
+\qquad
+\sigma_n^2=B_n(0)=\frac{kT}{C}.
+\]
+\textbf{Ответ:} $S_n(f)=\dfrac{4kTR}{1+(\omega RC)^2}$, $B_n(\tau)=\dfrac{kT}{C}\mathrm{e}^{-|\tau|/(RC)}$, $\sigma_n^2=\dfrac{kT}{C}$.
+
+\bitem{22}
+\bq{22}{1}{Матричные описания трехполюсника. Системы $X, Y$-параметров. Принципы их измерения}
+Токи $I_1,I_2$ направлены внутрь трехполюсника.
+\textbf{$X$-параметры (сопротивлений):} независимы токи $I_1,I_2$; измеряются в режиме \textbf{ХХ}:
+\[
+\begin{pmatrix}U_1\\U_2\end{pmatrix}=\begin{pmatrix}X_{11}&X_{12}\\X_{21}&X_{22}\end{pmatrix}\begin{pmatrix}I_1\\I_2\end{pmatrix},
+\quad
+X_{11}=\left.\frac{U_1}{I_1}\right|_{I_2=0},\;
+X_{12}=\left.\frac{U_1}{I_2}\right|_{I_1=0},\;
+X_{21}=\left.\frac{U_2}{I_1}\right|_{I_2=0},\;
+X_{22}=\left.\frac{U_2}{I_2}\right|_{I_1=0}\;(\text{Ом}).
+\]
+\textbf{$Y$-параметры (проводимостей):} независимы напряжения $U_1,U_2$; измеряются в режиме \textbf{КЗ} ($\mathbf{Y}=\mathbf{X}^{-1}$):
+\[
+\begin{pmatrix}I_1\\I_2\end{pmatrix}=\begin{pmatrix}Y_{11}&Y_{12}\\Y_{21}&Y_{22}\end{pmatrix}\begin{pmatrix}U_1\\U_2\end{pmatrix},
+\quad
+Y_{11}=\left.\frac{I_1}{U_1}\right|_{U_2=0},\;
+Y_{12}=\left.\frac{I_1}{U_2}\right|_{U_1=0},\;
+Y_{21}=\left.\frac{I_2}{U_1}\right|_{U_2=0},\;
+Y_{22}=\left.\frac{I_2}{U_2}\right|_{U_1=0}\;(\text{См}).
+\]
+Для взаимного трехполюсника $X_{12}=X_{21}$ и $Y_{12}=Y_{21}$; удобно: $\mathbf{X}$ складывается при последовательном соединении, $\mathbf{Y}$ --- при параллельном.
+
+\bq{22}{2}{Описание линейной стационарной системы в частотной области --- комплексная частота и амплитуда, передаточная функция}
+Комплексная частота $p=\sigma+\mathrm{j}\omega$ задаёт экспоненциальное воздействие $x(t)=\tilde{X}\mathrm{e}^{pt}$, где $\tilde{X}=X_m\mathrm{e}^{\mathrm{j}\varphi}$ --- комплексная амплитуда. Функции $\mathrm{e}^{pt}$ являются \textbf{собственными функциями} ЛСС: отклик имеет вид $y(t)=H(p)\tilde{X}\mathrm{e}^{pt}$.
+\[
+H(p):=\int_{-\infty}^{\infty} h(t)\mathrm{e}^{-pt}\,\mathrm{d}t=\frac{Y(p)}{X(p)}
+\quad\text{(передаточная функция; для ЛСЦ с сосредоточенными параметрами --- дробно-рациональная)}.
+\]
+При $p=\mathrm{j}\omega$ ($\sigma=0$) переходит в комплексный коэффициент передачи $H(\mathrm{j}\omega)$.
+
+\btask{22}{Найти одностороннюю СПМ $S_n(f)$, дисперсию $\sigma_n^2$ и АКФ $B_n(\tau)$ (все 3 режима затухания) теплового шума напряжения $n(t)$ на параллельном контуре $R\parallel L\parallel C$ при температуре $T$.}
+\imgsm{exam_task_22.png}
+Обозначим $\omega_0=\frac{1}{\sqrt{LC}}$, $Q=R\sqrt{\frac{C}{L}}=\omega_0 RC$, $\delta=\frac{1}{2RC}=\frac{\omega_0}{2Q}$. Импеданс:
+\[
+Z(p)=\frac{1}{C}\frac{p}{p^2+2\delta p+\omega_0^2},
+\qquad
+\operatorname{Re}Z(\mathrm{j}\omega)=\frac{R}{1+Q^2(\omega/\omega_0-\omega_0/\omega)^2}.
+\]
+По формуле Найквиста $S_n(f)=4kT\operatorname{Re}Z(\mathrm{j}\omega)$; АКФ при $\tau\ge 0$ равна $B_n(\tau)=kT\,\mathcal{L}^{-1}\{Z(p)\}(\tau)$ (чётное продолжение $\tau\to|\tau|$). Полюсы $p_{1,2}=-\delta\pm\sqrt{\delta^2-\omega_0^2}$.
+\par\textbf{Ответ:}
+\[
+S_n(f)=\frac{4kTR}{1+Q^2\!\left(\frac{\omega}{\omega_0}-\frac{\omega_0}{\omega}\right)^2},
+\qquad
+\sigma_n^2=\frac{kT}{C},
+\]
+\[
+B_n(\tau)=\begin{cases}
+\dfrac{kT}{C}\mathrm{e}^{-\delta|\tau|}\!\left(\cos\omega_1\tau-\dfrac{\delta}{\omega_1}\sin\omega_1|\tau|\right), & \delta<\omega_0\;(Q>\tfrac{1}{2}),\;\omega_1=\sqrt{\omega_0^2-\delta^2},\\[7pt]
+\dfrac{kT}{C}\mathrm{e}^{-\omega_0|\tau|}\bigl(1-\omega_0|\tau|\bigr), & \delta=\omega_0\;(Q=\tfrac{1}{2}),\\[7pt]
+\dfrac{kT}{C}\mathrm{e}^{-\delta|\tau|}\!\left(\operatorname{ch}\gamma\tau-\dfrac{\delta}{\gamma}\operatorname{sh}\gamma|\tau|\right), & \delta>\omega_0\;(Q<\tfrac{1}{2}),\;\gamma=\sqrt{\delta^2-\omega_0^2}.
+\end{cases}
+\]
+
+\bitem{23}
+\bq{23}{1}{Аналитический сигнал. Комплексная амплитуда гармонического аналитического сигнала. Комплексный коэффициент передачи линейной инвариантной во времени системы. Его физический смысл, понятие АЧХ и ФЧХ системы, гармонический анализ}
+\textbf{Аналитический сигнал:} $x_a(t)=x(t)+\mathrm{j}\hat{x}(t)$, где $\hat{x}(t)=\mathcal{H}\{x(t)\}=\frac{1}{\pi}\mathrm{v.p.}\int_{-\infty}^{\infty}\frac{x(\tau)}{t-\tau}\,\mathrm{d}\tau$ --- преобразование Гильберта. Спектр $X_a(\mathrm{j}\omega)=2X(\mathrm{j}\omega)\theta(\omega)$ (только положительные частоты); $x(t)=\operatorname{Re}x_a(t)$.
+Для гармоники $x(t)=A\cos(\omega t+\varphi)$:
+\[
+x_a(t)=A\mathrm{e}^{\mathrm{j}(\omega t+\varphi)}=\tilde{A}\mathrm{e}^{\mathrm{j}\omega t},
+\qquad
+\tilde{A}:=A\mathrm{e}^{\mathrm{j}\varphi}\quad\text{(комплексная амплитуда)}.
+\]
+\textbf{Комплексный коэффициент передачи} ЛСЦ: $K(\mathrm{j}\omega)=\frac{\tilde{Y}}{\tilde{X}}=|K(\mathrm{j}\omega)|\mathrm{e}^{\mathrm{j}\varphi(\omega)}$, где
+\textbf{АЧХ} $A(\omega)=|K(\mathrm{j}\omega)|$ (отношение амплитуд выход/вход),
+\textbf{ФЧХ} $\varphi(\omega)=\arg K(\mathrm{j}\omega)$ (сдвиг фазы).
+Выход при гармоническом входе: $y(t)=A\,|K(\mathrm{j}\omega)|\cos\bigl(\omega t+\varphi+\varphi(\omega)\bigr)$.
+
+\bq{23}{2}{Длинная линия как система с распределенными параметрами, волновое сопротивление, скорость распространения, постоянные затухания волн во времени и пространстве, условия Хэвисайда}
+\refq{14}{1}
+
+\btask{23}{Найти одностороннюю СПМ $S_i(f)$ и дисперсию $\sigma_i^2$ теплового шумового тока $i(t)$ в последовательном контуре $L$--$r$--$C$ при температуре $T$.}
+\imgsm{exam_task_23.png}
+Шумящий резистор $r$ заменяется идеальным $r$ и последовательной ЭДС с $S_e(f)=4kTr$. Импеданс контура $Z(\mathrm{j}\omega)=r+\mathrm{j}\bigl(\omega L-\frac{1}{\omega C}\bigr)$, поэтому
+\[
+S_i(f)=\frac{S_e(f)}{|Z(\mathrm{j}\omega)|^2}=\frac{4kTr}{r^2+(\omega L-1/(\omega C))^2},
+\qquad
+\sigma_i^2=\int_0^\infty S_i(f)\,\mathrm{d}f=\frac{kT}{L}\quad\left(\text{т. к. }\frac{L\sigma_i^2}{2}=\frac{kT}{2}\right).
+\]
+\textbf{Ответ:} $S_i(f)=\dfrac{4kTr}{r^2+(\omega L-1/(\omega C))^2}$, $\sigma_i^2=\dfrac{kT}{L}$.
+
+\bitem{24}
+\bq{24}{1}{Четверть-волновые отрезки как конверторы импедансов. Их применение для согласования источника с нагрузкой}
+\refq{7}{1}
+
+\bq{24}{2}{Нули и полюсы передаточной функции. Графическая интерпретация описания линейной стационарной системы нулями и полюсами. Связь частотных и фазовых характеристик системы с положениями нулей и полюсов}
+Дробно-рациональная передаточная функция раскладывается через нули $z_m$ ($H(z_m)=0$) и полюсы $p_k$ ($H(p_k)=\infty$):
+\[
+H(p)=K_0\,\frac{\prod_{m=1}^{M}(p-z_m)}{\prod_{k=1}^{N}(p-p_k)}.
+\]
+Физическая реализуемость: $M\le N$, комплексные нули/полюсы --- сопряжёнными парами. Устойчивость: все полюсы в левой полуплоскости ($\operatorname{Re}p_k<0$).
+\textbf{Геометрическая интерпретация на $p$-плоскости} при $p=\mathrm{j}\omega$ ($\mathrm{j}\omega-z_m=r_m\mathrm{e}^{\mathrm{j}\alpha_m}$, $\mathrm{j}\omega-p_k=d_k\mathrm{e}^{\mathrm{j}\beta_k}$):
+\[
+|H(\mathrm{j}\omega)|=|K_0|\,\frac{\prod_{m=1}^{M} r_m}{\prod_{k=1}^{N} d_k},
+\qquad
+\varphi(\omega)=\arg K_0+\sum_{m=1}^{M}\alpha_m-\sum_{k=1}^{N}\beta_k.
+\]
+Вблизи полюса (при малом $d_k$) --- пик АЧХ и убывание ФЧХ на $\sim\pi$; вблизи нуля (малое $r_m$) --- провал АЧХ и рост ФЧХ на $\sim\pi$ (для левого нуля).
+
+\btask{24}{Найти одностороннюю СПМ $S_i(f)$ и дисперсию $\sigma_i^2$ теплового шумового тока $i(t)$ в последовательной цепи $R$--$L$ при температуре $T$.}
+\imgsm{exam_task_24.png}
+Последовательная ЭДС $S_e(f)=4kTR$, импеданс $Z(\mathrm{j}\omega)=R+\mathrm{j}\omega L$:
+\[
+S_i(f)=\frac{4kTR}{|Z(\mathrm{j}\omega)|^2}=\frac{4kTR}{R^2+(\omega L)^2},
+\qquad
+\sigma_i^2=\frac{1}{2\pi}\int_0^\infty\frac{4kTR}{R^2+(\omega L)^2}\,\mathrm{d}\omega=\frac{2kTR}{\pi RL}\cdot\frac{\pi}{2}=\frac{kT}{L}.
+\]
+\textbf{Ответ:} $S_i(f)=\dfrac{4kTR}{R^2+(\omega L)^2}$, $\sigma_i^2=\dfrac{kT}{L}$.
+
+\bitem{25}
+\bq{25}{1}{Активная и реактивная мощности, комплексная мощность. Ее выражение через адмитанс и комплексную амплитуду напряжения}
+Для гармонического напряжения с комплексной амплитудой $\tilde{U}$ на двухполюснике с адмитансом $Y(\mathrm{j}\omega)=G+\mathrm{j}B$ ($\tilde{I}=Y\tilde{U}$):
+\[
+\tilde{S}:=\frac{1}{2}\tilde{U}\tilde{I}^*=\frac{1}{2}Y^*|\tilde{U}|^2=P+\mathrm{j}Q
+\qquad\bigl(\text{через действ. значение }U_{\text{д}}=|\tilde{U}|/\sqrt{2}:\;\tilde{S}=Y^*U_{\text{д}}^2\bigr).
+\]
+\textbf{Активная мощность:} $P=\operatorname{Re}\tilde{S}=\dfrac{1}{2}G|\tilde{U}|^2=\dfrac{1}{2}|\tilde{U}||\tilde{I}|\cos\varphi$ (Вт, необратимые потери).
+\textbf{Реактивная мощность:} $Q=\operatorname{Im}\tilde{S}=-\dfrac{1}{2}B|\tilde{U}|^2=\dfrac{1}{2}|\tilde{U}||\tilde{I}|\sin\varphi$ (ВАр, $Q>0$ --- индуктивная, $Q<0$ --- ёмкостная).
+Полная мощность: $|\tilde{S}|=\sqrt{P^2+Q^2}=\frac{1}{2}|\tilde{U}||\tilde{I}|$ (ВА).
+
+\bq{25}{2}{Передаточная матрица, характеристическое сопротивление, лестничные схемы}
+Входные $(U_1,I_1)$ через выходные $(U_2,I_2')$, где $I_2':=-I_2$ направлен \textbf{наружу}:
+\[
+\begin{pmatrix}U_1\\I_1\end{pmatrix}=\mathbf{A}\begin{pmatrix}U_2\\I_2'\end{pmatrix}
+=\begin{pmatrix}A_{11}&A_{12}\\A_{21}&A_{22}\end{pmatrix}\begin{pmatrix}U_2\\I_2'\end{pmatrix}.
+\]
+Каскадное соединение $N$ звеньев: $\mathbf{A}=\mathbf{A}_1\mathbf{A}_2\cdots\mathbf{A}_N$. Для взаимной цепи $\det\mathbf{A}=1$.
+\textbf{Характеристические сопротивления:} $Z_{c1}=\sqrt{\dfrac{A_{11}A_{12}}{A_{21}A_{22}}}$, $Z_{c2}=\sqrt{\dfrac{A_{22}A_{12}}{A_{11}A_{21}}}$; для симметричной цепи ($A_{11}=A_{22}$): $Z_c=\sqrt{\dfrac{A_{12}}{A_{21}}}=\sqrt{Z_{\text{КЗ}}Z_{\text{ХХ}}}$.
+\textbf{Лестничная схема} --- каскад продольных импедансов $Z_k$ и поперечных адмитансов $Y_k$:
+\[
+\mathbf{A}_{\text{прод}}=\begin{pmatrix}1&Z\\0&1\end{pmatrix},
+\qquad
+\mathbf{A}_{\text{поп}}=\begin{pmatrix}1&0\\Y&1\end{pmatrix},
+\qquad
+\mathbf{A}=\prod_k \mathbf{A}_{\text{прод},k}\mathbf{A}_{\text{поп},k}.
+\]
+
+\btask{25}{Найти одностороннюю СПМ $S_n(f)$ и дисперсию $\sigma_n^2$ теплового шумового напряжения $n(t)$ на цепи $(L+r)\parallel C$ при температуре $T$.}
+\imgsm{exam_task_25.png}
+Выходной импеданс:
+\[
+Z(\mathrm{j}\omega)=\frac{r+\mathrm{j}\omega L}{(1-\omega^2 LC)+\mathrm{j}\omega rC}
+\;\Longrightarrow\;
+\operatorname{Re}Z(\mathrm{j}\omega)=\frac{r}{(1-\omega^2 LC)^2+(\omega rC)^2}.
+\]
+По Найквисту $S_n(f)=4kT\operatorname{Re}Z(\mathrm{j}\omega)$; при $\omega\to\infty$ $Z\sim 1/(\mathrm{j}\omega C)$, по равнораспределению энергии $\sigma_n^2=kT/C$.
+\par\textbf{Ответ:} $S_n(f)=\dfrac{4kTr}{(1-\omega^2 LC)^2+(\omega rC)^2}$, $\sigma_n^2=\dfrac{kT}{C}$.
+
+\bitem{26}
+\bq{26}{1}{Теорема об эквивалентном генераторе. Параметры эквивалентного источника напряжения --- теорема Тевенина}
+Любой линейный активный двухполюсник относительно пары клемм эквивалентен последовательному соединению идеального источника напряжения $E_{\text{э}}$ и внутреннего импеданса $Z_{\text{э}}$:
+\[
+E_{\text{э}}=U_{\text{ХХ}}\;\text{(напряжение холостого хода на клеммах)},
+\qquad
+Z_{\text{э}}=Z_{\text{вн}}=\frac{U_{\text{ХХ}}}{I_{\text{КЗ}}}.
+\]
+$Z_{\text{вн}}$ находят при обнулении независимых источников (идеальные источники напряжения $\to$ КЗ, тока $\to$ ХХ; зависимые источники оставляют). Ток в нагрузке $Z_L$: $I_L=\dfrac{E_{\text{э}}}{Z_{\text{э}}+Z_L}$.
+
+\bq{26}{2}{Телеграфные уравнения, понятие падающей и отраженной волн. Коэффициент отражения}
+\refq{1}{2}
+
+\btask{26}{Найти одностороннюю СПМ $S_i(f)$ и дисперсию $\sigma_i^2$ теплового шумового тока $i(t)$ в индуктивности $L$ параллельного контура $R\parallel L\parallel C$ при температуре $T$.}
+\imgsm{exam_task_26.png}
+Шумовой ток резистора $S_{i_n}(f)=4kT/R$ делится между ветвями; передаточная функция к току через $L$:
+\[
+H_I(\mathrm{j}\omega)=\frac{I_L}{I_n}=\frac{Z(\mathrm{j}\omega)}{\mathrm{j}\omega L}=\frac{1}{(1-\omega^2 LC)+\mathrm{j}\omega L/R}.
+\]
+Тогда $S_i(f)=S_{i_n}(f)|H_I(\mathrm{j}\omega)|^2$; дисперсия по теореме о равнораспределении $\sigma_i^2=kT/L$.
+\par\textbf{Ответ:} $S_i(f)=\dfrac{4kT/R}{(1-\omega^2 LC)^2+(\omega L/R)^2}$, $\sigma_i^2=\dfrac{kT}{L}$.
+
+\bitem{27}
+\bq{27}{1}{Нагруженная длинная линия. Выражение волнового сопротивления через входные импедансы в режимах холостого хода и короткого замыкания на выходе}
+\refq{13}{1}
+
+\bq{27}{2}{Связь описаний стационарной линейной системы во временной и частотной областях. Преобразование Фурье. Теорема о свертке}
+Переход между временной и частотной областями даёт преобразование Фурье:
+\[
+H(\mathrm{j}\omega)=\mathcal{F}\{h(t)\}=\int_{-\infty}^{\infty}h(t)\mathrm{e}^{-\mathrm{j}\omega t}\,\mathrm{d}t,
+\qquad
+h(t)=\mathcal{F}^{-1}\{H(\mathrm{j}\omega)\}=\frac{1}{2\pi}\int_{-\infty}^{\infty}H(\mathrm{j}\omega)\mathrm{e}^{\mathrm{j}\omega t}\,\mathrm{d}\omega.
+\]
+\textbf{Теорема о свертке:} свертка во времени отвечает произведению спектров, а произведение во времени --- свертке спектров:
+\[
+y(t)=(x*h)(t)=\int_{-\infty}^{\infty}x(\tau)h(t-\tau)\,\mathrm{d}\tau
+\;\Longleftrightarrow\;
+Y(\mathrm{j}\omega)=H(\mathrm{j}\omega)\,X(\mathrm{j}\omega),
+\]
+\[
+x(t)\cdot g(t)\;\Longleftrightarrow\;\frac{1}{2\pi}\bigl(X*G\bigr)(\mathrm{j}\omega).
+\]
+
+\btask{27}{Найти одностороннюю СПМ $S_n(f)$, АКФ $B_n(\tau)$ и дисперсию $\sigma_n^2$ теплового шума $n(t)$ на цепи $R\parallel C\parallel R$ при температуре $T$.}
+\imgsm{exam_task_27.png}
+Два параллельных резистора дают $R_{\text{э}}=R\parallel R=R/2$, схема сводится к Билету 21 с заменой $R\to R/2$:
+\[
+Z(\mathrm{j}\omega)=\frac{R/2}{1+\mathrm{j}\omega RC/2},
+\qquad
+\operatorname{Re}Z(\mathrm{j}\omega)=\frac{R/2}{1+(\omega RC/2)^2}.
+\]
+\textbf{Ответ:} $S_n(f)=\dfrac{2kTR}{1+(\omega RC/2)^2}$, $B_n(\tau)=\dfrac{kT}{C}\mathrm{e}^{-2|\tau|/(RC)}$, $\sigma_n^2=\dfrac{kT}{C}$.
+
+\bitem{28}
+\bq{28}{1}{Связь описаний стационарной линейной системы во временной и частотной областях. Преобразование Лапласа, теорема о свертке}
+Для причинной ЛСС ($h(t)=0$ при $t<0$) передаточная функция $H(p)$ есть односторонний лаплас-образ импульсной характеристики:
+\[
+H(p)=\mathcal{L}\{h(t)\}=\int_{0^-}^{\infty}h(t)\mathrm{e}^{-pt}\,\mathrm{d}t,
+\qquad
+h(t)=\mathcal{L}^{-1}\{H(p)\}=\frac{1}{2\pi\mathrm{j}}\int_{\sigma-\mathrm{j}\infty}^{\sigma+\mathrm{j}\infty}H(p)\mathrm{e}^{pt}\,\mathrm{d}p.
+\]
+\textbf{Теорема о свертке} (при нулевых начальных условиях):
+\[
+y(t)=\int_{0}^{t}x(\tau)h(t-\tau)\,\mathrm{d}\tau
+\;\Longleftrightarrow\;
+Y(p)=H(p)\,X(p).
+\]
+Связь с Фурье: если система устойчива (все полюсы $H(p)$ в $\operatorname{Re}p<0$), то $H(\mathrm{j}\omega)=\left.H(p)\right|_{p=\mathrm{j}\omega}$.
+
+\bq{28}{2}{Представление делителя напряжения эквивалентными источниками напряжения и тока}
+Делитель из источника $E$, верхнего плеча $Z_1$ и нижнего $Z_2$ (выход снимается с $Z_2$):
+\par\smallskip
+\textbf{Эквивалент Тевенина (источник напряжения):}
+\[
+E_{\text{э}}=U_{\text{ХХ}}=E\,\frac{Z_2}{Z_1+Z_2},
+\qquad
+Z_{\text{э}}=Z_1\parallel Z_2=\frac{Z_1 Z_2}{Z_1+Z_2}.
+\]
+\textbf{Эквивалент Нортона (источник тока):}
+\[
+I_{\text{э}}=I_{\text{КЗ}}=\frac{E}{Z_1},
+\qquad
+Y_{\text{э}}=\frac{1}{Z_{\text{э}}}=\frac{1}{Z_1}+\frac{1}{Z_2}=\frac{Z_1+Z_2}{Z_1 Z_2}.
+\]
+
+\btask{28}{Найти одностороннюю СПМ $S_n(f)$ и дисперсию $\sigma_n^2$ теплового шума напряжения $n(t)$ на параллельном контуре $R\parallel(L+r)\parallel C$ при температуре $T$.}
+\imgsm{exam_task_28.png}
+Импеданс $(L+r)\parallel C$: $Z_{LC}=\frac{r+\mathrm{j}\omega L}{(1-\omega^2 LC)+\mathrm{j}\omega rC}$. Вместе с $R$:
+\[
+Z(\mathrm{j}\omega)=\frac{R(r+\mathrm{j}\omega L)}{(R+r-\omega^2 RLC)+\mathrm{j}\omega(L+rRC)}.
+\]
+Выделяя $\operatorname{Re}Z(\mathrm{j}\omega)$ (перекрёстные члены $\pm\omega^2 rRLC$ сокращаются) и применяя $S_n=4kT\operatorname{Re}Z$:
+\par\textbf{Ответ:} $S_n(f)=4kTR\,\dfrac{r(R+r)+(\omega L)^2}{(R+r-\omega^2 RLC)^2+\omega^2(L+rRC)^2}$, $\sigma_n^2=\dfrac{kT}{C}$.
+
+\bitem{29}
+\bq{29}{1}{Теорема об эквивалентном генераторе. Параметры эквивалентного источника тока --- теорема Нортона}
+Любой линейный активный двухполюсник относительно пары клемм эквивалентен параллельному соединению идеального источника тока $I_{\text{э}}$ и внутренней проводимости $Y_{\text{э}}=1/Z_{\text{э}}$:
+\[
+I_{\text{э}}=I_{\text{КЗ}}\;\text{(ток короткого замыкания клемм)},
+\qquad
+Y_{\text{э}}=Y_{\text{вн}}=\frac{I_{\text{КЗ}}}{U_{\text{ХХ}}}.
+\]
+Связь с Тевенином: $I_{\text{э}}=E_{\text{э}}/Z_{\text{э}}$, $Z_{\text{э}}=1/Y_{\text{э}}$. Напряжение на нагрузке $Y_L$: $U_L=\dfrac{I_{\text{э}}}{Y_{\text{э}}+Y_L}$.
+
+\bq{29}{2}{Явление последовательного резонанса. Фильтр нижних частот на последовательном контуре}
+В последовательном контуре $R$--$L$--$C$ импеданс $Z(\mathrm{j}\omega)=R+\mathrm{j}\bigl(\omega L-\frac{1}{\omega C}\bigr)=R(1+\mathrm{j}\xi)$.
+\textbf{Резонанс} ($\operatorname{Im}Z=0$): $\omega_0=\frac{1}{\sqrt{LC}}$, $Z(\mathrm{j}\omega_0)=R$ (минимум), ток максимален $I_0=E/R$, напряжения на $L$ и $C$ в $Q$ раз выше входного ($U_L=U_C=QE$) и противофазны; добротность $Q=\frac{\omega_0 L}{R}=\frac{1}{R}\sqrt{\frac{L}{C}}$.
+\textbf{ФНЧ на $R$--$L$--$C$} (выход снимается с $C$):
+\[
+K(\mathrm{j}\omega)=\frac{1}{1-\Omega^2+\mathrm{j}\Omega/Q},
+\qquad
+\Omega:=\frac{\omega}{\omega_0},\quad
+|K|=\frac{1}{\sqrt{(1-\Omega^2)^2+\Omega^2/Q^2}},
+\quad
+\varphi=-\operatorname{arctg}\frac{\Omega/Q}{1-\Omega^2}.
+\]
+Наклон затухания при $\Omega\gg 1$: $-40\,\text{дБ/дек}$. Пик АЧХ при $Q>1/\sqrt{2}$ на частоте $\Omega_{\max}=\sqrt{1-\frac{1}{2Q^2}}$ с высотой $|K|_{\max}=\frac{Q}{\sqrt{1-1/(4Q^2)}}$; при $Q=1/\sqrt{2}$ --- максимально плоская АЧХ (Баттерворт).
+
+\btask{29}{Найти одностороннюю СПМ $S_n(f)$ и дисперсию $\sigma_n^2$ теплового шума напряжения $n(t)$ на выходе закороченного на входе каскада $C$--$R$--$R$--$C$ ($x:=\omega RC$) при температуре $T$.}
+\imgsm{exam_task_29.png}
+От земли (слева) идут: $C$ к узлу 1, $R$ с узла 1 на землю, $R$ от узла 1 к выходу 2, $C$ с выхода 2 на землю.
+\[
+Z_1=\frac{R}{1+\mathrm{j}x},\quad
+Z_2=R+Z_1=R\frac{2+\mathrm{j}x}{1+\mathrm{j}x},\quad
+Z_{\text{вых}}=Z_2\parallel\frac{1}{\mathrm{j}\omega C}=R\frac{2+\mathrm{j}x}{1-x^2+3\mathrm{j}x}.
+\]
+Выделяя реальную часть: $\operatorname{Re}Z_{\text{вых}}=R\dfrac{2(1-x^2)+3x^2}{(1-x^2)^2+9x^2}=R\dfrac{2+x^2}{1+7x^2+x^4}$; при $\omega\to\infty$ $Z_{\text{вых}}\sim\frac{1}{\mathrm{j}\omega C}$.
+\par\textbf{Ответ:} $S_n(f)=4kTR\,\dfrac{2+x^2}{1+7x^2+x^4}$, $\sigma_n^2=\dfrac{kT}{C}$.
+
+\bitem{30}
+\bq{30}{1}{Параллельный резонанс. Пересчет последовательных потерь в эквивалентные параллельные}
+В параллельном контуре $R\parallel L\parallel C$ адмитанс $Y(\mathrm{j}\omega)=\frac{1}{R}+\mathrm{j}\bigl(\omega C-\frac{1}{\omega L}\bigr)=\frac{1}{R}(1+\mathrm{j}\xi)$.
+\textbf{Резонанс} ($\operatorname{Im}Y=0$): $\omega_0=\frac{1}{\sqrt{LC}}$, $Z(\mathrm{j}\omega_0)=R$ (максимум), токи в $L$ и $C$ в $Q$ раз больше входного и противофазны; $Q=R\sqrt{\frac{C}{L}}=\omega_0 RC=\frac{R}{\omega_0 L}$.
+\textbf{Пересчёт последовательных потерь} ($L+r$) в эквивалентное параллельное соединение ($L_{\text{э}}\parallel R_{\text{э}}$) через добротность катушки $Q_k:=\frac{\omega L}{r}$:
+\[
+Y_{L}=\frac{1}{r+\mathrm{j}\omega L}=\frac{r-\mathrm{j}\omega L}{r^2+(\omega L)^2}
+\;\Longrightarrow\;
+R_{\text{э}}=r(1+Q_k^2)\approx rQ_k^2=\frac{(\omega L)^2}{r},
+\quad
+L_{\text{э}}=L\!\left(1+\frac{1}{Q_k^2}\right)\approx L
+\quad(Q_k\gg 1).
+\]
+Аналогично для конденсатора с последовательным $r_C$ ($Q_C=\frac{1}{\omega r_C C}$): $R_{\text{э}}=r_C(1+Q_C^2)\approx\frac{1}{\omega^2 r_C C^2}$, $C_{\text{э}}=\frac{C}{1+Q_C^{-2}}\approx C$.
+
+\bq{30}{2}{Явление стоячей волны, коэффициент стоячей волны}
+\refq{2}{2}
+
+\btask{30}{Найти одностороннюю СПМ $S_n(f)$ и дисперсию $\sigma_n^2$ теплового шума $n(t)$ на выходе закороченной на входе двухзвенной $RC$-лестницы ($x:=\omega RC$) при температуре $T$.}
+\imgsm{exam_task_30.png}
+Цепь топологически эквивалентна схеме Билета 29 (при закоротке входа первое звено даёт $R\parallel C$ в узле 1, далее последовательный $R$ и $C$ на землю):
+\[
+Z_{\text{вых}}(\mathrm{j}\omega)=R\frac{2+\mathrm{j}x}{1-x^2+3\mathrm{j}x}
+\;\Longrightarrow\;
+S_n(f)=4kT\operatorname{Re}Z_{\text{вых}}(\mathrm{j}\omega).
+\]
+\textbf{Ответ:} $S_n(f)=4kTR\,\dfrac{2+x^2}{1+7x^2+x^4}$, $\sigma_n^2=\dfrac{kT}{C}$.
+
+\bgrp{Задачи на длинные линии (билеты 31--40)}
+
+\bitem{31}
+\bq{31}{1}{Отыскание реакции стационарной линейной системы на заданное входное воздействие при помощи аппарата преобразования Лапласа}
+Алгоритм нахождения полного отклика $y(t)=y_{\text{вын}}(t)+y_{\text{св}}(t)$ для $t\ge 0$:
+1) Переход к изображениям: $x(t)\mapsto X(p)$; учёт НУ либо через правило дифференцирования $f^{(n)}\mapsto p^n F(p)-\sum_{k=0}^{n-1}p^{n-1-k}f^{(k)}(0^-)$, либо заменой реактивных элементов на операторные схемы с источниками ($C$: $1/(pC)$ и $u_C(0^-)/p$ послед.; $L$: $pL$ и $-Li_L(0^-)$ послед.).
+2) Нахождение $Y(p)=H(p)X(p)+Y_{\text{НУ}}(p)$.
+3) Разложение дробно-рациональной $Y(p)$ на простейшие дроби (или вычеты в полюсах).
+4) Обратное преобразование Лапласа $y(t)=\mathcal{L}^{-1}\{Y(p)\}$ по таблице/вычетам.
+
+\bq{31}{2}{Теорема Винера Хинчина. Преобразование функции корреляции шума при линейной фильтрации}
+\refq{8}{1}
+
+\btask{31}{Для отрезка линии без потерь ($\ell=10\,\text{м}$, $f=1\,\text{МГц}$, $k\ell<\pi/2$) измерены $|Z_{\text{КЗ}}|=20\,\text{Ом}$, $|Z_{\text{ХХ}}|=200\,\text{Ом}$. Найти $w$, $k\ell$, $v$, $L_1$, $C_1$.}
+Для линии без потерь $Z_{\text{КЗ}}=\mathrm{j}w\tan(k\ell)$, $Z_{\text{ХХ}}=-\mathrm{j}w\cot(k\ell)$.
+\[
+w=\sqrt{|Z_{\text{КЗ}}||Z_{\text{ХХ}}|}=\sqrt{4000}=20\sqrt{10}\approx 63{,}25\,\text{Ом},
+\qquad
+\tan(k\ell)=\sqrt{\frac{|Z_{\text{КЗ}}|}{|Z_{\text{ХХ}}|}}=\frac{1}{\sqrt{10}}\implies k\ell\approx 0{,}3063\,\text{рад}.
+\]
+\[
+v=\frac{2\pi f\ell}{k\ell}\approx 2{,}05\cdot 10^8\,\text{м/с},
+\qquad
+L_1=\frac{w}{v}\approx 0{,}308\,\text{мкГн/м},
+\qquad
+C_1=\frac{1}{wv}\approx 77{,}1\,\text{пФ/м}.
+\]
+\textbf{Ответ:} $w=20\sqrt{10}\approx 63{,}25\,\text{Ом}$, $k\ell\approx 0{,}306\,\text{рад}$, $v\approx 2{,}05\cdot 10^8\,\text{м/с}$, $L_1\approx 0{,}308\,\text{мкГн/м}$, $C_1\approx 77{,}1\,\text{пФ/м}$.
+
+\bitem{32}
+\bq{32}{1}{Белый шум. Спектральная плотность шума Джонсона. Эквивалентная схема шумящего резистора с источником шумового напряжения}
+\refq{2}{1}
+
+\bq{32}{2}{$RC$-фильтры второго порядка. Их графы Боде}
+Пассивный 2-звенный $RC$-фильтр (без катушек) имеет только действительные отрицательные полюсы ($Q\le 1/2$, $\zeta\ge 1$):
+\textbf{ФНЧ:} $H(p)=\frac{1}{(1+p\tau_1)(1+p\tau_2)}$, наклон Боде $0\to -20\to -40\,\text{дБ/дек}$ (изломы $\omega_1=1/\tau_1$, $\omega_2=1/\tau_2$), фаза $0\to -\pi$.
+\textbf{ФВЧ:} $H(p)=\frac{p^2\tau_1\tau_2}{(1+p\tau_1)(1+p\tau_2)}$, наклон $+40\to +20\to 0\,\text{дБ/дек}$, фаза $+\pi\to 0$.
+\textbf{ПФ:} $H(p)=\frac{p\tau_0}{(1+p\tau_1)(1+p\tau_2)}$, наклон $+20\to 0\to -20\,\text{дБ/дек}$, фаза $+\pi/2\to 0\to -\pi/2$.
+Для реализации комплексно-сопряжённых полюсов ($Q>1/2$, пик на Боде) используют активный $RC$-фильтр (напр., Саллена--Ки).
+
+\btask{32}{Отрезок линии без потерь: $\ell=10\,\text{м}$, $w=50\,\text{Ом}$, $v=2\cdot 10^8\,\text{м/с}$. Найти $\tau$, $Z_{\text{КЗ}}(\mathrm{j}\omega)$, $Z_{\text{ХХ}}(\mathrm{j}\omega)$, частоту первого $\lambda/4$-резонанса $f_{\lambda/4}$, низкочастотные $L_{\text{э}}$ и $C_{\text{э}}$.}
+Время пробега $\tau=\ell/v=50\,\text{нс}$, фазовый набег $k\ell=\omega\tau$.
+\[
+Z_{\text{КЗ}}=\mathrm{j}\,50\tan(\omega\tau)\,\text{Ом},\quad
+Z_{\text{ХХ}}=-\mathrm{j}\,50\cot(\omega\tau)\,\text{Ом},\quad
+\omega_0\tau=\frac{\pi}{2}\implies f_{\lambda/4}=\frac{1}{4\tau}=5\,\text{МГц}.
+\]
+При $\omega\tau\ll 1$: $Z_{\text{КЗ}}\approx\mathrm{j}\omega(w\tau)\implies L_{\text{э}}=w\tau=2{,}5\,\text{мкГн}$; $Z_{\text{ХХ}}\approx\frac{1}{\mathrm{j}\omega(\tau/w)}\implies C_{\text{э}}=\frac{\tau}{w}=1\,\text{нФ}$.
+\par\textbf{Ответ:} $\tau=50\,\text{нс}$, $Z_{\text{КЗ}}=\mathrm{j}\,50\tan(\omega\tau)$, $Z_{\text{ХХ}}=-\mathrm{j}\,50\cot(\omega\tau)$, $f_{\lambda/4}=5\,\text{МГц}$, $L_{\text{э}}=2{,}5\,\text{мкГн}$, $C_{\text{э}}=1\,\text{нФ}$.
+
+\bitem{33}
+\bq{33}{1}{Параллельный резонанс. Полосовой фильтр на параллельном контуре. Частотная и фазовая характеристики}
+ПФ строится на параллельном контуре $R\parallel L\parallel C$ (возбуждение источником тока или через резистор $R_{\text{г}}$; эквивалентное $R_{\text{э}}=R_{\text{г}}\parallel R$). Обобщённая расстройка $\xi:=Q\bigl(\frac{\omega}{\omega_0}-\frac{\omega_0}{\omega}\bigr)\approx 2Q\frac{\omega-\omega_0}{\omega_0}$, где $\omega_0=\frac{1}{\sqrt{LC}}$, $Q=R_{\text{э}}\sqrt{\frac{C}{L}}$.
+\[
+K(\mathrm{j}\omega)=\frac{K_0}{1+\mathrm{j}\xi},
+\qquad
+\text{АЧХ: }|K(\mathrm{j}\omega)|=\frac{K_0}{\sqrt{1+\xi^2}},
+\qquad
+\text{ФЧХ: }\varphi(\omega)=-\operatorname{arctg}\xi.
+\]
+На резонансе $|K|=K_0$, $\varphi=0$. Полоса пропускания по уровню $1/\sqrt{2}$ ($\xi=\pm 1$): $\Delta\omega=\omega_0/Q$, $\Delta f=f_0/Q$.
+
+\bq{33}{2}{Техника преобразования треугольника в звезду и наоборот}
+\textbf{Треугольник $\to$ звезда} (стороны $Z_{12},Z_{23},Z_{31}$, лучи $Z_1,Z_2,Z_3$):
+\[
+Z_1=\frac{Z_{12}Z_{31}}{Z_{12}+Z_{23}+Z_{31}},\quad
+Z_2=\frac{Z_{12}Z_{23}}{Z_{12}+Z_{23}+Z_{31}},\quad
+Z_3=\frac{Z_{23}Z_{31}}{Z_{12}+Z_{23}+Z_{31}}
+\quad\text{(произв. прилег. / сумма всех)}.
+\]
+\textbf{Звезда $\to$ треугольник} (удобно через проводимости $Y_k=1/Z_k$):
+\[
+Z_{12}=Z_1+Z_2+\frac{Z_1 Z_2}{Z_3},\quad
+Z_{23}=Z_2+Z_3+\frac{Z_2 Z_3}{Z_1},\quad
+Z_{31}=Z_3+Z_1+\frac{Z_3 Z_1}{Z_2}
+\qquad\left(Y_{ij}=\frac{Y_i Y_j}{Y_1+Y_2+Y_3}\right).
+\]
+Для симметричной цепи: $Z_{\Delta}=3Z_{\mathrm{Y}}$.
+
+\btask{33}{КЗ-отрезок линии Хэвисайда ($w=50\,\text{Ом}$, $v=2\cdot 10^8\,\text{м/с}$, $R_1=0{,}5\,\text{Ом/м}$) на первом $\lambda/4$-резонансе $f_0=10\,\text{МГц}$. Найти $\ell$, $\beta$, $\beta\ell$, $R_0$, $Q$, $\Delta f$.}
+$\ell=\lambda/4=v/(4f_0)=5\,\text{м}$. В линии Хэвисайда $\beta=R_1/w=0{,}01\,\text{м}^{-1}$, полное затухание $\beta\ell=0{,}05$.
+\[
+R_0=w\operatorname{cth}(\beta\ell)=\frac{50}{\operatorname{th}(0{,}05)}\approx 1000{,}8\,\text{Ом}\;\left(\approx\frac{w}{\beta\ell}=1\,\text{кОм}\right),
+\qquad
+Q=\frac{\pi}{4\beta\ell}=5\pi\approx 15{,}71,
+\qquad
+\Delta f=\frac{f_0}{Q}\approx 636{,}6\,\text{кГц}.
+\]
+\textbf{Ответ:} $\ell=5\,\text{м}$, $\beta=0{,}01\,\text{м}^{-1}$, $\beta\ell=0{,}05$, $R_0\approx 1\,\text{кОм}$ (точно $1000{,}8\,\text{Ом}$), $Q=5\pi\approx 15{,}71$, $\Delta f\approx 636{,}6\,\text{кГц}$.
+
+\bitem{34}
+\bq{34}{1}{Пересчет $H$-параметров в $X$-параметры}
+Из $H$-системы ($U_1=H_{11}I_1+H_{12}U_2$, $I_2=H_{21}I_1+H_{22}U_2$) выражают $U_2$ и подставляют в первое уравнение ($\Delta H:=H_{11}H_{22}-H_{12}H_{21}$, $H_{22}\ne 0$):
+\[
+\mathbf{X}=\frac{1}{H_{22}}\begin{pmatrix}\Delta H & H_{12}\\ -H_{21} & 1\end{pmatrix}:
+\qquad
+X_{11}=\frac{\Delta H}{H_{22}},\quad
+X_{12}=\frac{H_{12}}{H_{22}},\quad
+X_{21}=-\frac{H_{21}}{H_{22}},\quad
+X_{22}=\frac{1}{H_{22}}.
+\]
+Условие взаимности в $H$-параметрах ($X_{12}=X_{21}$): $H_{12}=-H_{21}$.
+
+\bq{34}{2}{Импедансы и адмитансы. Импедансы двухполюсников. Закон Ома в комплексной форме}
+\textbf{Закон Ома в комплексной форме:} $\tilde{U}=Z(\mathrm{j}\omega)\tilde{I}$, $\tilde{I}=Y(\mathrm{j}\omega)\tilde{U}$, где $Z=R+\mathrm{j}X$ --- импеданс (Ом), $Y=1/Z=G+\mathrm{j}B$ --- адмитанс (См).
+Базовые элементы ($p=\mathrm{j}\omega$): $Z_R=R$, $Z_L=pL=\mathrm{j}\omega L$, $Z_C=\frac{1}{pC}=\frac{1}{\mathrm{j}\omega C}$.
+Последовательное соединение: $Z=\sum Z_k$; параллельное: $Y=\sum Y_k$.
+
+\btask{34}{КЗ-отрезок линии Хэвисайда ($\ell=5\,\text{м}$) на первом $\lambda/4$-резонансе имеет $f_0=10\,\text{МГц}$, $R_0=10\,\text{кОм}$, $\Delta f=100\,\text{кГц}$. Найти $v$, $Q$, $w$, $R_1$, $G_1$, $L_1$, $C_1$.}
+$v=4\ell f_0=2\cdot 10^8\,\text{м/с}$, $Q=f_0/\Delta f=100$. Из $Q=\frac{\pi}{4\beta\ell}$ получаем $\beta\ell=\frac{\pi}{400}\approx 7{,}854\cdot 10^{-3}$, $\beta=\frac{\beta\ell}{\ell}\approx 1{,}571\cdot 10^{-3}\,\text{м}^{-1}$.
+\[
+w\approx R_0\beta\ell=25\pi\approx 78{,}54\,\text{Ом},
+\quad
+R_1=w\beta\approx 0{,}1234\,\text{Ом/м},
+\quad
+G_1=\frac{\beta}{w}=\frac{1}{\ell R_0}=2\cdot 10^{-5}\,\text{См/м},
+\]
+\[
+L_1=\frac{w}{v}\approx 0{,}393\,\text{мкГн/м},
+\qquad
+C_1=\frac{1}{wv}\approx 63{,}7\,\text{пФ/м}.
+\]
+\textbf{Ответ:} $v=2\cdot 10^8\,\text{м/с}$, $Q=100$, $w=25\pi\approx 78{,}54\,\text{Ом}$, $R_1\approx 0{,}1234\,\text{Ом/м}$, $G_1=2\cdot 10^{-5}\,\text{См/м}$, $L_1\approx 0{,}393\,\text{мкГн/м}$, $C_1\approx 63{,}7\,\text{пФ/м}$.
+
+\bitem{35}
+\bq{35}{1}{Описание стационарной линейной системы во временной области. Импульсная реакция, интеграл Дюамеля (свертка)}
+\textbf{Импульсная реакция} $h(t)$ --- отклик ЛСС на $\delta(t)$ при нулевых НУ; \textbf{переходная характеристика} $g(t)$ --- отклик на единичный скачок $\theta(t)$, $h(t)=g'(t)$.
+\textbf{Интеграл Дюамеля (свертка):}
+\[
+y(t)=(x*h)(t)=\int_{-\infty}^{\infty}x(\tau)h(t-\tau)\,\mathrm{d}\tau
+=\int_{0}^{t}x(\tau)h(t-\tau)\,\mathrm{d}\tau\quad\bigl(\text{причинность: }h(t)=0,\;t<0;\;x(t)=0,\;t<0\bigr).
+\]
+Условие устойчивости (BIBO): $\int_0^\infty |h(t)|\,\mathrm{d}t<\infty$.
+
+\bq{35}{2}{Длинная линия как система с распределенными параметрами, волновое сопротивление, скорость распространения, постоянные затухания волн во времени и пространстве, условия Хэвисайда}
+\refq{14}{1}
+
+\btask{35}{Согласовать линию $w_1=50\,\text{Ом}$ с нагрузкой $R_L=200\,\text{Ом}$ на частоте $f=100\,\text{МГц}$ четвертьволновым трансформатором ($v=2\cdot 10^8\,\text{м/с}$). Найти $w$ и длину $\ell$.}
+Для $\lambda/4$-трансформатора $Z_{\text{вх}}=w^2/R_L=w_1$, $\lambda=v/f=2\,\text{м}$:
+\[
+w=\sqrt{w_1 R_L}=\sqrt{50\cdot 200}=100\,\text{Ом},
+\qquad
+\ell=\frac{\lambda}{4}=0{,}5\,\text{м}\quad\bigl(\text{общее решение: }\ell=(2n+1)\cdot 0{,}5\,\text{м},\;n=0,1,\dots\bigr).
+\]
+\textbf{Ответ:} $w=100\,\text{Ом}$, $\ell=0{,}5\,\text{м}$ (или $(2n+1)\cdot 0{,}5\,\text{м}$).
+
+\bitem{36}
+\bq{36}{1}{Явление стоячей волны, коэффициент стоячей волны}
+\refq{2}{2}
+
+\bq{36}{2}{Добротность колебательной системы, понятие обобщенной расстройки}
+\textbf{Добротность} $Q$ --- энергетический параметр потерь в контуре (безразмерный):
+\[
+Q:=2\pi\,\frac{W_{\text{зап}}}{\Delta W_{\text{за }T}}=\frac{f_0}{\Delta f_{0{,}7}}=\frac{\omega_0 L}{r}=\frac{1}{r}\sqrt{\frac{L}{C}}=R\sqrt{\frac{C}{L}}=\omega_0 RC.
+\]
+\textbf{Относительная расстройка:} $\nu:=\dfrac{\omega}{\omega_0}-\dfrac{\omega_0}{\omega}\approx 2\dfrac{\omega-\omega_0}{\omega_0}$.
+\textbf{Обобщённая расстройка:}
+\[
+\xi:=Q\!\left(\frac{\omega}{\omega_0}-\frac{\omega_0}{\omega}\right)\approx 2Q\,\frac{\omega-\omega_0}{\omega_0}=\frac{2(\omega-\omega_0)}{\Delta\omega}.
+\]
+Позволяет универсально записывать резонансные характеристики: $Z_{\text{посл}}=r(1+\mathrm{j}\xi)$, $Y_{\text{пар}}=\frac{1}{R}(1+\mathrm{j}\xi)$; на краях полосы пропускания $|\xi|=1$.
+
+\btask{36}{Линия без потерь ($w=50\,\text{Ом}$, $v=2\cdot 10^8\,\text{м/с}$) нагружена на $R_L=150\,\text{Ом}$, частота $f=10\,\text{МГц}$. Найти $\rho_L$, $\text{КСВ}$ и расстояние между соседними максимумом и минимумом стоячей волны.}
+\[
+\rho_L=\frac{R_L-w}{R_L+w}=\frac{100}{200}=0{,}5,
+\qquad
+\text{КСВ}=\frac{1+|\rho_L|}{1-|\rho_L|}=\frac{1{,}5}{0{,}5}=3,
+\qquad
+\Delta x=\frac{\lambda}{4}=\frac{v}{4f}=\frac{2\cdot 10^8}{4\cdot 10^7}=5\,\text{м}.
+\]
+\textbf{Ответ:} $\rho_L=0{,}5$, $\text{КСВ}=3$, расстояние $\lambda/4=5\,\text{м}$.
+
+\bitem{37}
+\bq{37}{1}{Режекторный RC-фильтр с двойным Т-мостом, его частотная и фазовая характеристики}
+Два параллельных $T$-звена: ФНЧ ($R,R$, на землю $2C$) и ФВЧ ($C,C$, на землю $R/2$). При $\Omega:=\omega/\omega_0=\omega RC$ ($\omega_0=\frac{1}{RC}$) передаточная функция на ХХ:
+\[
+H(\mathrm{j}\Omega)=\frac{1-\Omega^2}{1-\Omega^2+4\mathrm{j}\Omega}
+=\frac{\mathrm{j}(\Omega-1/\Omega)}{4+\mathrm{j}(\Omega-1/\Omega)}.
+\]
+\textbf{АЧХ:} $|H|=\dfrac{|1-\Omega^2|}{\sqrt{(1-\Omega^2)^2+16\Omega^2}}$ (при $\Omega=1$ полный нуль, $|H(0)|=|H(\infty)|=1$; полоса $\Delta\omega=4\omega_0$, низкая добротность $Q=1/4$).
+\textbf{ФЧХ:} $\varphi(\Omega)=\operatorname{arctg}\dfrac{4\Omega}{\Omega^2-1}$ --- при переходе через $\omega_0$ фаза скачком меняется на $+\pi$ (от $-\pi/2$ до $+\pi/2$).
+
+\bq{37}{2}{Белый шум. Спектральная плотность шума Джонсона. Эквивалентная схема шумящего резистора с источником шумового напряжения}
+\refq{2}{1}
+
+\btask{37}{ХХ-отрезок кабеля Хэвисайда ($w=50\,\text{Ом}$, $R_1=0{,}5\,\text{Ом/м}$) работает на постоянном токе ($\omega=0$). Найти $Z_{\text{ХХ}}(0,\ell)$ и пределы при $\ell\to 0$ и $\ell\to\infty$.}
+При $\omega=0$ постоянная распространения $\gamma=\beta=R_1/w=0{,}01\,\text{м}^{-1}$; $Z_{\text{ХХ}}=w\operatorname{cth}(\beta\ell)$.
+\[
+Z_{\text{ХХ}}(0,\ell)=50\operatorname{cth}(0{,}01\ell)\,\text{Ом};
+\qquad
+\ell\to 0:\;Z_{\text{ХХ}}\approx\frac{50}{0{,}01\ell}=\frac{5000}{\ell}\,\text{Ом}=\frac{1}{G_1\ell};
+\qquad
+\ell\to\infty:\;Z_{\text{ХХ}}\to 50\,\text{Ом}.
+\]
+\textbf{Ответ:} $Z_{\text{ХХ}}(0,\ell)=50\operatorname{cth}(0{,}01\ell)\,\text{Ом}$; при $\ell\to 0$: $5000/\ell\,\text{Ом}$; при $\ell\to\infty$: $50\,\text{Ом}$.
+
+\bitem{38}
+\bq{38}{1}{Дробовой шум Шоттки. Эквивалентная схема шумящего диода с источником шумового тока}
+\refq{16}{1}
+
+\bq{38}{2}{Применение вычетов для отыскания функции оригинала, лаплас-образ которой представляется дробно-рациональной функцией}
+Если $F(p)=\dfrac{P(p)}{Q(p)}$ --- правильная рациональная дробь ($\deg P<\deg Q$) с конечным числом полюсов $p_1,\dots,p_n$, то при $t>0$:
+\[
+f(t)=\frac{1}{2\pi\mathrm{j}}\int_{\sigma-\mathrm{j}\infty}^{\sigma+\mathrm{j}\infty}F(p)\mathrm{e}^{pt}\,\mathrm{d}p
+=\sum_{k=1}^{n}\operatorname{Res}_{p=p_k}\bigl[F(p)\mathrm{e}^{pt}\bigr].
+\]
+\textbf{Простой полюс} $p_k$: $\operatorname{Res}=\lim_{p\to p_k}(p-p_k)F(p)\mathrm{e}^{pt}=\dfrac{P(p_k)}{Q'(p_k)}\mathrm{e}^{p_k t}$.
+\textbf{Полюс кратности $m$:} $\operatorname{Res}=\dfrac{1}{(m-1)!}\lim_{p\to p_k}\dfrac{\mathrm{d}^{m-1}}{\mathrm{d}p^{m-1}}\bigl[(p-p_k)^m F(p)\mathrm{e}^{pt}\bigr]$.
+Для пары комплексно-сопряжённых полюсов $p_{1,2}=\alpha\pm\mathrm{j}\beta$ удобно брать $2\operatorname{Re}\bigl[\operatorname{Res}_{p=p_1}\bigr]$.
+
+\btask{38}{Линия без потерь ($w=50\,\text{Ом}$, $\tau=\ell/v$), $R_S=0$, $R_l=150\,\text{Ом}$; при $t=0$ включается $e(t)=E\theta(t)$. Найти $\rho_S$, $\rho_L$, $A_n$, $B_n$, $u(0,t)$, $i_n$ и таблицу $n=0\dots 4$.}
+$\rho_S=\frac{0-50}{0+50}=-1$, $\rho_L=\frac{150-50}{150+50}=+\frac{1}{2}$, $q:=\rho_S\rho_L=-\frac{1}{2}$, $A_0=E$, $B_0=0$. Рекурренция: $A_{n+1}=A_0+qA_n$, $B_{n+1}=\rho_L A_n$. На интервале $2n\tau<t<2(n+1)\tau$:
+\[
+A_n=\frac{2}{3}E\!\left[1-\left(-\frac{1}{2}\right)^{n+1}\right],\quad
+B_n=\frac{1}{3}E\!\left[1-\left(-\frac{1}{2}\right)^{n}\right],\quad
+u(0,t)=A_n+B_n\equiv E\theta(t),\quad
+i_n=\frac{A_n-B_n}{w}=\frac{E}{150}\!\left[1+2\left(-\frac{1}{2}\right)^n\right].
+\]
+{\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}c|cccccc@{}}
+\hline
+$n$ & $0$ & $1$ & $2$ & $3$ & $4$ & $\infty$ \\ \hline
+$t/\tau$ & $(0,2)$ & $(2,4)$ & $(4,6)$ & $(6,8)$ & $(8,10)$ & $\to\infty$ \\
+$A_n/E$ & $1$ & $1/2$ & $3/4$ & $5/8$ & $11/16$ & $2/3$ \\
+$B_n/E$ & $0$ & $1/2$ & $1/4$ & $3/8$ & $5/16$ & $1/3$ \\
+$u/E$ & $1$ & $1$ & $1$ & $1$ & $1$ & $1$ \\
+$i_n/(E/w)$ & $1$ & $0$ & $1/2$ & $1/4$ & $3/8$ & $1/3$ \\ \hline
+\end{tabular}}
+\par\smallskip\textbf{Ответ:} $\rho_S=-1$, $\rho_L=+\frac{1}{2}$, $q=-\frac{1}{2}$; затухающие колебания тока к $E/R_l=E/150$.
+\imgwide{exam_task_38.png}
+
+\bitem{39}
+\bq{39}{1}{Явление последовательного резонанса. Полосовой фильтр на последовательном контуре}
+В последовательном контуре $R$--$L$--$C$ выход снимается с резистора $R$ (пропорционален току):
+\[
+K(\mathrm{j}\omega)=\frac{R}{R+\mathrm{j}(\omega L-1/(\omega C))}=\frac{1}{1+\mathrm{j}\xi},
+\qquad
+\xi:=Q\!\left(\frac{\omega}{\omega_0}-\frac{\omega_0}{\omega}\right),\quad
+\omega_0=\frac{1}{\sqrt{LC}},\quad
+Q=\frac{\omega_0 L}{R}.
+\]
+\textbf{АЧХ:} $|K|=\dfrac{1}{\sqrt{1+\xi^2}}$ (максимум $1$ при $\omega_0$), \textbf{ФЧХ:} $\varphi=-\operatorname{arctg}\xi$ ($\varphi(\omega_0)=0$), полоса пропускания по уровню $1/\sqrt{2}$: $\Delta f=f_0/Q$.
+
+\bq{39}{2}{Условие взаимности трехполюсника в терминах матрицы $X$-параметров}
+Для линейного пассивного трёхполюсника без невзаимных элементов (ферриты, гираторы, управляемые источники) выполняется теорема взаимности: отклик не меняется при перестановке источника тока и вольтметра ($U_2/I_1|_{I_2=0}=U_1/I_2|_{I_1=0}$). В системе $X$-параметров (токи $I_1,I_2$ внутрь):
+\[
+X_{12}=X_{21}\qquad\bigl(\mathbf{X}=\mathbf{X}^{\mathsf{T}}\text{ --- симметричная матрица}\bigr).
+\]
+
+\btask{39}{Линия без потерь ($w=50\,\text{Ом}$, $\tau=\ell/v$), $R_S=0$, $R_l=50/3\,\text{Ом}$; при $t=0$ включается $e(t)=E\theta(t)$. Найти $\rho_S$, $\rho_L$, $A_n$, $B_n$, $u(0,t)$, $i_n$ и таблицу $n=0\dots 4$.}
+$\rho_S=-1$, $\rho_L=\frac{50/3-50}{50/3+50}=-\frac{1}{2}$, $q:=\rho_S\rho_L=+\frac{1}{2}$, $A_0=E$, $B_0=0$. На интервале $2n\tau<t<2(n+1)\tau$:
+\[
+A_n=2E\!\left[1-\left(\frac{1}{2}\right)^{n+1}\right],\quad
+B_n=-E\!\left[1-\left(\frac{1}{2}\right)^{n}\right],\quad
+u(0,t)=A_n+B_n\equiv E\theta(t),\quad
+i_n=\frac{A_n-B_n}{w}=\frac{E}{50}\!\left[3-2\left(\frac{1}{2}\right)^n\right].
+\]
+{\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}c|cccccc@{}}
+\hline
+$n$ & $0$ & $1$ & $2$ & $3$ & $4$ & $\infty$ \\ \hline
+$t/\tau$ & $(0,2)$ & $(2,4)$ & $(4,6)$ & $(6,8)$ & $(8,10)$ & $\to\infty$ \\
+$A_n/E$ & $1$ & $3/2$ & $7/4$ & $15/8$ & $31/16$ & $2$ \\
+$B_n/E$ & $0$ & $-1/2$ & $-3/4$ & $-7/8$ & $-15/16$ & $-1$ \\
+$u/E$ & $1$ & $1$ & $1$ & $1$ & $1$ & $1$ \\
+$i_n/(E/w)$ & $1$ & $2$ & $5/2$ & $11/4$ & $23/8$ & $3$ \\ \hline
+\end{tabular}}
+\par\smallskip\textbf{Ответ:} $\rho_S=-1$, $\rho_L=-\frac{1}{2}$, $q=+\frac{1}{2}$; монотонный рост тока к $E/R_l=3E/50$.
+\imgwide{exam_task_39.png}
+
+\bitem{40}
+\bq{40}{1}{Техника построения графов Боде частотных характеристик}
+ЛАЧХ $L(\omega):=20\lg|H(\mathrm{j}\omega)|$ (дБ) и ФЧХ $\varphi(\omega):=\arg H(\mathrm{j}\omega)$ строят в полулогарифмическом масштабе ($\lg\omega$), раскладывая $H(p)$ на типовые звенья (произведение $\to$ \textbf{сумма} графов).
+\par\smallskip
+{\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}l X X@{}}
+\hline
+\textbf{Звено $H_k(p)$} & \textbf{Асимптотика $L_k(\omega)$} & \textbf{Фаза $\varphi_k(\omega)$} \\ \hline
+Константа $K_0$ & $20\lg|K_0|=\mathrm{const}$ & $0$ ($K_0>0$), $\pm\pi$ ($K_0<0$) \\
+$p^{\pm 1}$ & прямая $\pm 20\,\text{дБ/дек}$, $0\,\text{дБ}$ при $\omega=1$ & $\pm\pi/2$ \\
+$(1+p\tau)^{\pm 1}$ & $0$ при $\omega<\omega_c$; $\pm 20\,\text{дБ/дек}$ при $\omega>\omega_c$ ($\omega_c=1/\tau$) & $0\to\pm\pi/2$ ($\pm\pi/4$ на $\omega_c$) \\
+$(1+2\zeta p/\omega_0+p^2/\omega_0^2)^{\pm 1}$ & $0$ при $\omega<\omega_0$; $\pm 40\,\text{дБ/дек}$ при $\omega>\omega_0$ & $0\to\pm\pi$ ($\pm\pi/2$ на $\omega_0$) \\ \hline
+\end{tabularx}}
+\par\smallskip
+\textbf{Алгоритм:} отметить угловые частоты $\omega_c$, провести горизонталь $20\lg|K_0|$ на НЧ, менять наклон на $\pm 20n\,\text{дБ/дек}$ при переходе через каждую частоту излома. Поправки на изломе: $\pm 3\,\text{дБ}$ (1-й порядок), $\mp 20\lg(2\zeta)\,\text{дБ}$ (2-й порядок, $\zeta<1/\sqrt{2}$ --- резонансный горб).
+
+\bq{40}{2}{Теорема Винера Хинчина. Преобразование спектральной плотности шума при линейной фильтрации}
+\refq{1}{1}
+
+\btask{40}{Линия без потерь ($w$, $\tau=\ell/v$), закорочена на выходе ($R_l=0$); при $t=0$ включается $e(t)=E\theta(t)$ с $R_S=0$. Найти $\rho_S$, $\rho_L$, $A_n$, $B_n$, $u(0,t)$, $i_n$ и таблицу $n=0\dots 4$.}
+$\rho_S=-1$, $\rho_L=-1$, $q:=\rho_S\rho_L=+1$, $A_0=E$, $B_0=0$. Рекурренция $A_{n+1}=E+A_n$, $B_{n+1}=-A_n$. На интервале $2n\tau<t<2(n+1)\tau$:
+\[
+A_n=(n+1)E,\qquad
+B_n=-nE,\qquad
+u(0,t)=A_n+B_n\equiv E\theta(t),\qquad
+i_n=\frac{A_n-B_n}{w}=(2n+1)\frac{E}{w}.
+\]
+{\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}c|ccccc@{}}
+\hline
+$n$ & $0$ & $1$ & $2$ & $3$ & $4$ \\ \hline
+$t/\tau$ & $(0,2)$ & $(2,4)$ & $(4,6)$ & $(6,8)$ & $(8,10)$ \\
+$A_n/E$ & $1$ & $2$ & $3$ & $4$ & $5$ \\
+$B_n/E$ & $0$ & $-1$ & $-2$ & $-3$ & $-4$ \\
+$u/E$ & $1$ & $1$ & $1$ & $1$ & $1$ \\
+$i_n/(E/w)$ & $1$ & $3$ & $5$ & $7$ & $9$ \\ \hline
+\end{tabular}}
+\par\smallskip\textbf{Ответ:} $\rho_S=-1$, $\rho_L=-1$, $q=+1$; $A_n=(n+1)E$, $B_n=-nE$, $u\equiv E$, $i_n=(2n+1)E/w$ (ступенчатый линейный рост тока, как в индуктивности $L_{\text{общ}}=L_1\ell$).
+\imgwide{exam_task_40.png}
+
+\end{document}
